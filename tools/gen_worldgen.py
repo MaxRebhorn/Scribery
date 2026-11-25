@@ -77,32 +77,34 @@ def modifier(name, biomes, step="top_layer_modification"):
 SAND = {"Name": "scribery:suspicious_sand", "Properties": {"dusted": "0"}}
 MUD = {"Name": "scribery:suspicious_mud", "Properties": {"dusted": "0"}}
 
-# Suspicious Sand: einfach so in der Wueste verstreut
-ore("suspicious_sand", mc("sand"), SAND, 3)
-placed("suspicious_sand", 3, 3, "OCEAN_FLOOR_WG")
-modifier("suspicious_sand", mc("desert"))
+def place(name, feature, count, chance, biomes, heightmap="OCEAN_FLOOR_WG"):
+    """Ein platzierter Fund: im Schnitt count / chance Vorkommen je Chunk, jedes ersetzt bis zu 3 Bloecke der Oberflaeche."""
+    w(f"worldgen/placed_feature/{name}.json", {
+        "feature": f"scribery:{feature}",
+        "placement": [{"type": "minecraft:count", "count": count}, {"type": "minecraft:in_square"},
+                      {"type": "minecraft:heightmap", "heightmap": heightmap},
+                      {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1},
+                      {"type": "minecraft:rarity_filter", "chance": chance}, {"type": "minecraft:biome"}]})
+    modifier(name, biomes)
 
-# Suspicious Mud: in Suempfen, an Land und unter Wasser, dazu seltener in Fluessen und an Straenden (Wasserschaeden)
+
+# Haeufigkeit (Vorkommen je Chunk = count / chance). Vorher: Sand in der Wueste 1, Schlamm im Sumpf 1, Fluss/Strand 0.125.
+# Schlamm ist der haeufigste Fund, weil er in den meisten Biomen vorkommt und Wasserschaden-Fragmente liefert.
+
+# Suspicious Sand: in der Wueste dichter, dazu an Straenden und auf warmen Meeresboeden
+ore("suspicious_sand", mc("sand"), SAND, 3)
+place("suspicious_sand", "suspicious_sand", 4, 2, mc("desert"))                                    # 2 je Chunk
+place("suspicious_sand_shore", "suspicious_sand", 1, 3,
+      mc("beach", "warm_ocean", "lukewarm_ocean", "deep_lukewarm_ocean"))                           # 0.33 je Chunk
+
+# Suspicious Mud: im Sumpf am dichtesten, an Fluessen und Straenden deutlich haeufiger,
+# dazu verstreut in allen anderen Landbiomen, ganz ohne Struktur
 ore("suspicious_mud", mc("mud", "dirt", "grass_block", "clay", "gravel", "sand"), MUD, 3)
-placed("suspicious_mud_swamp", 3, 3, "OCEAN_FLOOR_WG")
-w("worldgen/placed_feature/suspicious_mud_swamp.json", {
-    "feature": "scribery:suspicious_mud",
-    "placement": [{"type": "minecraft:count", "count": 3}, {"type": "minecraft:in_square"},
-                  {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG"},
-                  {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1},
-                  {"type": "minecraft:rarity_filter", "chance": 3}, {"type": "minecraft:biome"}]})
-w("worldgen/placed_feature/suspicious_mud_water.json", {
-    "feature": "scribery:suspicious_mud",
-    "placement": [{"type": "minecraft:count", "count": 1}, {"type": "minecraft:in_square"},
-                  {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG"},
-                  {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1},
-                  {"type": "minecraft:rarity_filter", "chance": 8}, {"type": "minecraft:biome"}]})
-for name, biomes in (("suspicious_mud_swamp", mc("swamp", "mangrove_swamp")),
-                     ("suspicious_mud_water", mc("river", "beach"))):
-    w(f"tags/worldgen/biome/has_feature/{name}.json", {"replace": False, "values": biomes})
-    w(f"neoforge/biome_modifier/{name}.json", {
-        "type": "neoforge:add_features", "biomes": f"#scribery:has_feature/{name}", "features": f"scribery:{name}",
-        "step": "top_layer_modification"})
+place("suspicious_mud_swamp", "suspicious_mud", 6, 2, mc("swamp", "mangrove_swamp"))               # 3 je Chunk
+place("suspicious_mud_water", "suspicious_mud", 2, 3, mc("river", "beach"))                        # 0.67 je Chunk
+place("suspicious_mud_land", "suspicious_mud", 1, 4,
+      ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_jungle", "#minecraft:is_savanna", "#minecraft:is_hill",
+       "minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow", "minecraft:cherry_grove"])  # 0.25 je Chunk
 
 # Eingefrorene Fragmente: im Eis der Eisbiome
 ore("frozen_fragment", mc("ice", "packed_ice", "blue_ice"), {"Name": "scribery:frozen_fragment_block"}, 3)

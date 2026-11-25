@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 1
+      "count": 2
     },
     {
       "type": "minecraft:in_square"
@@ -19,7 +19,7 @@
     },
     {
       "type": "minecraft:rarity_filter",
-      "chance": 8
+      "chance": 3
     },
     {
       "type": "minecraft:biome"

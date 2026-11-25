@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#scribery:has_feature/suspicious_sand_shore",
+  "features": "scribery:suspicious_sand_shore",
+  "step": "top_layer_modification"
+}
