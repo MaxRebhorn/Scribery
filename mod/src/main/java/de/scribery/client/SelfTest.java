@@ -88,6 +88,74 @@ final class SelfTest {
         });
     }
 
+    private static final String[] RECIPES = { "wooden_word_tablet", "papyrus_paper", "amphora_storage", "casting_mold", "mini_anvil",
+            "oil_lamp", "minting_table", "scribe_lectern", "printing_press", "letter_cabinet", "translator_desk", "manuscript_archive" };
+
+    /** Ein Tag-Eintrag steht fuer irgendein Mitglied; fuer das Bild nehmen wir ein bekanntes. */
+    private static net.minecraft.world.item.ItemStack recipeStack(com.google.gson.JsonObject ing) {
+        String id;
+        if (ing.has("item")) {
+            id = ing.get("item").getAsString();
+        } else {
+            id = switch (ing.get("tag").getAsString()) {
+                case "minecraft:planks" -> "minecraft:oak_planks";
+                case "minecraft:candles" -> "minecraft:candle";
+                case "minecraft:wooden_slabs" -> "minecraft:oak_slab";
+                default -> "minecraft:barrier";
+            };
+        }
+        return new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                net.minecraft.resources.ResourceLocation.parse(id)));
+    }
+
+    private static void recipes(Minecraft mc) {
+        for (String name : RECIPES) {
+            then(0, () -> {
+                com.google.gson.JsonObject r;
+                try (var in = SelfTest.class.getResourceAsStream("/data/scribery/recipe/" + name + ".json")) {
+                    r = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                } catch (java.io.IOException e) {
+                    throw new IllegalStateException(e);
+                }
+                net.minecraft.world.item.ItemStack[] grid = new net.minecraft.world.item.ItemStack[9];
+                if (r.has("pattern")) {
+                    var pattern = r.getAsJsonArray("pattern");
+                    var key = r.getAsJsonObject("key");
+                    for (int row = 0; row < pattern.size(); row++) {
+                        String line = pattern.get(row).getAsString();
+                        for (int col = 0; col < line.length(); col++) {
+                            char c = line.charAt(col);
+                            if (c != ' ') grid[row * 3 + col] = recipeStack(key.getAsJsonObject(String.valueOf(c)));
+                        }
+                    }
+                } else {
+                    int i = 0;
+                    for (var e : r.getAsJsonArray("ingredients")) grid[i++] = recipeStack(e.getAsJsonObject());
+                }
+                var res = r.getAsJsonObject("result");
+                var result = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                        net.minecraft.resources.ResourceLocation.parse(res.get("id").getAsString())), res.has("count") ? res.get("count").getAsInt() : 1);
+                mc.setScreen(new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.literal(name)) {
+                    @Override
+                    public void render(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float pt) {
+                        g.fill(0, 0, width, height, 0xFF202024);
+                        g.pose().pushPose();
+                        g.pose().translate(10, 10, 0);
+                        g.blit(net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/gui/container/crafting_table.png"),
+                                0, 0, 0, 0, 176, 78);
+                        for (int i = 0; i < 9; i++) {
+                            if (grid[i] != null) g.renderItem(grid[i], 30 + (i % 3) * 18, 17 + (i / 3) * 18);
+                        }
+                        g.renderItem(result, 124, 35);
+                        g.renderItemDecorations(font, result, 124, 35);
+                        g.pose().popPose();
+                    }
+                });
+            });
+            shot(mc, "recipe-" + name);
+        }
+    }
+
     private static void script(Minecraft mc) {
         shot(mc, "01-start");
 
@@ -362,6 +430,9 @@ final class SelfTest {
         then(0, () -> mc.setScreen(new BookScreen("complete_greek_lexicon", BookText.read("complete_greek_lexicon"))));
         then(0, () -> ((BookScreen) mc.screen).debugFollow("#kappa"));
         shot(mc, "32-lexicon");
+
+        // Rezeptbilder fuer die Doku (docs/images/recipes), gelesen aus den echten Rezept-Dateien
+        recipes(mc);
 
         then(10, () -> {
             LOG.info("[selftest] fertig");
