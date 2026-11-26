@@ -382,6 +382,12 @@ final class BookScreen extends Screen {
         if (index >= pages.size()) return;
         int y0 = textTop();
         for (BookText.Drawn d : pages.get(index).items()) {
+            if (d.image() != null) {
+                var im = d.image();
+                g.blit(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("scribery", "textures/gui/book/" + im.name() + ".png"),
+                        x0 + d.x(), y0 + d.y(), im.w(), im.h(), 0f, 0f, im.tw(), im.th(), im.tw(), im.th());
+                continue;
+            }
             if (d.text() == null) {
                 g.fill(x0 + d.x(), y0 + d.y(), x0 + d.x() + d.ruleWidth(), y0 + d.y() + 1, d.color());
                 continue;

@@ -40,11 +40,18 @@ final class BookText {
      * @param anchor Anker der Ueberschrift, die in dieser Zeile beginnt, oder null
      */
     record Drawn(int x, int y, FormattedCharSequence text, int color, float scale, int ruleWidth,
-                 FormattedCharSequence hover, String anchor) {
+                 FormattedCharSequence hover, String anchor, Image image) {
         Drawn(int x, int y, FormattedCharSequence text, int color, float scale, int ruleWidth) {
-            this(x, y, text, color, scale, ruleWidth, null, null);
+            this(x, y, text, color, scale, ruleWidth, null, null, null);
+        }
+
+        Drawn(int x, int y, FormattedCharSequence text, int color, float scale, int ruleWidth, FormattedCharSequence hover, String anchor) {
+            this(x, y, text, color, scale, ruleWidth, hover, anchor, null);
         }
     }
+
+    /** Ein Bild auf der Seite: Datei unter textures/gui/book/<name>.png, Anzeigegroesse w x h, Texturgroesse tw x th. */
+    record Image(String name, int w, int h, int tw, int th) {}
 
     record Page(List<Drawn> items) {}
 
@@ -65,7 +72,7 @@ final class BookText {
 
     // ------------------------------------------------------------------ Markdown -> Block
 
-    private sealed interface Block permits Heading, Para, Bullet, Table {}
+    private sealed interface Block permits Heading, Para, Bullet, Table, Picture {}
 
     private record Heading(int level, String text, boolean centered, String anchor) implements Block {}
 
@@ -74,6 +81,9 @@ final class BookText {
     private record Bullet(String text) implements Block {}
 
     private record Table(List<List<String>> rows) implements Block {}
+
+    /** {@code ![Unterschrift](name)}: ein Bild aus textures/gui/book/name.png. */
+    private record Picture(String caption, String name) implements Block {}
 
     /** Zerlegt den Text in Abschnitte; der erste ist die Titelseite. */
     private static List<List<Block>> sections(String md) {
@@ -90,7 +100,7 @@ final class BookText {
                 cur.add(new Table(new ArrayList<>(table)));
                 table.clear();
             }
-            if (!para.isEmpty() && (line.isEmpty() || line.startsWith("#") || line.startsWith("- ") || isTable || line.equals("---"))) {
+            if (!para.isEmpty() && (line.isEmpty() || line.startsWith("#") || line.startsWith("- ") || line.startsWith("![") || isTable || line.equals("---"))) {
                 cur.add(new Para(String.join(" ", para), cover));
                 para.clear();
             }
@@ -113,6 +123,9 @@ final class BookText {
             } else if (line.startsWith("# ")) {
                 BookMarkup.Heading hd = BookMarkup.heading(line.substring(2));
                 cur.add(new Heading(1, hd.text(), cover, hd.anchor()));
+            } else if (line.startsWith("![") && line.contains("](") && line.endsWith(")")) {
+                int close = line.indexOf("](");
+                cur.add(new Picture(line.substring(2, close), line.substring(close + 2, line.length() - 1)));
             } else if (line.startsWith("- ")) {
                 cur.add(new Bullet(line.substring(2).strip()));
             } else if (isTable) {
@@ -239,7 +252,7 @@ final class BookText {
                     cur.subList(headStart, cur.size()).clear();
                     newPage();
                     int base = carried.get(0).y();
-                    for (Drawn d : carried) cur.add(new Drawn(d.x(), d.y() - base, d.text(), d.color(), d.scale(), d.ruleWidth(), d.hover(), d.anchor()));
+                    for (Drawn d : carried) cur.add(new Drawn(d.x(), d.y() - base, d.text(), d.color(), d.scale(), d.ruleWidth(), d.hover(), d.anchor(), d.image()));
                     Drawn last = carried.get(carried.size() - 1);
                     y = last.y() - base + (last.text() == null ? 3 : LINE) + 2;
                 } else {
@@ -434,7 +447,39 @@ final class BookText {
             b.y += 1;
         } else if (block instanceof Table t) {
             placeTable(b, t);
+        } else if (block instanceof Picture pic) {
+            placePicture(b, pic);
         }
+    }
+
+    /** Groesse einer Bilddatei aus dem PNG-Kopf, oder null, wenn es sie nicht gibt. */
+    static int[] pngSize(String name) {
+        try (InputStream in = BookText.class.getResourceAsStream("/assets/scribery/textures/gui/book/" + name + ".png")) {
+            if (in == null) return null;
+            byte[] h = in.readNBytes(24);
+            if (h.length < 24) return null;
+            return new int[] { java.nio.ByteBuffer.wrap(h, 16, 4).getInt(), java.nio.ByteBuffer.wrap(h, 20, 4).getInt() };
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    /** Ein Bild in Seitenbreite (hoechstens halbe Texturbreite, die Bilder sind doppelt aufgeloest) mit Unterschrift darunter. */
+    private static void placePicture(Builder b, Picture pic) {
+        int[] size = pngSize(pic.name());
+        if (size == null) {
+            place(b, new Para("[missing picture: " + pic.name() + "]", false), false);
+            return;
+        }
+        int w = Math.min(WIDTH, Math.max(1, size[0] / 2));
+        int h = Math.max(1, Math.round(w * (float) size[1] / size[0]));
+        List<FormattedCharSequence> cap = b.font.split(inline(pic.caption(), false, SUB).copy().withStyle(s -> s.withItalic(true)), WIDTH);
+        b.keepTogether(h + 2 + cap.size() * LINE + 4);
+        b.need(h);
+        b.cur.add(new Drawn((WIDTH - w) / 2, b.y, null, 0, 1f, 0, null, null, new Image(pic.name(), w, h, size[0], size[1])));
+        b.y += h + 2;
+        for (FormattedCharSequence l : cap) b.line(centerX(b.font, l, WIDTH), l, SUB, 1f, LINE);
+        b.y += 4;
     }
 
     private static void placeTable(Builder b, Table t) {

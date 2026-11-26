@@ -10,6 +10,7 @@ Kurzanleitung, damit neue Buchtexte ohne Umbauten im Spiel richtig aussehen. Der
 
 | Buch | Dateiname |
 |---|---|
+| The Scribe's Handbook (Einsteigerbuch, beim ersten Beitritt) | `scribes_handbook.md` (fertig, mit Rezeptbildern) |
 | Greek Alphabet Primer | `greek_alphabet_primer.md` (fertig) |
 | Greek Grammar Book | `greek_grammar_book.md` |
 | Greek Lexicon A–C | `greek_lexicon_a_c.md` (fertig, erzeugt von `tools/gen_lexicon.py`) |
@@ -32,11 +33,12 @@ Sprache: derzeit Englisch, passend zum Rest des Spiels.
 | fett / kursiv | `**fett**`, `*kursiv*` |
 | Liste | Zeilen mit `- ` am Anfang (keine Verschachtelung) |
 | Tabelle | `\| A \| B \|`, danach `\|---\|---\|`, dann die Zeilen |
+| Bild | `![Unterschrift](name)`: Datei `assets/scribery/textures/gui/book/name.png`, in Seitenbreite (Textur doppelt so breit wie die Anzeige, höchstens 300 px), Unterschrift kursiv darunter |
 | Trenner | `---` wird ignoriert (nur zur Lesbarkeit der Datei) |
 | Link | `[Text](#anker)`, `[Text](book:id)`, `[Text](book:id#anker)`, siehe Abschnitt 7 |
 | fester Anker | am Ende einer Überschrift: `### 1. Alpha — Α α {#alpha}` |
 
-**Nicht unterstützt:** Bilder, Code, Zitate (`>`), nummerierte Listen (`1.` als Listenpunkt), verschachtelte Listen, farbiger Text, Fußnoten, HTML, Links zu Internetseiten. Solche Zeichen erscheinen als normaler Text.
+**Nicht unterstützt:** Code, Zitate (`>`), nummerierte Listen (`1.` als Listenpunkt), verschachtelte Listen, farbiger Text, Fußnoten, HTML, Links zu Internetseiten. Solche Zeichen erscheinen als normaler Text.
 
 Zeichen: Alles, was die Minecraft-Standardschrift kann, geht: **Griechisch mit Akzenten und Spiritus, Ē, Ō, Gedankenstrich (—), Anführungszeichen.** Unbekannte Zeichen erscheinen als Kästchen. Bitte vorher ein Zeichen im Spiel prüfen, wenn es exotisch ist (zum Beispiel kombinierende Akzente in Sonderfällen).
 

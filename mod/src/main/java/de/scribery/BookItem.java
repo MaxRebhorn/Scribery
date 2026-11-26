@@ -11,6 +11,10 @@ import net.minecraft.world.level.Level;
 public class BookItem extends Item {
     private final String id;
 
+    public String id() {
+        return id;
+    }
+
     public BookItem(Properties props, String id) {
         super(props.stacksTo(1));
         this.id = id;

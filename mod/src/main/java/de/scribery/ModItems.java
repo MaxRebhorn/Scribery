@@ -44,7 +44,10 @@ public final class ModItems {
         "a", "b", "c", "d", "e", "e_long", "g", "h", "i", "k", "l",
         "m", "n", "o", "o_long", "p", "r", "s", "t", "u", "x", "z"
     };
+    /** Das Einsteigerbuch, das jeder Spieler beim ersten Beitritt bekommt. */
+    public static final Supplier<Item> HANDBOOK = ITEMS.registerItem("scribes_handbook", p -> new BookItem(p, "scribes_handbook"));
     static {
+        ALL.add(HANDBOOK);
         for (String l : LETTERS) LETTER_ITEMS.add(simple("letter_type_" + l));
         ALL.add(MANUSCRIPT_FRAGMENT);
         for (String b : new String[] {

@@ -21,6 +21,10 @@ public final class ModAttachments {
             () -> AttachmentType.<java.util.List<String>>builder(() -> java.util.List.of())
                     .serialize(com.mojang.serialization.Codec.STRING.listOf()).copyOnDeath().build());
 
+    /** Ob der Spieler das Handbuch schon bekommen hat (einmal beim ersten Beitritt). Bleibt nach dem Tod erhalten. */
+    public static final Supplier<AttachmentType<Boolean>> GOT_HANDBOOK = ATTACHMENTS.register("got_handbook",
+            () -> AttachmentType.builder(() -> false).serialize(com.mojang.serialization.Codec.BOOL).copyOnDeath().build());
+
     public static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
     }
