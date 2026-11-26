@@ -12,6 +12,8 @@ public final class ModFeatures {
 
     public static final DeferredHolder<Feature<?>, CaveWreckFeature> CAVE_WRECK = FEATURES.register("cave_wreck", CaveWreckFeature::new);
 
+    public static final DeferredHolder<Feature<?>, FindSpotFeature> FIND_SPOT = FEATURES.register("find_spot", FindSpotFeature::new);
+
     public static void register(IEventBus bus) {
         FEATURES.register(bus);
     }

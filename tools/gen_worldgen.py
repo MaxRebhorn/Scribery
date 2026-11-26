@@ -59,6 +59,11 @@ def ore(name, targets, state, size):
             {"target": {"predicate_type": "minecraft:block_match", "block": t}, "state": state} for t in targets]}})
 
 
+def spot(name, mode):
+    """Fundort nur dort, wo ringsum der passende Untergrund liegt (siehe FindSpotFeature)."""
+    w(f"worldgen/configured_feature/{name}.json", {"type": "scribery:find_spot", "config": {"mode": mode}})
+
+
 def placed(name, count, chance, heightmap):
     w(f"worldgen/placed_feature/{name}.json", {
         "feature": f"scribery:{name}",
@@ -92,14 +97,14 @@ def place(name, feature, count, chance, biomes, heightmap="OCEAN_FLOOR_WG"):
 # Schlamm ist der haeufigste Fund, weil er in den meisten Biomen vorkommt und Wasserschaden-Fragmente liefert.
 
 # Suspicious Sand: in der Wueste dichter, dazu an Straenden und auf warmen Meeresboeden
-ore("suspicious_sand", mc("sand"), SAND, 3)
+spot("suspicious_sand", "sand")
 place("suspicious_sand", "suspicious_sand", 4, 2, mc("desert"))                                    # 2 je Chunk
 place("suspicious_sand_shore", "suspicious_sand", 1, 3,
       mc("beach", "warm_ocean", "lukewarm_ocean", "deep_lukewarm_ocean"))                           # 0.33 je Chunk
 
 # Suspicious Mud: im Sumpf am dichtesten, an Fluessen und Straenden deutlich haeufiger,
 # dazu verstreut in allen anderen Landbiomen, ganz ohne Struktur
-ore("suspicious_mud", mc("mud", "dirt", "grass_block", "clay", "gravel", "sand"), MUD, 3)
+spot("suspicious_mud", "mud")
 place("suspicious_mud_swamp", "suspicious_mud", 6, 2, mc("swamp", "mangrove_swamp"))               # 3 je Chunk
 place("suspicious_mud_water", "suspicious_mud", 2, 3, mc("river", "beach"))                        # 0.67 je Chunk
 place("suspicious_mud_land", "suspicious_mud", 1, 4,

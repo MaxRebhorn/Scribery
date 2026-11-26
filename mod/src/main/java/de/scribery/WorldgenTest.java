@@ -56,6 +56,40 @@ public final class WorldgenTest {
                 LOG.info("[wgtest] Hoehlen-Wracks: {} in {} Chunks (Mitte {},{}); Feature-Aufrufe {}, Hoehlenboeden {}, mit Platz {}", CaveWreckFeature.PLACED.get() - before, chunks, cx0 * 16, cz0 * 16, CaveWreckFeature.CALLS.get(), CaveWreckFeature.FLOORS.get(), CaveWreckFeature.ROOMS.get());
                 continue;
             }
+            if (id.trim().startsWith("feature:")) {   // Fundort-Feature viele Male setzen; Fundbloecke zaehlen und pruefen, ob ringsum der Untergrund liegt
+                String feature = id.trim().substring(8);
+                boolean mud = feature.contains("mud");
+                net.minecraft.world.level.block.Block block = mud ? ModBlocks.SUSPICIOUS_MUD.get() : ModBlocks.SUSPICIOUS_SAND.get();
+                net.minecraft.world.level.block.Block base = mud ? net.minecraft.world.level.block.Blocks.MUD : net.minecraft.world.level.block.Blocks.SAND;
+                int found = 0, bad = 0, calls = 0;
+                for (int n = 0; n < 60; n++) {
+                    int px = 1000 + (n % 10) * 40, pz = 1000 + (n / 10) * 40;
+                    for (int cx = (px >> 4) - 2; cx <= (px >> 4) + 2; cx++) for (int cz = (pz >> 4) - 2; cz <= (pz >> 4) + 2; cz++) {
+                        level.getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.FULL, true);
+                    }
+                    int py = level.getHeight(Heightmap.Types.WORLD_SURFACE, px, pz) - 1;
+                    try {
+                        server.getCommands().getDispatcher().execute("place feature " + feature + " " + px + " " + py + " " + pz, src);
+                        calls++;
+                    } catch (com.mojang.brigadier.exceptions.CommandSyntaxException ex) {
+                        if (n == 0) LOG.info("[wgtest] place feature: {}", ex.getMessage());
+                        continue;
+                    }
+                    for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) for (int dy = -3; dy <= 3; dy++) {
+                        BlockPos p = new BlockPos(px + dx, py + dy, pz + dz);
+                        if (!level.getBlockState(p).is(block)) continue;
+                        found++;
+                        boolean ok = true;
+                        for (int ax = -1; ax <= 1; ax++) for (int az = -1; az <= 1; az++) {
+                            var nb = level.getBlockState(p.offset(ax, 0, az));
+                            if (!(nb.is(base) || nb.is(block) || (!mud && nb.is(net.minecraft.world.level.block.Blocks.RED_SAND)))) ok = false;
+                        }
+                        if (!ok) bad++;
+                    }
+                }
+                LOG.info("[wgtest] {}: {} Aufrufe, {} Fundbloecke, davon {} ohne vollen Untergrund ringsum", feature, calls, found, bad);
+                continue;
+            }
             if (id.trim().startsWith("villages:")) {   // echte Doerfer setzen und zaehlen, in wie vielen das Schreiberhaus steht
                 String type = id.trim().substring(9);
                 int withHouse = 0, placed = 0, total = 4;
