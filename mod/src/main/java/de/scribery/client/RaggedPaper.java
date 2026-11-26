@@ -17,7 +17,7 @@ import net.minecraft.client.gui.GuiGraphics;
  * Pult zum Item.
  */
 final class RaggedPaper {
-    static final int NORMAL = 0, CHARRED = 1, WATER_DAMAGED = 2, FADED = 3, FROZEN = 4;
+    static final int NORMAL = 0, CHARRED = 1, WATER_DAMAGED = 2, FADED = 3, FROZEN = 4, SHERD = 5;
 
     /** Farben je Zustand: parchment_0 (Rand), parchment_1, parchment_2, parchment_3 (Flaeche), Tinte, Sonderfarbe. */
     private static final int[][] LOOKS = {
@@ -26,7 +26,10 @@ final class RaggedPaper {
         {0xFF5A4630, 0xFF8E7A52, 0xFFB09A68, 0xFFCDB985, 0xFF3E3228, 0xFF7F917C},   // wasser: Sonder = Wasserrand
         {0xFF6B5638, 0xFFB89E6E, 0xFFDCCB9B, 0xFFEBDDB4, 0xFF8E7D66, 0xFF000000},   // verblasst: blasse Tinte
         {0xFF3C5F8E, 0xFF7FA6CE, 0xFFA8C8E4, 0xFFBFD9EE, 0xFF22395A, 0xFFEAF6FF},   // gefroren: Sonder = Frost
+        {0xFF5A3A22, 0xFFA8886C, 0xFFE2CCAC, 0xFFC6A888, 0xFF2E2A2C, 0xFF9C7C60},   // Scherbe (Ostrakon): dieselben Tonfarben wie die Item-Textur (textures/item/ostrakon.png)
     };
+
+    private static final int SHERD_PAD = 8;
 
     private record Run(int x, int y, int len, String color) {}
 
@@ -36,7 +39,7 @@ final class RaggedPaper {
 
     /** Zustand aus dem Wert von custom_model_data; alles Unbekannte gilt als normal. */
     static int look(int customModelData) {
-        return customModelData >= 1 && customModelData <= 4 ? customModelData : NORMAL;
+        return customModelData >= 1 && customModelData <= 5 ? customModelData : NORMAL;
     }
 
     /** Farbe einer Palettenfarbe im jeweiligen Zustand. */
@@ -63,7 +66,10 @@ final class RaggedPaper {
         draw(g, ui, x, y, w, h, edge, NORMAL);
     }
 
-    static void draw(GuiGraphics g, UiLayout ui, int x, int y, int w, int h, int edge, int look) {
+    static void draw(GuiGraphics g, UiLayout ui, int x0, int y0, int w0, int h0, int edge, int look) {
+        // Die Scherbe ist rund und braucht rundum Platz um den Text
+        final int pad = look == SHERD ? SHERD_PAD : 0;
+        final int x = x0 - pad, y = y0 - pad, w = w0 + 2 * pad, h = h0 + 2 * pad;
         long key = ((long) look << 60) ^ ((long) w << 40) ^ ((long) h << 20) ^ edge;
         List<Run> runs = CACHE.computeIfAbsent(key, k -> build(w, h, edge, k, look));
         for (Run r : runs) g.fill(x + r.x, y + r.y, x + r.x + r.len, y + r.y + 1, color(ui, look, r.color));
@@ -89,6 +95,7 @@ final class RaggedPaper {
     }
 
     private static List<Run> build(int w, int h, int edge, long seed, int look) {
+        if (look == SHERD) return buildSherd(w, h, seed);
         Random rng = new Random(seed);
         // Verkohltes Papier franst tiefer aus
         int depth = look == CHARRED ? edge + 1 : edge;
@@ -139,6 +146,87 @@ final class RaggedPaper {
                 }
             }
             default -> { }
+        }
+        List<Run> runs = new ArrayList<>();
+        for (int yy = 0; yy < h; yy++) {
+            int xx = 0;
+            while (xx < w) {
+                String c = color[yy][xx];
+                if (c == null) { xx++; continue; }
+                int start = xx;
+                while (xx < w && c.equals(color[yy][xx])) xx++;
+                runs.add(new Run(start, yy, xx - start, c));
+            }
+        }
+        return runs;
+    }
+
+    /**
+     * Scherbe nach dem Vorbild echter Ostraka: ein abgerundetes, unregelmaessiges Stueck mit ein, zwei schraegen
+     * Bruchkanten, helle Flaeche mit dunklen Flecken, Koernung und feinen Rissen. Kein ausgefranster Rand wie beim Papier.
+     */
+    private static List<Run> buildSherd(int w, int h, long seed) {
+        Random rng = new Random(seed);
+        // Umriss wie bei echten Bruchstuecken: ein Rechteck um den Text, von mehreren geraden Bruchkanten in beliebigen Winkeln
+        // abgeschnitten (Dreieck, Trapez, Fuenfeck). Jede Kante laesst den Text (mit Rand) ganz auf der Scherbe.
+        double cx = w / 2.0, cy = h / 2.0;
+        double[][] textCorners = {
+                {SHERD_PAD - cx, SHERD_PAD - cy}, {w - SHERD_PAD - cx, SHERD_PAD - cy},
+                {SHERD_PAD - cx, h - SHERD_PAD - cy}, {w - SHERD_PAD - cx, h - SHERD_PAD - cy}};
+        double[][] boxCorners = {{-cx, -cy}, {cx, -cy}, {-cx, cy}, {cx, cy}};
+        int cuts = 3 + rng.nextInt(3);
+        double[] nxs = new double[cuts], nys = new double[cuts], ds = new double[cuts];
+        int used = 0;
+        for (int i = 0; i < cuts * 3 && used < cuts; i++) {
+            double a = rng.nextDouble() * Math.PI * 2, nx = Math.cos(a), ny = Math.sin(a);
+            double textMax = -1e9, boxMax = -1e9;
+            for (double[] c : textCorners) textMax = Math.max(textMax, nx * c[0] + ny * c[1]);
+            for (double[] c : boxCorners) boxMax = Math.max(boxMax, nx * c[0] + ny * c[1]);
+            double lo = textMax + 2.5, room = boxMax - lo;
+            if (room < 1.5) continue;                       // diese Richtung schneidet nichts mehr ab
+            nxs[used] = nx;
+            nys[used] = ny;
+            ds[used] = lo + rng.nextDouble() * room * 0.9;
+            used++;
+        }
+        boolean[][] solid = new boolean[h][w];
+        for (int yy = 0; yy < h; yy++) {
+            for (int xx = 0; xx < w; xx++) {
+                double px = xx + 0.5 - cx, py = yy + 0.5 - cy;
+                boolean in = true;
+                for (int i = 0; i < used && in; i++) if (nxs[i] * px + nys[i] * py > ds[i]) in = false;
+                solid[yy][xx] = in;
+            }
+        }
+        String[][] color = new String[h][w];
+        for (int yy = 0; yy < h; yy++) {
+            for (int xx = 0; xx < w; xx++) {
+                if (!solid[yy][xx]) continue;
+                boolean e = !(at(solid, xx - 1, yy) && at(solid, xx + 1, yy) && at(solid, xx, yy - 1) && at(solid, xx, yy + 1));
+                boolean nearEdge = !(at(solid, xx - 2, yy) && at(solid, xx + 2, yy) && at(solid, xx, yy - 2) && at(solid, xx, yy + 2));
+                boolean shade = !at(solid, xx + 2, yy) || !at(solid, xx, yy + 2) || !at(solid, xx + 2, yy + 2);   // Schatten unten und rechts
+                color[yy][xx] = e ? "parchment_0" : nearEdge && shade ? "parchment_1" : "parchment_3";
+            }
+        }
+        blobs(color, rng, 2 + w * h / 1100, 4, 10, 3, 7, "parchment_2", "parchment_3", null);   // hellere Partien des Tons
+        blobs(color, rng, 1 + w * h / 1600, 3, 8, 2, 5, "special", "parchment_3", null);       // dunklere Partien
+        for (int i = 0; i < w * h / 18; i++) { // feine Koernung
+            int fx = rng.nextInt(w), fy = rng.nextInt(h);
+            if (color[fy][fx] != null && !"parchment_0".equals(color[fy][fx])) color[fy][fx] = rng.nextDouble() < 0.5 ? "parchment_2" : "special";
+        }
+        if (rng.nextInt(3) > 0) { // Toepferrille quer ueber die Scherbe: dunkle Linie mit heller Kante darunter
+            int ry = h / 4 + rng.nextInt(Math.max(1, h / 2));
+            for (int xx = 0; xx < w; xx++) {
+                if (ry < h && color[ry][xx] != null && !"parchment_0".equals(color[ry][xx])) color[ry][xx] = "parchment_1";
+                if (ry + 1 < h && color[ry + 1][xx] != null && !"parchment_0".equals(color[ry + 1][xx])) color[ry + 1][xx] = "parchment_2";
+            }
+        }
+        if (rng.nextBoolean()) { // alte Bruchlinie (zusammengesetzte Scherbe): eine gerade, schmale Linie quer durch
+            double a = rng.nextDouble() * Math.PI, x0 = w * (0.3 + rng.nextDouble() * 0.4), y0 = h * (0.3 + rng.nextDouble() * 0.4);
+            for (int k = -Math.max(w, h); k < Math.max(w, h); k++) {
+                int px = (int) Math.round(x0 + Math.cos(a) * k), py = (int) Math.round(y0 + Math.sin(a) * k);
+                if (px >= 0 && px < w && py >= 0 && py < h && color[py][px] != null && !"parchment_0".equals(color[py][px])) color[py][px] = "parchment_1";
+            }
         }
         List<Run> runs = new ArrayList<>();
         for (int yy = 0; yy < h; yy++) {

@@ -12,6 +12,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Haelt das aufgelegte Fragment, wie ein Bilderrahmen. */
 public class LecternBlockEntity extends BlockEntity {
+    /** Aussehen eines Ostrakons am Pult und in den Bildschirmen (RaggedPaper.SHERD). */
+    public static final int OSTRAKON_LOOK = 5;
+
     private ItemStack fragment = ItemStack.EMPTY;
 
     public LecternBlockEntity(BlockPos pos, BlockState state) {
@@ -28,13 +31,21 @@ public class LecternBlockEntity extends BlockEntity {
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
-    /** Index des Platzhalter-Textes, oder -1 wenn nichts auf dem Pult liegt. */
+    /** Index des Textes, den dieser Gegenstand traegt (Manuskript oder Ostrakon), oder -1, wenn es keinen gibt. */
+    public static int indexOfItem(ItemStack stack) {
+        if (stack.getItem() instanceof ManuscriptFragmentItem) return ManuscriptFragmentItem.indexOf(stack);
+        if (stack.getItem() instanceof OstrakonItem) return Ostraka.fragmentIndex(stack);
+        return -1;
+    }
+
+    /** Index des Textes auf dem Pult, oder -1 wenn nichts Lesbares darauf liegt. */
     public int debugFragmentIndex() {
-        return fragment.getItem() instanceof ManuscriptFragmentItem ? ManuscriptFragmentItem.indexOf(fragment) : -1;
+        return indexOfItem(fragment);
     }
 
     /** Zustand des aufgelegten Fragments (0 normal, sonst eine Variante), 0 wenn nichts darauf liegt. */
     public int fragmentVariant() {
+        if (fragment.getItem() instanceof OstrakonItem) return OSTRAKON_LOOK;   // Scherbe statt Papyrus
         return fragment.getItem() instanceof ManuscriptFragmentItem ? ManuscriptFragmentItem.variant(fragment) : 0;
     }
 

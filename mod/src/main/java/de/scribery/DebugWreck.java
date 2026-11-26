@@ -38,6 +38,8 @@ public final class DebugWreck {
     private final RandomSource random;
     private final int load;               // Ladung 1 (eine Amphore) bis 10 (komplett voll)
     private int placed, amphorae;
+    private final java.util.Set<Long> wet = new java.util.HashSet<>();   // Zellen, die vor dem Bau unter Wasser lagen
+    private de.scribery.core.TerrainShift fit;   // null = starr, sonst folgt das Schiff dem Boden
 
     /** Ergebnis: gesetzte Bloecke insgesamt und davon Amphoren (alle Varianten). */
     public record Result(int blocks, int amphorae) {}
@@ -61,7 +63,21 @@ public final class DebugWreck {
      * @param onSide {@code true}: das Schiff liegt auf der Seite, sonst aufrecht
      */
     public static Result build(LevelAccessor level, BlockPos origin, Direction facing, int load, boolean onSide) {
+        return build(level, origin, facing, load, onSide, null);
+    }
+
+    /**
+     * Wie {@link #build(LevelAccessor, BlockPos, Direction, int, boolean)}, aber das Schiff folgt dem Boden: {@code ground} liefert die
+     * Hoehe des obersten festen Blocks an (x, z). Jeder Abschnitt wird bis zu 4 Bloecke nach oben oder unten verschoben, laengs
+     * und quer, sanft geglaettet. Ohne {@code ground} liegt das Schiff starr wie bisher.
+     */
+    public static Result build(LevelAccessor level, BlockPos origin, Direction facing, int load, boolean onSide,
+            java.util.function.IntBinaryOperator ground) {
         DebugWreck w = new DebugWreck(level, origin, facing, load, onSide);
+        if (ground != null) {
+            w.fit = new de.scribery.core.TerrainShift(-16, 16, -12, 12, 4, 4, 1, origin.getY(),
+                    (u, v) -> w.alongX ? ground.applyAsInt(origin.getX() + u, origin.getZ() + v) : ground.applyAsInt(origin.getX() + v, origin.getZ() + u));
+        }
         w.dune();
         w.hull();
         w.cargo();
@@ -85,7 +101,8 @@ public final class DebugWreck {
 
     /** Weltposition: u laengs, lat quer, h hoch, vom Kielpunkt aus. */
     private BlockPos world(int u, int lat, int h) {
-        return alongX ? origin.offset(u, h, lat) : origin.offset(lat, h, u);
+        BlockPos p = alongX ? origin.offset(u, h, lat) : origin.offset(lat, h, u);
+        return fit == null ? p : p.above(fit.shift(u, lat));
     }
 
     /**
@@ -120,11 +137,23 @@ public final class DebugWreck {
     private void put(BlockPos pos, BlockState state) {
         placed++;
         if (!StructureBuilder.inClip(pos)) return;  // Weltgenerierung: ausserhalb des Chunks nicht lesen oder schreiben
-        // Unter Wasser mit Wasser fuellen, wo der Block es kann (Zaeune, Platten)
-        if (state.hasProperty(BlockStateProperties.WATERLOGGED) && level.getFluidState(pos).is(FluidTags.WATER)) {
+        // Unter Wasser mit Wasser fuellen, wo der Block es kann (Zaeune, Platten). Auch dort, wo vorher Wasser war und die Duene
+        // es durch Sand ersetzt hat (sonst bleiben Luftblasen im Wrack).
+        long key = pos.asLong();
+        boolean wasWet = wet.contains(key) || level.getFluidState(pos).is(FluidTags.WATER);
+        if (wasWet) wet.add(key);
+        if (wasWet && state.hasProperty(BlockStateProperties.WATERLOGGED)) {
             state = state.setValue(BlockStateProperties.WATERLOGGED, true);
         }
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+    }
+
+    /** Wie {@link #put}, aber nur wenn darunter ein fester Block steht, damit Zaeune und Bretter nicht in der Luft haengen. */
+    private void putSupported(BlockPos pos, BlockState state) {
+        if (!StructureBuilder.inClip(pos)) return;
+        BlockState below = level.getBlockState(pos.below());
+        if (below.isAir() || below.canBeReplaced() || !below.getFluidState().isEmpty() && below.getBlock() == Blocks.WATER) return;
+        put(pos, state);
     }
 
     /** Stamm in Richtung des Schiffs: beim gekippten Schiff werden senkrechte Staemme waagerecht und umgekehrt. */
@@ -146,10 +175,22 @@ public final class DebugWreck {
                 double e = Math.pow(u / (HALF + 3.5), 2) + Math.pow(v / (lat + 0.5), 2);
                 if (e > 1) continue;
                 put(ground(u, v, -1), random.nextInt(7) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.SAND.defaultBlockState());
+                if (fit != null) support(u, v);
                 boolean insideHull = !side && Math.abs(v) <= halfWidth(u) && Math.abs(u) <= HALF;
                 if (!insideHull && e > 0.3 && random.nextInt(3) > 0) put(ground(u, v, 0), Blocks.SAND.defaultBlockState());
                 if (!insideHull && e > 0.6 && random.nextInt(4) == 0) put(ground(u, v, 1), Blocks.SAND.defaultBlockState());
             }
+        }
+    }
+
+    /** Wo der Boden unter der verschobenen Duene tiefer liegt, wird mit Sand nach unten aufgefuellt (hoechstens 5 Bloecke), damit nichts schwebt. */
+    private void support(int u, int v) {
+        for (int k = 2; k <= 6; k++) {
+            BlockPos p = ground(u, v, -k);
+            if (!StructureBuilder.inClip(p)) return;
+            BlockState s = level.getBlockState(p);
+            if (!s.isAir() && !s.getFluidState().is(FluidTags.WATER)) return;
+            level.setBlock(p, Blocks.SAND.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
     }
 
@@ -175,8 +216,8 @@ public final class DebugWreck {
             }
             // Spanten: alle zwei Bloecke ragt ein Rippenbogen ueber die Bordwand hinaus
             if (Math.floorMod(u, 2) == 0) {
-                if (kept(w) && random.nextInt(5) > 0) put(at(u, w, rise + 1), rib);
-                if (random.nextInt(3) > 0) put(at(u, -w, rise + 1), rib);
+                if (kept(w) && random.nextInt(5) > 0) putSupported(at(u, w, rise + 1), rib);
+                if (random.nextInt(3) > 0) putSupported(at(u, -w, rise + 1), rib);
             }
         }
         // Deckbalken quer, an zwei Stellen, teilweise abgebrochen
@@ -189,10 +230,10 @@ public final class DebugWreck {
         for (int h = 0; h <= 4; h++) {
             if (h < 4 || random.nextBoolean()) put(at(HALF, 0, h), log(Blocks.DARK_OAK_LOG, Direction.Axis.Y));
         }
-        put(at(-HALF, 0, 6), rib);                       // Spitze des Stevens
+        putSupported(at(-HALF, 0, 6), rib);                       // Spitze des Stevens
         // Mastrest mit Splittern
         for (int h = 1; h <= 3; h++) put(at(-3, 0, h), log(Blocks.STRIPPED_OAK_LOG, Direction.Axis.Y));
-        put(at(-3, 0, 4), rib);
+        putSupported(at(-3, 0, 4), rib);
         if (kept(1)) put(at(-3, 1, 1), log(Blocks.STRIPPED_OAK_LOG, crossAxis()));   // Mastfisch
         if (side) debris();
     }
@@ -206,8 +247,8 @@ public final class DebugWreck {
         BlockState rib = Blocks.SPRUCE_FENCE.defaultBlockState();
         for (int i = 0; i < 26; i++) {
             int u = -HALF + 1 + random.nextInt(2 * HALF - 1), lat = -1 - random.nextInt(4);
-            put(world(u, lat, 0), random.nextInt(4) == 0 ? rib : plank);
-            if (random.nextInt(5) == 0) put(world(u, lat, 1), random.nextBoolean() ? rib : plank);
+            putSupported(world(u, lat, 0), random.nextInt(4) == 0 ? rib : plank);
+            if (random.nextInt(5) == 0) putSupported(world(u, lat, 1), random.nextBoolean() ? rib : plank);
         }
     }
 
