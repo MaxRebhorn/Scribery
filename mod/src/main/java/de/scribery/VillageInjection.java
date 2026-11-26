@@ -28,7 +28,7 @@ import org.slf4j.LoggerFactory;
 public final class VillageInjection {
     private static final Logger LOG = LoggerFactory.getLogger("scribery-village");
     /** Gewicht im Haeuser-Pool (die Vanilla-Haeuser wiegen zusammen etwa 40 bis 60): so steht in etwa zwei von drei Doerfern ein Haus (Test mit Gewicht 10: 3 von 4 Doerfern, teils 2 bis 4 Haeuser). */
-    static final int WEIGHT = 6;
+    static final int WEIGHT = 12;
 
     private VillageInjection() {}
 

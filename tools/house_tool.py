@@ -242,6 +242,38 @@ def extract_house(world, x0, x1, z0, z1, y0=-61, ytop=-40):
     print("  Ursprung", mn, "Groesse", size, len(blocks), "Bloecke,", interior, "Innenluft")
     return size, blocks
 
+PANE = lambda n: n.endswith("glass_pane") or n == "minecraft:iron_bars"
+FENCE = lambda n: n.endswith("_fence") and "nether_brick" not in n
+SKIP = ("stairs", "slab", "wall", "fence", "pane", "door", "trapdoor", "carpet", "lantern", "sign", "bed", "button", "torch",
+        "ladder", "air", "flower_pot", "candle", "bars")
+FULL = ("planks", "log", "wood", "sandstone", "terracotta", "stone", "bricks", "cobblestone", "dirt", "wool", "concrete",
+        "bookshelf", "_block", "barrel", "mud")
+
+def full_cube(n):
+    return not any(k in n for k in SKIP) and n.endswith(FULL)
+
+def fix_connections(blocks):
+    """Scheiben und Zaeune verbinden sich mit Nachbarn. Beim Setzen aus dem Code (ohne Block-Updates) blieben sie einzeln stehen."""
+    dirs = {"north": (0, 0, -1), "south": (0, 0, 1), "east": (1, 0, 0), "west": (-1, 0, 0)}
+    out = {}
+    changed = 0
+    for p, (st, nbt) in blocks.items():
+        n = st[0]
+        if PANE(n) or FENCE(n):
+            props = dict(st[1])
+            for d, (dx, dy, dz) in dirs.items():
+                q = (p[0] + dx, p[1] + dy, p[2] + dz)
+                nb = blocks.get(q)
+                nn = nb[0][0] if nb else "minecraft:air"
+                if PANE(n): ok = PANE(nn) or full_cube(nn)
+                else: ok = FENCE(nn) or "fence_gate" in nn or full_cube(nn)
+                props[d] = "true" if ok else "false"
+            if props != st[1]: changed += 1
+            st = (n, props)
+        out[p] = (st, nbt)
+    print("  Verbindungen angepasst:", changed)
+    return out
+
 def variant(blocks, style, villagers):
     mapping = STYLES.get(style)
     out = {}
@@ -266,6 +298,7 @@ def main():
     for name, x0, x1, z0, z1, styles in jobs:
         print(name)
         size, blocks = extract_house(world, x0, x1, z0, z1)
+        blocks = fix_connections(blocks)
         for st in styles:
             out = variant(blocks, st, VILLAGERS[st])
             if write:

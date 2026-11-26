@@ -61,9 +61,9 @@ public class ScriberyPiece extends StructurePiece {
                     RandomSource r = RandomSource.create(seed);
                     DebugWreck.build(level, origin, facing, 2 + r.nextInt(8), r.nextInt(4) == 0, ground(level, generator));
                 }
-                case CARAVAN -> DebugStructures.frozenCaravan(level, origin, facing);
-                case WANDERER -> DebugStructures.frozenWanderer(level, origin, facing);
-                case GRAVE -> DebugStructures.soldierGrave(level, origin, facing);
+                case CARAVAN -> DebugStructures.frozenCaravan(level, origin, facing, ground(level, generator));
+                case WANDERER -> DebugStructures.frozenWanderer(level, origin, facing, ground(level, generator));
+                case GRAVE -> DebugStructures.soldierGrave(level, origin, facing, ground(level, generator));
                 case CATACOMB -> DebugStructures.catacombChurch(level, origin, facing, false);
                 case CATACOMB_DESERT -> DebugStructures.catacombChurch(level, origin, facing, true);
                 case HOUSE_SAND -> DebugStructures.buriedHouse(level, origin, facing, false, ground(level, generator));

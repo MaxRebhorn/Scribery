@@ -58,13 +58,20 @@ final class DebugStructures {
 
     /** Zwei Wagen im Eis, Ladung aus Amphoren, Faessern und Eisbloecken mit Fragment, dazu ein kaltes Lager. Etwa 28 lang. */
     static int frozenCaravan(LevelAccessor level, BlockPos origin, Direction facing) {
+        return frozenCaravan(level, origin, facing, null);
+    }
+
+    /** Mit {@code ground} folgt die Karawane dem Gelaende (hoechstens 4 Bloecke, geglaettet). */
+    static int frozenCaravan(LevelAccessor level, BlockPos origin, Direction facing, java.util.function.IntBinaryOperator ground) {
         StructureBuilder b = new StructureBuilder(level, origin, facing);
+        if (ground != null) b.followTerrain(-3, 30, -7, 7, 4, 2, ground);
         // Eisfeld unter der Karawane
         for (int u = -3; u <= 30; u++) {
             for (int v = -7; v <= 7; v++) {
                 double e = Math.pow((u - 13.5) / 17.0, 2) + Math.pow(v / 7.5, 2);
                 if (e > 1) continue;
                 b.put(u, v, 0, b.chance(35) ? Blocks.PACKED_ICE : b.chance(30) ? Blocks.ICE : Blocks.SNOW_BLOCK);
+                if (ground != null) b.fillDown(u, v, Blocks.SNOW_BLOCK.defaultBlockState(), 6);
             }
         }
         wagon(b, 3, true);
@@ -131,11 +138,17 @@ final class DebugStructures {
 
     /** Die kleine Fassung: eine Spur im Schnee, ein eingeschneiter Wanderer mit Gepaeck, Eis und einem eingefrorenen Fragment. */
     static int frozenWanderer(LevelAccessor level, BlockPos origin, Direction facing) {
+        return frozenWanderer(level, origin, facing, null);
+    }
+
+    static int frozenWanderer(LevelAccessor level, BlockPos origin, Direction facing, java.util.function.IntBinaryOperator ground) {
         StructureBuilder b = new StructureBuilder(level, origin, facing);
+        if (ground != null) b.followTerrain(-14, 9, -4, 5, 4, 2, ground);
         for (int u = -6; u <= 9; u++) {
             for (int v = -4; v <= 5; v++) {
                 double e = Math.pow((u - 1.5) / 8.0, 2) + Math.pow((v - 0.5) / 5.0, 2);
                 if (e <= 1 && b.chance(60)) b.put(u, v, 0, b.chance(50) ? Blocks.PACKED_ICE : Blocks.SNOW_BLOCK);
+                if (ground != null && e <= 1) b.fillDown(u, v, Blocks.SNOW_BLOCK.defaultBlockState(), 6);
             }
         }
         // Eingeschneiter Hügel, darunter liegt der Wanderer
@@ -174,13 +187,19 @@ final class DebugStructures {
 
     /** Flaches Grab im Moor: Schlammhuegel, halb versunkene Randbalken, Speer, Fundboeden mit dem Amulett darunter. */
     static int soldierGrave(LevelAccessor level, BlockPos origin, Direction facing) {
+        return soldierGrave(level, origin, facing, null);
+    }
+
+    static int soldierGrave(LevelAccessor level, BlockPos origin, Direction facing, java.util.function.IntBinaryOperator ground) {
         StructureBuilder b = new StructureBuilder(level, origin, facing);
+        if (ground != null) b.followTerrain(-3, 8, -4, 4, 4, 2, ground);
         for (int u = -3; u <= 8; u++) {
             for (int v = -4; v <= 4; v++) {
                 double e = Math.pow((u - 2.5) / 6.0, 2) + Math.pow(v / 4.5, 2);
                 if (e > 1) continue;
                 b.put(u, v, 0, b.chance(85) ? Blocks.MUD : Blocks.MOSS_BLOCK);
                 b.put(u, v, -1, Blocks.MUD);
+                if (ground != null) b.fillDown(u, v - 0, Blocks.MUD.defaultBlockState(), 1 + 5);
             }
         }
         // Huegel

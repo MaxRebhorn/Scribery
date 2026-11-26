@@ -83,6 +83,17 @@ final class StructureBuilder {
         return inClip(pos) ? level.getBlockState(pos) : Blocks.AIR.defaultBlockState();
     }
 
+    /** Fuellt unter der Stelle (u, v) bis zu {@code depth} Luft- oder Pflanzenbloecke mit {@code state}, damit angehobene Abschnitte nicht schweben. */
+    void fillDown(int u, int v, BlockState state, int depth) {
+        BlockPos p = at(u, v, -1);
+        for (int i = 0; i < depth; i++) {
+            BlockState st = stateAt(p);
+            if (!(st.isAir() || st.canBeReplaced())) break;
+            put(p, state);
+            p = p.below();
+        }
+    }
+
     void put(int u, int v, int h, Block block) {
         put(at(u, v, h), block.defaultBlockState());
     }
