@@ -14,9 +14,8 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 /**
- * Ein Fundort aus Suspicious Mud oder Suspicious Sand, aber nur dort, wo ringsum der passende Untergrund liegt.
- * Sand: nur auf Sand, dessen acht Nachbarn auch Sand sind. Schlamm: ein kleiner Schlammfleck (Radius 2 bis 3) im Gelaende,
- * die Fundbloecke sitzen nur in dessen Innerem, nie am Rand. So liegt kein einzelner Block mitten im Gras.
+ * Ein Fundort aus Suspicious Mud oder Suspicious Sand, nur dort, wo ringsum schon Schlamm bzw. Sand liegt (alle acht Nachbarn).
+ * Es entsteht nirgends neuer Untergrund; wo es keinen Schlamm oder Sand gibt, gibt es auch keine Funde.
  */
 public class FindSpotFeature extends Feature<FindSpotFeature.Config> {
     public record Config(boolean mud) implements FeatureConfiguration {
@@ -32,73 +31,38 @@ public class FindSpotFeature extends Feature<FindSpotFeature.Config> {
     public boolean place(FeaturePlaceContext<Config> ctx) {
         WorldGenLevel level = ctx.level();
         RandomSource random = ctx.random();
-        BlockPos ground = findGround(level, ctx.origin());
-        if (ground == null) return false;
-        return ctx.config().mud() ? mud(level, random, ground) : sand(level, random, ground);
+        Block block = ctx.config().mud() ? ModBlocks.SUSPICIOUS_MUD.get() : ModBlocks.SUSPICIOUS_SAND.get();
+        java.util.function.Predicate<BlockState> base = ctx.config().mud() ? s -> s.is(Blocks.MUD) : FindSpotFeature::isSand;
+        // Mehrere Versuche in der Naehe: gesetzt wird nur auf vorhandenem Schlamm bzw. Sand, dessen acht Nachbarn auch so sind.
+        // Es wird nie Untergrund erzeugt oder veraendert.
+        boolean placed = false;
+        for (int i = 0; i < 8; i++) {
+            BlockPos start = ctx.origin().offset(random.nextInt(15) - 7, 0, random.nextInt(15) - 7);
+            BlockPos ground = findGround(level, start);
+            if (ground == null || !aroundAll(level, ground, base)) continue;
+            level.setBlock(ground, block.defaultBlockState(), 2);
+            placed = true;
+            for (int k = 0; k < 2; k++) {
+                BlockPos n = ground.offset(random.nextInt(3) - 1, 0, random.nextInt(3) - 1);
+                if (aroundAll(level, n, s -> base.test(s) || s.is(block))) level.setBlock(n, block.defaultBlockState(), 2);
+            }
+            break;
+        }
+        return placed;
     }
 
-    /** Oberster fester Untergrund in der Naehe: von etwas ueber dem Ursprung nach unten, Wasser und Pflanzen werden uebersprungen. */
+    /** Oberster feste Untergrund in der Naehe: von etwas ueber dem Ursprung nach unten. */
     private static BlockPos findGround(WorldGenLevel level, BlockPos origin) {
         for (int dy = 2; dy >= -3; dy--) {
             BlockPos p = origin.above(dy);
-            if (isGround(level.getBlockState(p)) && !level.getBlockState(p.above()).isSolidRender(level, p.above())) return p;
+            BlockState s = level.getBlockState(p);
+            if ((s.is(Blocks.MUD) || isSand(s)) && !level.getBlockState(p.above()).isSolidRender(level, p.above())) return p;
         }
         return null;
-    }
-
-    private static boolean isGround(BlockState s) {
-        return s.is(BlockTags.DIRT) || s.is(BlockTags.SAND) || s.is(Blocks.GRAVEL) || s.is(Blocks.CLAY);
     }
 
     private static boolean isSand(BlockState s) {
         return s.is(Blocks.SAND) || s.is(Blocks.RED_SAND);
-    }
-
-    // ------------------------------------------------------------------ Sand
-
-    private static boolean sand(WorldGenLevel level, RandomSource random, BlockPos ground) {
-        if (!aroundAll(level, ground, FindSpotFeature::isSand)) return false;
-        place(level, ground, ModBlocks.SUSPICIOUS_SAND.get());
-        for (int i = 0; i < 2; i++) {
-            BlockPos n = ground.offset(random.nextInt(3) - 1, 0, random.nextInt(3) - 1);
-            if (aroundAll(level, n, FindSpotFeature::isSand)) place(level, n, ModBlocks.SUSPICIOUS_SAND.get());
-        }
-        return true;
-    }
-
-    // ------------------------------------------------------------------ Schlamm
-
-    private static boolean mud(WorldGenLevel level, RandomSource random, BlockPos ground) {
-        int r = 2 + random.nextInt(2);
-        int y0 = ground.getY();
-        for (int dx = -r; dx <= r; dx++) {
-            for (int dz = -r; dz <= r; dz++) {
-                if (dx * dx + dz * dz > r * r + 1) continue;
-                BlockPos col = surface(level, ground.offset(dx, 0, dz), y0);
-                if (col != null) level.setBlock(col, Blocks.MUD.defaultBlockState(), 2);
-            }
-        }
-        boolean any = false;
-        for (int i = 0; i < 6 && !any; i++) {
-            for (int k = 0; k < 2; k++) {
-                BlockPos c = surface(level, ground.offset(random.nextInt(3) - 1, 0, random.nextInt(3) - 1), y0);
-                if (c != null && aroundAll(level, c, s -> s.is(Blocks.MUD))) {
-                    place(level, c, ModBlocks.SUSPICIOUS_MUD.get());
-                    any = true;
-                }
-            }
-        }
-        return true;
-    }
-
-    /** Der Untergrundblock in der Spalte neben dem Ursprung (hoechstens 2 Bloecke hoeher oder tiefer), oder null. */
-    private static BlockPos surface(WorldGenLevel level, BlockPos near, int y0) {
-        for (int dy = 2; dy >= -2; dy--) {
-            BlockPos p = new BlockPos(near.getX(), y0 + dy, near.getZ());
-            BlockState s = level.getBlockState(p);
-            if ((isGround(s) || s.is(Blocks.MUD)) && !level.getBlockState(p.above()).isSolidRender(level, p.above())) return p;
-        }
-        return null;
     }
 
     // ------------------------------------------------------------------ Hilfen

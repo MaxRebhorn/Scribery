@@ -29,7 +29,6 @@ Als `ore`-Features, die einzelne Blöcke der Oberfläche ersetzen, Schritt `top_
 | Suspicious Sand, verstreut | Sand | beach, warm_ocean, lukewarm_ocean, deep_lukewarm_ocean | 0,33 (neu) |
 | Suspicious Mud (Sumpf, Land und unter Wasser) | Schlamm, Erde, Gras, Lehm, Kies, Sand | swamp, mangrove_swamp | 3 (1) |
 | Suspicious Mud (Wasserschaden) | wie oben | river, beach | 0,67 (0,125) |
-| Suspicious Mud, verstreut (ohne Struktur) | wie oben | Wälder, Taiga, Dschungel, Savanne, Hügel (`is_forest`, `is_taiga`, `is_jungle`, `is_savanna`, `is_hill`), plains, sunflower_plains, meadow, cherry_grove | 0,25 (neu) |
 | Frozen Fragment Block | Eis, Packeis, Blaues Eis | ice_spikes, frozen_ocean, deep_frozen_ocean, frozen_river, snowy_plains, snowy_taiga, frozen_peaks, jagged_peaks, snowy_slopes | wie bisher |
 
 Das Vorkommen ist der Mittelwert aus `count / chance` des platzierten Features (25.11.2026 angehoben). Jedes Vorkommen ersetzt bis zu drei Blöcke der Oberfläche, die passen. Schlamm ist bewusst der häufigste Fund: Er liegt in den meisten Biomen und liefert Fragmente im Wasserschaden-Look. Die Zahlen sind ungetestet und nach dem ersten Spiel zu justieren (`tools/gen_worldgen.py`, Abschnitt „Funde“).

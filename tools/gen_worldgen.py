@@ -103,13 +103,10 @@ place("suspicious_sand_shore", "suspicious_sand", 1, 3,
       mc("beach", "warm_ocean", "lukewarm_ocean", "deep_lukewarm_ocean"))                           # 0.33 je Chunk
 
 # Suspicious Mud: im Sumpf am dichtesten, an Fluessen und Straenden deutlich haeufiger,
-# dazu verstreut in allen anderen Landbiomen, ganz ohne Struktur
+# nur dort, wo es Schlamm gibt (kein erzeugter Schlamm in anderen Gebieten)
 spot("suspicious_mud", "mud")
 place("suspicious_mud_swamp", "suspicious_mud", 6, 2, mc("swamp", "mangrove_swamp"))               # 3 je Chunk
 place("suspicious_mud_water", "suspicious_mud", 2, 3, mc("river", "beach"))                        # 0.67 je Chunk
-place("suspicious_mud_land", "suspicious_mud", 1, 4,
-      ["#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_jungle", "#minecraft:is_savanna", "#minecraft:is_hill",
-       "minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow", "minecraft:cherry_grove"])  # 0.25 je Chunk
 
 # Eingefrorene Fragmente: im Eis der Eisbiome
 ore("frozen_fragment", mc("ice", "packed_ice", "blue_ice"), {"Name": "scribery:frozen_fragment_block"}, 3)
