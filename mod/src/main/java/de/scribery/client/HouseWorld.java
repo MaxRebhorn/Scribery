@@ -34,10 +34,10 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 final class HouseWorld {
     private static final Logger LOG = LogUtils.getLogger();
     private static final boolean ENABLED = Boolean.getBoolean("scribery.houseworld");
-    private static final String NAME = "Scribery Village Houses";
-    private static final String[] NAMES = { "plains", "taiga", "snowy", "desert", "savanna", "stall", "scriptorium" };
-    private static final int[] WIDTH = { 9, 9, 9, 9, 9, 7, 11 };
-    private static final int[] DEPTH = { 11, 11, 11, 11, 11, 6, 13 };
+    private static final String NAME = "Scribery Village Houses Templates";
+    private static final String[] NAMES = { "plains", "taiga", "snowy", "savanna", "desert", "stall" };
+    private static final int[] WIDTH = { 11, 11, 9, 11, 7, 7 };
+    private static final int[] DEPTH = { 14, 14, 11, 14, 10, 6 };
 
     private static int stage, wait = 80, shot, ticks;
     private static BlockPos start;

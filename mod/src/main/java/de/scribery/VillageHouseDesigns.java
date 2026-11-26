@@ -41,12 +41,10 @@ public final class VillageHouseDesigns {
     record Design(String name, int w, int h, int d, java.util.function.Consumer<Builder> build) {}
 
     static final List<Design> NEW = List.of(
-            new Design("desert", 9, 10, 11, VillageHouseDesigns::desert),
-            new Design("savanna", 9, 10, 11, VillageHouseDesigns::savanna),
-            new Design("stall", 7, 8, 6, VillageHouseDesigns::stall),
-            new Design("scriptorium", 11, 14, 13, VillageHouseDesigns::scriptorium));
+            new Design("stall", 7, 8, 6, VillageHouseDesigns::stall));
 
-    private static final String[] EXISTING = { "plains", "taiga", "snowy" };
+    /** Haeuser, die als Vorlage (.nbt) im Mod liegen und so im Dorf stehen. */
+    private static final String[] EXISTING = { "plains", "taiga", "snowy", "savanna", "desert" };
     private static final int SPACING = 18;
 
     private VillageHouseDesigns() {}
@@ -58,12 +56,13 @@ public final class VillageHouseDesigns {
         int i = 0;
         for (String style : EXISTING) {
             BlockPos o = start.offset(i * SPACING, 0, 0);
-            clearArea(level, o, 9, 11, style);
             var tpl = level.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "village_scribe_house_" + style));
+            int w = tpl.map(t -> t.getSize().getX()).orElse(9), d = tpl.map(t -> t.getSize().getZ()).orElse(11);
+            clearArea(level, o, w, d, style);
             if (tpl.isPresent()) {
                 tpl.get().placeInWorld(level, o, o, new StructurePlaceSettings().setIgnoreEntities(true), RandomSource.create(1L), 2);
             }
-            sign(level, o.offset(4, 1, -4), style + " (existing)");
+            sign(level, o.offset(w / 2, 1, -4), style + " (template)");
             i++;
         }
         for (Design d : NEW) {
