@@ -28,5 +28,6 @@ public final class ClientEvents {
     @SubscribeEvent
     static void onClientTick(ClientTickEvent.Post event) {
         SelfTest.tick();
+        HouseWorld.tick();
     }
 }

@@ -56,6 +56,17 @@ public final class ModCommands {
                         .executes(ctx -> structure(ctx, "Catacomb church (stone)", (l, o, f) -> DebugStructures.catacombChurch(l, o, f, false))))
                 .then(Commands.literal("desert")
                         .executes(ctx -> structure(ctx, "Catacomb church (desert)", (l, o, f) -> DebugStructures.catacombChurch(l, o, f, true)))));
+        // /scribery_villagehouses: alle Entwuerfe fuer Schreiberhaeuser in den Doerfern nebeneinander (nach Osten, an der Spielerposition)
+        d.register(Commands.literal("scribery_villagehouses").requires(src -> src.hasPermission(2))
+                .executes(ctx -> {
+                    var src = ctx.getSource();
+                    var level = src.getLevel();
+                    var p = net.minecraft.core.BlockPos.containing(src.getPosition());
+                    int ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, p.getX(), p.getZ()) - 1;
+                    int n = VillageHouseDesigns.placeAll(level, new net.minecraft.core.BlockPos(p.getX(), ground, p.getZ()));
+                    src.sendSuccess(() -> Component.literal(n + " village house designs placed to the east, street side facing north"), true);
+                    return n;
+                }));
         // /scribery_house [sand|mud]
         d.register(Commands.literal("scribery_house").requires(src -> src.hasPermission(2))
                 .executes(ctx -> structure(ctx, "Buried house (sand)", (l, o, f) -> DebugStructures.buriedHouse(l, o, f, false)))

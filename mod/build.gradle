@@ -25,6 +25,12 @@ neoForge {
             client()
             systemProperty 'scribery.selftest', 'true'
         }
+        // Legt eine flache Testwelt "Scribery Village Houses" an, setzt alle Dorfhaus-Entwuerfe nebeneinander und macht Screenshots
+        // (siehe client/HouseWorld). Die Welt liegt danach unter run/saves und laesst sich mit runClient oeffnen.
+        houseworld {
+            client()
+            systemProperty 'scribery.houseworld', 'true'
+        }
         // Testserver fuer die Weltgenerierung: gradlew runServer -Pwgtest=scribery:catacomb,scribery:grave (siehe WorldgenTest)
         server {
             server()
