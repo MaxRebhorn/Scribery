@@ -143,7 +143,7 @@ final class HouseWorld {
         Path saves = mc.gameDirectory.toPath().resolve("saves");
         if (!Files.isDirectory(saves)) return;
         try (Stream<Path> dirs = Files.list(saves)) {
-            for (Path d : (Iterable<Path>) dirs.filter(p -> p.getFileName().toString().startsWith(NAME))::iterator) {
+            for (Path d : (Iterable<Path>) dirs.filter(p -> p.getFileName().toString().equals(NAME))::iterator) {
                 try (Stream<Path> all = Files.walk(d)) {
                     all.sorted(Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
                 }

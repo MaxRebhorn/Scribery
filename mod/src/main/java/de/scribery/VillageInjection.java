@@ -20,8 +20,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Haengt das Schreiberhaus (Pult, Presse, Buecherregale) an die Haeuser der Dorftypen Ebene, Taiga und Schnee an.
- * Wueste und Savanne (Akazien) bekommen es nicht. Die Vorlagen liegen unter data/scribery/structure/village_scribe_house_*.nbt
+ * Haengt das Schreiberhaus (Pult, Presse, Buecherregale) an die Haeuser der Dorftypen Ebene, Taiga, Schnee, Savanne und Wueste an.
+ * Ebene, Taiga und Savanne nutzen dasselbe zweistoeckige Haus in der Holzart des Bioms (tools/house_tool.py), die Wueste ein eigenes. Die Vorlagen liegen unter data/scribery/structure/village_scribe_house_*.nbt
  * (gebaut von DebugVillageHouse); eingehaengt wird beim Serverstart in den bestehenden Pool, damit andere Mods ihre Eintraege behalten.
  */
 @EventBusSubscriber(modid = Scribery.MODID)
@@ -38,6 +38,8 @@ public final class VillageInjection {
         inject(pools, "minecraft:village/plains/houses", "scribery:village_scribe_house_plains");
         inject(pools, "minecraft:village/taiga/houses", "scribery:village_scribe_house_taiga");
         inject(pools, "minecraft:village/snowy/houses", "scribery:village_scribe_house_snowy");
+        inject(pools, "minecraft:village/savanna/houses", "scribery:village_scribe_house_savanna");
+        inject(pools, "minecraft:village/desert/houses", "scribery:village_scribe_house_desert");
     }
 
     @SuppressWarnings("unchecked")
