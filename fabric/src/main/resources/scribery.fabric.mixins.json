@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.scribery.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PoiTypesInvoker",
+    "SpawnPlacementsMixin",
+    "StructureTemplatePoolAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

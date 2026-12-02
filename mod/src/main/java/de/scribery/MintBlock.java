@@ -16,7 +16,6 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -93,12 +92,12 @@ public class MintBlock extends FacingBlock implements EntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
-        int ticks = held.getBurnTime(RecipeType.SMELTING);
+        int ticks = Platform.get().burnTime(held);
         if (ticks <= 0 || !(level.getBlockEntity(pos) instanceof MintBlockEntity be)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {
-            ItemStack rest = held.getCraftingRemainingItem();
+            ItemStack rest = Platform.get().remainder(held);
             if (!player.getAbilities().instabuild) {
                 held.shrink(1);
                 if (!rest.isEmpty()) {

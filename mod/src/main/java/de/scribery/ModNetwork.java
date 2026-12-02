@@ -12,8 +12,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
 
 /**
  * Nachrichten vom Client zum Server. Der Server prueft jede: Entfernung, Block und dass der Client nie mehr
@@ -106,18 +108,30 @@ public final class ModNetwork {
         }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var r = event.registrar("1");
-        r.playToClient(SyncArchive.TYPE, SyncArchive.CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> de.scribery.client.ClientArchive.set(ArchiveData.fromEntries(p.entries()))));
-        r.playToServer(CommitCabinet.TYPE, CommitCabinet.CODEC, (p, ctx) -> ctx.enqueueWork(() -> commit(p, ctx)));
-        r.playToServer(TakeItem.TYPE, TakeItem.CODEC, (p, ctx) -> ctx.enqueueWork(() -> take(p, ctx)));
-        r.playToServer(Refill.TYPE, Refill.CODEC, (p, ctx) -> ctx.enqueueWork(() -> refill(p, ctx)));
-        r.playToServer(CommitDesk.TYPE, CommitDesk.CODEC, (p, ctx) -> ctx.enqueueWork(() -> commitDesk(p, ctx)));
+    /** Was der Lader zum Anmelden der Nachrichten anbietet. Die Handler laufen im Haupt-Thread (Server: mit dem Absender). */
+    public interface Registrar {
+        <T extends CustomPacketPayload> void toServer(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
+                BiConsumer<T, ServerPlayer> handler);
+
+        <T extends CustomPacketPayload> void toClient(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
+                Consumer<T> handler);
     }
 
-    private static void commitDesk(CommitDesk p, IPayloadContext ctx) {
-        if (!(ctx.player() instanceof ServerPlayer player)) return;
+    /** Vom Lader aufgerufen: meldet alle Nachrichten des Mods an. */
+    public static void register(Registrar r) {
+        r.toClient(SyncArchive.TYPE, SyncArchive.CODEC, p -> de.scribery.client.ClientArchive.set(ArchiveData.fromEntries(p.entries())));
+        r.toServer(CommitCabinet.TYPE, CommitCabinet.CODEC, ModNetwork::commit);
+        r.toServer(TakeItem.TYPE, TakeItem.CODEC, ModNetwork::take);
+        r.toServer(Refill.TYPE, Refill.CODEC, ModNetwork::refill);
+        r.toServer(CommitDesk.TYPE, CommitDesk.CODEC, ModNetwork::commitDesk);
+    }
+
+    /** Vom Client zum Server schicken. */
+    public static void sendToServer(CustomPacketPayload payload) {
+        Platform.get().sendToServer(payload);
+    }
+
+    private static void commitDesk(CommitDesk p, ServerPlayer player) {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
         if (!(player.level().getBlockEntity(p.pos()) instanceof DeskBlockEntity be)) return;
         SheetData sheet = be.sheetData();
@@ -130,8 +144,7 @@ public final class ModNetwork {
         player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
     }
 
-    private static void take(TakeItem p, IPayloadContext ctx) {
-        if (!(ctx.player() instanceof ServerPlayer player)) return;
+    private static void take(TakeItem p, ServerPlayer player) {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
         var be = player.level().getBlockEntity(p.pos());
         net.minecraft.world.item.ItemStack back = net.minecraft.world.item.ItemStack.EMPTY;
@@ -147,8 +160,7 @@ public final class ModNetwork {
         player.level().playSound(null, p.pos(), SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1f, 1f);
     }
 
-    private static void refill(Refill p, IPayloadContext ctx) {
-        if (!(ctx.player() instanceof ServerPlayer player)) return;
+    private static void refill(Refill p, ServerPlayer player) {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
         if (!(player.level().getBlockEntity(p.pos()) instanceof CabinetBlockEntity be)) return;
         var inv = player.getInventory();
@@ -171,8 +183,7 @@ public final class ModNetwork {
         player.level().playSound(null, p.pos(), SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6f, 1.2f);
     }
 
-    private static void commit(CommitCabinet p, IPayloadContext ctx) {
-        if (!(ctx.player() instanceof ServerPlayer player)) return;
+    private static void commit(CommitCabinet p, ServerPlayer player) {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
         if (!(player.level().getBlockEntity(p.pos()) instanceof CabinetBlockEntity be)) return;
         if (!be.commit(p.lost().stream().mapToInt(Integer::intValue).toArray(), p.inkUsed(), p.paperUsed(), p.forme())) return;

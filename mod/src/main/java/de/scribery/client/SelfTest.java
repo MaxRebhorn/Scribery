@@ -409,7 +409,7 @@ final class SelfTest {
             @Override
             public void render(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float pt) {
                 g.fill(0, 0, width, height, 0xFF3A3640);
-                var all = new java.util.ArrayList<net.neoforged.neoforge.registries.DeferredBlock<net.minecraft.world.level.block.Block>>();
+                var all = new java.util.ArrayList<de.scribery.Reg.Entry<net.minecraft.world.level.block.Block>>();
                 all.add(de.scribery.ModBlocks.AMPHORA);
                 all.addAll(de.scribery.ModBlocks.AMPHORA_VARIANTS);
                 float s = Math.min(6f, (width - 10) / (all.size() * 20f));

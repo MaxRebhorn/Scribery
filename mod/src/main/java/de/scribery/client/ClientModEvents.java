@@ -1,25 +1,18 @@
 package de.scribery.client;
 
-import de.scribery.ModBlockEntities;
-import de.scribery.Scribery;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import de.scribery.DeskBlockEntity;
+import de.scribery.LecternBlockEntity;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
-@EventBusSubscriber(modid = Scribery.MODID, value = Dist.CLIENT)
+/** Renderer und Screens des Mods; der Lader meldet sie an. */
 public final class ClientModEvents {
     private ClientModEvents() {}
 
-    @SubscribeEvent
-    static void onRegisterScreens(RegisterMenuScreensEvent event) {
-        event.register(de.scribery.ModMenus.MINT.get(), MintScreen::new);
+    public static BlockEntityRendererProvider<LecternBlockEntity> lecternRenderer() {
+        return ctx -> new LecternRenderer<>(LecternBlockEntity::fragment, 13 / 16.0 + 0.01, 1 / 16.0);
     }
 
-    @SubscribeEvent
-    static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlockEntities.LECTERN.get(), ctx -> new LecternRenderer<>(de.scribery.LecternBlockEntity::fragment, 13 / 16.0 + 0.01, 1 / 16.0));
-        event.registerBlockEntityRenderer(ModBlockEntities.DESK.get(), ctx -> new LecternRenderer<>(de.scribery.DeskBlockEntity::sheet, 12 / 16.0 + 0.01, 1 / 16.0));
+    public static BlockEntityRendererProvider<DeskBlockEntity> deskRenderer() {
+        return ctx -> new LecternRenderer<>(DeskBlockEntity::sheet, 12 / 16.0 + 0.01, 1 / 16.0);
     }
 }

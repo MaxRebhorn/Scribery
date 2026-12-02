@@ -183,7 +183,7 @@ public class PressScreen extends StationScreen {
             for (int i = 0; i < REFILL.length; i++) {
                 if (!in(refillRect(i), x, y, 0)) continue;
                 if (bench.cabinetPos == null) flash("No cabinet to refill");
-                else net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+                else de.scribery.ModNetwork.sendToServer(
                         new de.scribery.ModNetwork.Refill(bench.cabinetPos, i));
                 sound(SoundEvents.STONE_BUTTON_CLICK_ON, 1.0f, 0.5f);
                 return;
@@ -352,7 +352,7 @@ public class PressScreen extends StationScreen {
                     log.get(i).page(), log.get(i).lines()));
         }
         bench.sheetsSent = log.size();
-        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new de.scribery.ModNetwork.CommitCabinet(
+        de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CommitCabinet(
                 bench.cabinetPos, lost, inkUsed, paperUsed, forme, sheets));
         bench.snapshot();
     }

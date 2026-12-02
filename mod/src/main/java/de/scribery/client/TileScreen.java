@@ -203,7 +203,7 @@ public class TileScreen extends StationScreen {
     /** Meldet dem Server Tinte und Taefelchen, bei fertiger Uebersetzung auch den Text. Ohne Tisch (Debug) passiert nichts. */
     private void commit(java.util.List<String> english) {
         if (bench.deskPos == null) return;
-        net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+        de.scribery.ModNetwork.sendToServer(
                 new de.scribery.ModNetwork.CommitDesk(bench.deskPos, session.ink(), session.tablets(), english));
         bench.deskInk = session.ink();
         bench.deskTablets = session.tablets();
@@ -289,7 +289,7 @@ public class TileScreen extends StationScreen {
         syncPage();
 
         if (bench.deskPos != null && in(takeRect(), x, y, 0)) {
-            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new de.scribery.ModNetwork.TakeItem(bench.deskPos));
+            de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.TakeItem(bench.deskPos));
             onClose();
             return;
         }

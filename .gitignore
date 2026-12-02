@@ -10,3 +10,7 @@ __pycache__/
 *.pyc
 .venv/
 backups/
+
+run-fabric/
+fabric/.gradle/
+fabric/build/

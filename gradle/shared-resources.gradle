@@ -1,0 +1,19 @@
+// Gemeinsame Quellen der Ressourcen (Raster, Palette, Manuskripte, Platzhalter); von mod/ und fabric/ eingebunden.
+processResources {
+    // Raster und Palette haben genau eine Quelle: art/.
+    from(rootProject.file('art')) {
+        include 'layout.json', 'tiles-layout.json', 'palette.json'
+        into 'assets/scribery/ui'
+    }
+    // Die Manuskripte des Spiels, erzeugt von tools/build_manuscripts.py.
+    from(rootProject.file('tools/data')) {
+        // Reihenfolge ist die Reihenfolge im Evangelium: P1-P21 (Prolog), danach P22-P1540.
+        include 'manuscripts.john1.json', 'manuscripts.john-rest.json', 'chapters.json', 'find-pools.json', 'ostraka-jokes.json', 'ostraka.json'
+        into 'assets/scribery/data'
+    }
+    // Platzhalter-Fragmente fuer /scribery debug.
+    from(rootProject.file('tools/examples')) {
+        include 'fragments.example.json'
+        into 'assets/scribery/debug'
+    }
+}

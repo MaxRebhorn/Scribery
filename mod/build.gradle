@@ -13,6 +13,12 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
+// Gemeinsamer Code liegt in src/main (auch fuer das Fabric-Modul); NeoForge-spezifisches in src/neoforge.
+sourceSets.main {
+    java.srcDir 'src/neoforge/java'
+    resources.srcDir 'src/neoforge/resources'
+}
+
 neoForge {
     version = neo_version
 
@@ -66,23 +72,9 @@ processResources {
     inputs.properties props
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
 
-    // Raster und Palette haben genau eine Quelle: art/.
-    from(rootProject.file('art')) {
-        include 'layout.json', 'tiles-layout.json', 'palette.json'
-        into 'assets/scribery/ui'
-    }
-    // Die Manuskripte des Spiels, erzeugt von tools/build_manuscripts.py.
-    from(rootProject.file('tools/data')) {
-        // Reihenfolge ist die Reihenfolge im Evangelium: P1-P21 (Prolog), danach P22-P1540.
-        include 'manuscripts.john1.json', 'manuscripts.john-rest.json', 'chapters.json', 'find-pools.json', 'ostraka-jokes.json', 'ostraka.json'
-        into 'assets/scribery/data'
-    }
-    // Platzhalter-Fragmente fuer /scribery debug.
-    from(rootProject.file('tools/examples')) {
-        include 'fragments.example.json'
-        into 'assets/scribery/debug'
-    }
 }
+
+apply from: rootProject.file('gradle/shared-resources.gradle')
 
 jar {
     from project(':core').sourceSets.main.output

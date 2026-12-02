@@ -26,9 +26,6 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 
 /**
  * Handel des Scribe Villagers. Die Liste kommt aus core/ScribeTrades (Preise: ScribePrices), hier werden daraus die
@@ -37,22 +34,15 @@ import net.neoforged.neoforge.event.village.VillagerTradesEvent;
  * Vanilla waehlt je Stufe zufaellig nur zwei Eintraege aus der Liste. Damit das Angebot fest ist, steht je Stufe genau ein
  * Eintrag in der Liste ({@link LevelListing}); der haengt alle Angebote der Stufe selbst an die Angebotsliste des Dorfbewohners.
  */
-@EventBusSubscriber(modid = Scribery.MODID)
 public final class ScribeTradeEvents {
     private ScribeTradeEvents() {}
 
     public static final TagKey<Structure> MAP_TARGETS =
             TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "scribe_map_targets"));
 
-    @SubscribeEvent
-    static void onTrades(VillagerTradesEvent event) {
-        ResourceLocation key = BuiltInRegistries.VILLAGER_PROFESSION.getKey(event.getType());
-        if (!ModVillagers.SCRIBE.getId().equals(key)) return;
-        for (int level = 1; level <= 5; level++) {
-            List<ItemListing> list = new ArrayList<>();
-            list.add(new LevelListing(level));
-            event.getTrades().put(level, list);
-        }
+    /** Der einzige Handelseintrag einer Stufe (1 bis 5); der Lader setzt ihn als Angebotsliste des Schreibers ein. */
+    public static ItemListing listing(int level) {
+        return new LevelListing(level);
     }
 
     /** Alle Angebote einer Stufe; das erste wird zurueckgegeben, die uebrigen gleich an die Angebotsliste angehaengt. */

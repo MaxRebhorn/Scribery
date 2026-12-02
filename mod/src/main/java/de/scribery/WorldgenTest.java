@@ -12,26 +12,21 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
  * Nur zum Testen: Laeuft der Server mit {@code -Pwgtest=scribery:catacomb,scribery:grave}, setzt er jede dieser Strukturen
  * mit {@code /place structure} (also ueber die echte Weltgenerierung), zaehlt die Bloecke des Mods im Bereich, schreibt das
  * Ergebnis ins Log und beendet sich. Ohne die Eigenschaft passiert nichts.
  */
-@EventBusSubscriber(modid = Scribery.MODID)
 public final class WorldgenTest {
     private static final Logger LOG = LoggerFactory.getLogger("scribery-worldgentest");
 
     private WorldgenTest() {}
 
-    @SubscribeEvent
-    static void onStarted(ServerStartedEvent event) {
+    /** Vom Lader aufgerufen, wenn der Server gestartet ist. */
+    public static void onStarted(MinecraftServer server) {
         String spec = System.getProperty("scribery.worldgentest", "");
         if (spec.isBlank()) return;
-        MinecraftServer server = event.getServer();
         ServerLevel level = server.overworld();
         CommandSourceStack src = server.createCommandSourceStack().withPermission(4);
         int i = 0;

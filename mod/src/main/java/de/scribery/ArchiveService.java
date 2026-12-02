@@ -7,16 +7,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Das Eintragen ins Manuscript Archive und das Senden der Sammlung zum Client. Laeuft nur auf dem Server; der Client
  * bekommt die Sammlung beim Anmelden und nach jeder Aenderung (SyncArchive) und zeigt sie nur an.
  */
-@EventBusSubscriber(modid = Scribery.MODID)
 public final class ArchiveService {
     /** Ergebnis eines Eintragsversuchs. */
     public enum Result { ADDED, ALREADY_THERE, NOT_ACCEPTED }
@@ -24,7 +19,7 @@ public final class ArchiveService {
     private ArchiveService() {}
 
     public static ArchiveData data(Player player) {
-        return player.getData(ModAttachments.ARCHIVE.get());
+        return ModAttachments.ARCHIVE.get(player);
     }
 
     /** Das Fragment im Archiv eintragen: der griechische Urtext erscheint dann im Text. Ein Duplikat bleibt beim Spieler. */
@@ -58,46 +53,46 @@ public final class ArchiveService {
 
     /** Ein Fragment ablegen: das Item wird im Archiv aufbewahrt (bleibt herausnehmbar). */
     public static void storeFragment(ServerPlayer player, String id) {
-        var list = new java.util.ArrayList<>(player.getData(ModAttachments.STORED.get()));
+        var list = new java.util.ArrayList<>(ModAttachments.STORED.get(player));
         list.add(id);
-        player.setData(ModAttachments.STORED.get(), java.util.List.copyOf(list));
+        ModAttachments.STORED.set(player, java.util.List.copyOf(list));
     }
 
     /** Das zuletzt abgelegte Fragment herausnehmen; null, wenn nichts liegt. Der Fortschritt im Archiv bleibt. */
     public static ItemStack takeOutFragment(ServerPlayer player) {
-        var list = new java.util.ArrayList<>(player.getData(ModAttachments.STORED.get()));
+        var list = new java.util.ArrayList<>(ModAttachments.STORED.get(player));
         if (list.isEmpty()) return null;
         String id = list.remove(list.size() - 1);
-        player.setData(ModAttachments.STORED.get(), java.util.List.copyOf(list));
+        ModAttachments.STORED.set(player, java.util.List.copyOf(list));
         return ManuscriptFragmentItem.of(id);
     }
 
     public static int storedCount(ServerPlayer player) {
-        return player.getData(ModAttachments.STORED.get()).size();
+        return ModAttachments.STORED.get(player).size();
     }
 
     private static void store(ServerPlayer player, String id, ArchiveProgress progress) {
-        player.setData(ModAttachments.ARCHIVE.get(), data(player).with(id, progress));
+        ModAttachments.ARCHIVE.set(player, data(player).with(id, progress));
         sync(player);
     }
 
     /** Die ganze Sammlung zum Client schicken (bis zu 1.540 kurze Eintraege). */
     public static void sync(ServerPlayer player) {
-        PacketDistributor.sendToPlayer(player, new ModNetwork.SyncArchive(data(player).toEntries()));
+        Platform.get().sendToPlayer(player, new ModNetwork.SyncArchive(data(player).toEntries()));
     }
 
     public static void message(Player player, String text) {
         player.displayClientMessage(Component.literal(text), true);
     }
 
-    @SubscribeEvent
-    static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) sync(p);
+    /** Vom Lader aufgerufen, wenn ein Spieler beitritt. */
+    public static void onLogin(ServerPlayer player) {
+        sync(player);
     }
 
-    @SubscribeEvent
-    static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p) sync(p);
+    /** Vom Lader aufgerufen, wenn ein Spieler wiederbelebt wird. */
+    public static void onRespawn(ServerPlayer player) {
+        sync(player);
     }
 
     /** Nur fuer Tests und Debug: die Eintraege als Liste. */

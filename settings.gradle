@@ -2,8 +2,9 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         maven { url = 'https://maven.neoforged.net/releases' }
+        maven { url = 'https://maven.fabricmc.net/' }
     }
 }
 
 rootProject.name = 'scribery'
-include 'core', 'mod'
+include 'core', 'mod', 'fabric'

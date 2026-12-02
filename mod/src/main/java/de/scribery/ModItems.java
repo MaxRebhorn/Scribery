@@ -11,15 +11,11 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Reine Platzhalter-Items: nur Registrierung, Textur und Name, noch keine Funktion. */
 public final class ModItems {
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Scribery.MODID);
-    public static final DeferredRegister<CreativeModeTab> TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Scribery.MODID);
+    public static final Reg.ItemRegistrar ITEMS = Reg.items();
+    public static final Reg.Registrar<CreativeModeTab> TABS = Reg.create(Registries.CREATIVE_MODE_TAB);
 
     private static final List<Supplier<Item>> ALL = new ArrayList<>();
     /** Die Letter Types in der Reihenfolge der Buchstabenbox (A B C D E Ē G H ...). */
@@ -62,8 +58,8 @@ public final class ModItems {
     /** Reihenfolge = Wert von custom_model_data (1 bis 4). Der Untergrund, in dem das Fragment liegt, bestimmt die Variante. */
     static final String[] VARIANT_NAMES = {"charred", "water damaged", "faded", "frozen"};
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main",
-            () -> CreativeModeTab.builder()
+    public static final Reg.Entry<CreativeModeTab> TAB = TABS.register("main",
+            () -> Platform.get().tabBuilder()
                     .title(Component.translatable("itemGroup.scribery"))
                     .icon(() -> LETTER_ITEMS.get(0).get().getDefaultInstance())
                     .displayItems((params, out) -> {
@@ -87,7 +83,7 @@ public final class ModItems {
      * Ein Creative-Tab pro Kapitel, damit die rund 1.500 Manuskripte nicht zwischen den anderen Items untergehen.
      * Die Kapitel kommen aus den Daten, die Tabs stehen in der Reihenfolge des Evangeliums.
      */
-    public static final List<DeferredHolder<CreativeModeTab, CreativeModeTab>> CHAPTER_TABS = new ArrayList<>();
+    public static final List<Reg.Entry<CreativeModeTab>> CHAPTER_TABS = new ArrayList<>();
     static {
         java.util.SortedSet<Integer> chapters = new java.util.TreeSet<>();
         // Immer die echten Daten: der Selbsttest laedt sonst Platzhalter mit nur einem Kapitel, und Items lassen sich spaeter nicht nachregistrieren
@@ -98,7 +94,7 @@ public final class ModItems {
             // Nur als Tab-Icon, nicht in einem Tab und nicht herstellbar (Textur: art/gen_chapter_icons.py)
             ITEMS.registerSimpleItem("chapter_icon_" + chapter);
             Chapters.Info info = Chapters.of(chapter);
-            CHAPTER_TABS.add(TABS.register("manuscripts_john_" + chapter, () -> CreativeModeTab.builder()
+            CHAPTER_TABS.add(TABS.register("manuscripts_john_" + chapter, () -> Platform.get().tabBuilder()
                     // z. B. "The Word & first disciples · John 1:1-51": Geschichte statt Kapitelnummer, dazu der Versbereich
                     .title(Component.translatable("itemGroup.scribery.manuscripts", info.title(), info.range()))
                     .icon(() -> {
@@ -150,10 +146,8 @@ public final class ModItems {
         }
     }
 
-    public static void register(IEventBus bus) {
-        ITEMS.register(bus);
-        TABS.register(bus);
-    }
+    /** Erzwingt das Laden der Klasse (die Registrierung geschieht beim Laden). */
+    public static void init() {}
 
     private ModItems() {}
 }

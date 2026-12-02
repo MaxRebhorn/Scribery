@@ -57,7 +57,7 @@ final class LecternScreen extends StationScreen {
     @Override
     public void clickCanvas(double x, double y, int button) {
         if (button == 0 && bench.lecternPos != null && bench.fragment != null && in(takeRect(), x, y, 0)) {
-            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new de.scribery.ModNetwork.TakeItem(bench.lecternPos));
+            de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.TakeItem(bench.lecternPos));
             onClose();
         }
     }

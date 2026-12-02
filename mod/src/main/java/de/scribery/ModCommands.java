@@ -7,12 +7,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import com.mojang.brigadier.CommandDispatcher;
 
 /** Debug-Befehle fuer den Server (brauchen Rechtestufe 2, also Cheats in einer Einzelspieler-Welt). */
-@EventBusSubscriber(modid = Scribery.MODID)
 public final class ModCommands {
     private ModCommands() {}
 
@@ -23,10 +20,9 @@ public final class ModCommands {
      * Angabe 5 und aufrecht. {@code side} legt das Schiff auf die Seite, die Ladung liegt dann neben dem Rumpf; kurz geht auch
      * {@code /scribery_wreck side [Ladung]}. Gedacht zum Testen der Amphoren und Loot-Tabellen, unter Wasser wie an Land.
      */
-    @SubscribeEvent
-    static void onRegisterCommands(RegisterCommandsEvent event) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         // /scribery_wreck [load] [upright|side]   und kurz   /scribery_wreck side [load]
-        event.getDispatcher().register(Commands.literal("scribery_wreck")
+        dispatcher.register(Commands.literal("scribery_wreck")
                 .requires(src -> src.hasPermission(2))
                 .executes(ctx -> wreck(ctx, 5, false))
                 .then(Commands.argument("load", IntegerArgumentType.integer(1, 10))
@@ -42,7 +38,7 @@ public final class ModCommands {
 
         // Weitere Struktur-Generatoren zum Testen (docs/DESIGN-STRUCTURES.md). Alle setzen an die Stelle des Spielers,
         // ausgerichtet nach der Blickrichtung; die Treppe der Katakombe und das Haus laufen in Blickrichtung unter die Erde.
-        var d = event.getDispatcher();
+        var d = dispatcher;
         d.register(Commands.literal("scribery_caravan").requires(src -> src.hasPermission(2))
                 .executes(ctx -> structure(ctx, "Frozen caravan", DebugStructures::frozenCaravan)));
         d.register(Commands.literal("scribery_wanderer").requires(src -> src.hasPermission(2))

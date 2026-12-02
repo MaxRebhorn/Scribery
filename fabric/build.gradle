@@ -1,0 +1,85 @@
+plugins {
+    id 'java-library'
+    id 'fabric-loom' version '1.11.8'
+}
+
+evaluationDependsOn(':core')
+
+group = mod_group
+version = mod_version
+
+base.archivesName = "${mod_id}-fabric"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+// Der gemeinsame Code und alle Ressourcen liegen im Modul mod (src/main); hier kommt nur die Fabric-Schicht dazu.
+sourceSets.main {
+    java.srcDir '../mod/src/main/java'
+    resources.srcDir '../mod/src/main/resources'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // core hat keine Minecraft-Abhaengigkeit und wird in die Mod-Datei gepackt (siehe jar).
+    implementation project(':core')
+}
+
+loom {
+    runs {
+        client {
+            client()
+            runDir '../run-fabric'
+        }
+        // Gleiche Hilfslaeufe wie bei NeoForge (siehe mod/build.gradle)
+        selftest {
+            client()
+            runDir '../run-fabric'
+            ideConfigGenerated false
+            property 'scribery.selftest', 'true'
+        }
+        houseworld {
+            client()
+            runDir '../run-fabric'
+            ideConfigGenerated false
+            property 'scribery.houseworld', 'true'
+        }
+        // Testserver fuer die Weltgenerierung: gradlew :fabric:runServer -Pwgtest=scribery:catacomb,scribery:grave
+        server {
+            server()
+            runDir '../run-fabric'
+            programArg '--nogui'
+            property 'scribery.worldgentest', providers.gradleProperty('wgtest').getOrElse('')
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    def props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, minecraft_version: minecraft_version,
+                 fabric_loader_version: fabric_loader_version]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+    // NeoForge-Dateien braucht Fabric nicht
+    exclude 'META-INF/neoforge.mods.toml'
+}
+
+apply from: rootProject.file('gradle/shared-resources.gradle')
+
+jar {
+    from project(':core').sourceSets.main.output
+}

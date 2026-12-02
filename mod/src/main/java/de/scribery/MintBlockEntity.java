@@ -6,7 +6,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,7 +26,7 @@ public class MintBlockEntity extends BlockEntity {
     }
 
     public static boolean isFuel(ItemStack stack) {
-        return stack.getBurnTime(RecipeType.SMELTING) > 0;
+        return Platform.get().burnTime(stack) > 0;
     }
 
     /** Brennt der Tisch, oder koennte er aus dem Brennstoffplatz angezuendet werden? */
@@ -39,9 +38,9 @@ public class MintBlockEntity extends BlockEntity {
     public boolean ensureLit() {
         if (burn <= 0 && level != null) {
             ItemStack f = fuel.getItem(0);
-            int ticks = f.getBurnTime(RecipeType.SMELTING);
+            int ticks = Platform.get().burnTime(f);
             if (ticks <= 0) return false;
-            ItemStack rest = f.getCraftingRemainingItem();
+            ItemStack rest = Platform.get().remainder(f);
             f.shrink(1);
             fuel.setItem(0, f.isEmpty() ? rest : f);
             addBurn(ticks);
