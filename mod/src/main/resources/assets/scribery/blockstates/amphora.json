@@ -1,9 +1,19 @@
 {
-  "multipart": [
-    {
-      "apply": {
-        "model": "scribery:block/amphora"
-      }
+  "variants": {
+    "facing=north": {
+      "model": "scribery:block/amphora"
+    },
+    "facing=east": {
+      "model": "scribery:block/amphora",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scribery:block/amphora",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scribery:block/amphora",
+      "y": 270
     }
-  ]
+  }
 }

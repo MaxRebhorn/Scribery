@@ -38,11 +38,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class OilLampBlock extends Block {
     public static final MapCodec<OilLampBlock> CODEC = simpleCodec(OilLampBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    private static final VoxelShape SHAPE = Shapes.or(Block.box(3, 0, 3, 13, 5, 13), Block.box(12, 2, 6.5, 15, 5.6, 9.5));
+    public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
+    /** Form wie im Modell, das die Tuelle nach Osten zeigt; StationShapes dreht sie (Schluessel NORTH = ungedreht). */
+    private static final java.util.Map<Direction, VoxelShape> SHAPES = StationShapes.build(new double[][] {
+            {3, 0, 3, 13, 5, 13}, {12, 2, 6.5, 15, 5.6, 9.5}});
 
     public OilLampBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(FACING, Direction.EAST));
     }
 
     @Override
@@ -52,12 +55,28 @@ public class OilLampBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT);
+        builder.add(LIT, FACING);
+    }
+
+    /** Die Tuelle zeigt zum Spieler, wie bei Vanilla-Bloecken mit Vorderseite. */
+    @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+        return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, net.minecraft.world.level.block.Rotation rot) {
+        return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, net.minecraft.world.level.block.Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext ctx) {
-        return SHAPE;
+        return SHAPES.get(state.getValue(FACING).getCounterClockWise());
     }
 
     @Override
@@ -103,7 +122,8 @@ public class OilLampBlock extends Block {
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (!state.getValue(LIT)) return;
         // Dieselbe Flamme wie bei Kerzen (CandleBlock): kleine Flammenteilchen, ab und zu Rauch und Knistern
-        double x = pos.getX() + 14.4 / 16.0, y = pos.getY() + 5.6 / 16.0 + 0.125, z = pos.getZ() + 0.5;
+        double[] spout = StationShapes.rotate(14.4, 8.0, state.getValue(FACING).getCounterClockWise());
+        double x = pos.getX() + spout[0], y = pos.getY() + 5.6 / 16.0 + 0.125, z = pos.getZ() + spout[1];
         float f = random.nextFloat();
         if (f < 0.3F) {
             level.addParticle(ParticleTypes.SMOKE, x, y, z, 0.0, 0.0, 0.0);

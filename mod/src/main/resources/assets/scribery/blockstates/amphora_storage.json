@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "scribery:block/amphora_storage"
+    },
+    "facing=east": {
+      "model": "scribery:block/amphora_storage",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scribery:block/amphora_storage",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scribery:block/amphora_storage",
+      "y": 270
     }
   }
 }
