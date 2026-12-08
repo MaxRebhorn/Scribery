@@ -104,9 +104,7 @@ def text(parts, y, scale):
 
 ink, red = "ink_1", "rubric"
 # SCRIβΣRY & CRΛFTS: griechische Buchstaben in Rot, der Rest in Tinte
-text([("SCRI", ink), ("β", red), ("Σ", red), ("RY ", ink), ("& ", red), ("CR", ink), ("Λ", red), ("FTS", ink)], y0 + 10, 3)
-text([("A small starter for learning Greek", "ink_1")], y0 + 50, 1)
-text([("through the Gospel of John", "parchment_0")], y0 + 62, 1)
+text([("SCRI", ink), ("β", red), ("Σ", red), ("RY ", ink), ("& ", red), ("CR", ink), ("Λ", red), ("FTS", ink)], (H - 36) // 2, 3)
 
 out = ROOT / "docs/images/banner.png"
 img.resize((W * S, H * S), Image.NEAREST).save(out)
