@@ -37,7 +37,7 @@ Keep what you find. Every manuscript belongs to a passage of the Gospel, and the
 
 Some villages have a **scribe**. His work block is the **Scribe's Lectern**. You pay him in **emeralds**.
 
-- He sells books, starting with the [Greek Alphabet Primer](book:greek_alphabet_primer).
+- He sells books, starting with the Greek Alphabet Primer.
 - He buys **duplicate** manuscripts.
 - At his top level he sells a map to a ruin.
 
@@ -83,7 +83,7 @@ A wrong word prints **smeared**. Fix the letters and print again. It costs anoth
 
 A right sheet gives you a **Printed Sheet**. Right-click it to read.
 
-Stuck on a letter? Look in the [Alphabet Primer](book:greek_alphabet_primer).
+Stuck on a letter? Look in the Alphabet Primer.
 
 ## Page 7 — Translating {#translating}
 
@@ -114,4 +114,4 @@ You can only open a book away from the press or the desk, so step aside when you
 
 ![Paper from papyrus scraps](papyrus_paper)
 
-Happy reading. Start with a fragment, a lectern and the [Alphabet Primer](book:greek_alphabet_primer).
+Happy reading. Start with a fragment, a lectern and the Alphabet Primer.
