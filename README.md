@@ -12,22 +12,18 @@
 
 A Minecraft mod for people who **want to learn biblical Greek**. We all know it: Greek is a genuinely annoying language to learn. New letters, endings everywhere, and textbooks that start with a page of grammar tables. Scribery & Crafts is a small starter for it, inside a game you already play.
 
-It is built on the **Gospel of John**, because compared to the rest of the New Testament John writes in fairly simple Greek: short sentences, a small vocabulary and the same words again and again (*light*, *life*, *word*, *to believe*). You dig up torn manuscripts of the Gospel, set their Greek text with metal letter types on a printing press, translate it word by word at a desk, and slowly fill an archive with your own copy of the whole Gospel.
+It is built on the **Gospel of John**, because compared to the rest of the New Testament John writes in fairly simple Greek: short sentences, a small vocabulary and the same words again and again (*light*, *life*, *word*, *to believe*). You dig up torn manuscripts of the Gospel, set their words in Latin transliteration with metal letter types on a printing press, translate it word by word at a desk, and slowly fill an archive with your own copy of the whole Gospel.
 
 **[⬇ Download the beta](https://github.com/MaxRebhorn/Scribery/releases)** · for NeoForge and Fabric
 
 > **Beta.** The whole game loop is in and playable, but it has not been played much by real players yet. Prices, find rates, difficulty and the Greek glosses will change with your feedback. Tell me what works and what does not in the [issues](https://github.com/MaxRebhorn/Scribery/issues).
-
-<p align="center">
-  <img src="docs/images/screenshots/archive.png" alt="The Manuscript Archive: Greek text, transliteration and English translation side by side" width="90%">
-</p>
 
 ## How it plays
 
 | | |
 |---|---|
 | <img src="docs/images/screenshots/fragments.png" alt="Manuscript fragments: normal, charred, water damaged, faded, frozen" width="420"> | **1. Find.** The Gospel is cut into **1,540 manuscripts** of different length and difficulty. They lie in suspicious sand and mud, in amphorae and shipwrecks, in catacombs, graves and frozen caravans. |
-| <img src="docs/images/screenshots/press.png" alt="The printing press with letters set" width="420"> | **2. Print.** Lay the fragment on a lectern and set the words with movable letter types in the press. Ink, paper, crank, lever. A wrong word prints smeared. |
+| <img src="docs/images/screenshots/press.png" alt="The printing press with letters set" width="420"> | **2. Print.** Lay the fragment on a Scribe's Lectern and set the words, letter by letter in Latin transliteration, with movable letter types in the press. Ink, paper, crank, lever. A wrong word prints smeared. |
 | <img src="docs/images/screenshots/translate.png" alt="The translator's desk with English word tiles" width="420"> | **3. Translate.** At the translator's desk you put an English word under every Greek word, from wooden tiles or typed yourself. |
 | <img src="docs/images/screenshots/archive.png" alt="The Manuscript Archive" width="420"> | **4. Collect.** The Manuscript Archive shows the Gospel as one long text: Greek, transliteration and your interlinear translation, with gaps for what you still miss. |
 
@@ -61,9 +57,19 @@ On a server the mod has to be installed on the server **and** on every client. Y
 
 ## A note on accuracy
 
-> **Warning: this mod was written almost entirely with AI.** That means mistakes are likely. The Greek data (glosses, wrong answers, difficulty, find biomes) is generated and **not yet checked by a person**, many systems were built without being played through, and the game can have bugs. Please do not use it as your only source for learning Greek. I hope it helps people get a little closer to the language anyway.
+**What you can rely on:** the Greek text of the Gospel, its grammar tags and the basic English glosses come from STEPBible (Tyndale House, Cambridge). The glosses are adapted from the Berean Study Bible and were cleaned up automatically for the game.
+
+**What is not checked yet:** the code of this mod was written almost entirely with AI, and so were the wrong answers on the word tiles, the difficulty levels and the game balance. Nobody has gone through them by hand yet, so expect an odd tile now and then. Use the mod as a starter next to a real grammar, not as your only source.
 
 Known gaps and plans are in [`docs/ROADMAP.md`](docs/ROADMAP.md) (in German), designs for single systems in `docs/DESIGN-*.md`. Bug reports are welcome in the [issues](https://github.com/MaxRebhorn/Scribery/issues).
+
+## Questions
+
+**What will I actually learn?** The Greek alphabet and how to read it aloud, the most frequent words of John, and to recognise common endings. The books in the mod explain grammar and forms, but the game itself does not drill them. It is a starter, not a full course.
+
+**Does it work in an existing world?** Yes. Stations, books and the scribe work right away. New structures, finds and scribe's houses only appear in chunks that are generated after you install the mod.
+
+**How do I find a scribe's house?** Visit a village (`/locate structure minecraft:village_plains`), or look for a house in the wild: `/locate structure scribery:wild_scribe_house_plains` (also `_taiga`, `_snowy`, `_savanna`, `_desert`). If another mod replaces the vanilla villages, the houses appear in the wild more often.
 
 ## Building from source
 
@@ -82,7 +88,7 @@ Windows users call `gradlew.bat` instead of `./gradlew`.
 
 > Greek text, morphology and English glosses: STEPBible Data (TAGNT), created by STEPBible.org based on work at Tyndale House, Cambridge, licensed CC BY 4.0. https://STEPBible.github.io/STEPBible-Data. Glosses adapted from the Berean Study Bible (public domain).
 
-Details, changes to the source data and open licence questions are in [`docs/CREDITS.md`](docs/CREDITS.md). The wrong answers, difficulty levels and find biomes were generated by this project and are not part of the source.
+Details, changes to the source data and notes on the licences are in [`docs/CREDITS.md`](docs/CREDITS.md). The wrong answers, difficulty levels and find biomes were generated by this project and are not part of the source.
 
 ## License
 

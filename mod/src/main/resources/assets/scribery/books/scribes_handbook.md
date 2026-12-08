@@ -29,11 +29,11 @@ Fragments are not sold. You dig them up:
 
 ## Page 3 — The village scribe {#scribe}
 
-Some villages have a **scribe**. His work block is the **Scribe's Lectern**. You pay him in **emeralds**.
+Many villages have a **scribe**, and now and then his house stands alone in the wild. His work block is the **Scribe's Lectern**. You pay him in **emeralds**.
 
 He sells books, starting with the Greek Alphabet Primer.
 
-No scribe in your village? Place a lectern next to an unemployed villager and he will take the job.
+No scribe in your village? Place a **Scribe's Lectern** (not a normal lectern) next to an unemployed villager and he will take the job.
 
 ## Page 4 — Your workshop {#workshop}
 

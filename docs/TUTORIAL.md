@@ -1,8 +1,8 @@
 # Scribery & Crafts: Tutorial
 
-This tutorial follows one manuscript from the moment you find it to the moment you have translated it. It is written from the code and the design documents, so a few details may differ in the current build. If something does not match what you see in the game, the game is right and this page is out of date.
+This tutorial follows one manuscript from the moment you find it to the moment you have translated it.
 
-All crafting pictures below were rendered by the game itself from the recipe files (run `./gradlew runSelftest` to redo them).
+All crafting pictures below were rendered by the game itself from the recipe files (run `./gradlew :mod:runSelftest` to redo them).
 
 ## 1. What you will need
 
@@ -66,7 +66,7 @@ Amphora shards and papyrus scraps are things you find (see section 3). They make
 
 Fragments are not sold. You find them:
 
-- in **suspicious sand** (desert), **suspicious mud** (rivers, beaches, swamps) and **suspicious ash**, which you brush like vanilla suspicious sand,
+- in **suspicious sand** (desert) and **suspicious mud** (rivers, beaches, swamps), which you brush like vanilla suspicious sand,
 - in **amphorae** and piles of shards, and in **shipwrecks** with amphorae as cargo,
 - in **ruins and catacombs** that generate in the world.
 
@@ -94,7 +94,7 @@ Every manuscript belongs to a place in the Gospel. Which manuscripts a biome giv
 
 Reading the books is part of learning: letters, endings and words are explained there, and the lexica list the words that occur in the manuscripts. A book can only be opened outside of the work screens, so you have to step away from the press or the desk to look something up.
 
-- You can buy the books from a **village scribe**. His work block is the **Scribe's Lectern**. If a village has no scribe, you can make one: place a lectern next to an unemployed villager.
+- You can buy the books from a **village scribe**. His work block is the **Scribe's Lectern**. If a village has no scribe, you can make one: place a **Scribe's Lectern** (not a normal lectern) next to an unemployed villager.
 - The scribe starts with the **Greek Alphabet Primer**. Better books come with his trade levels.
 - He also takes **duplicate** manuscripts you do not need and, at his highest level, sells a map to a ruin.
 
@@ -103,4 +103,4 @@ Reading the books is part of learning: letters, endings and words are explained 
 - Print the shortest manuscripts first, so you learn the letters before the long words.
 - The press remembers the letters you set. Take them out again when you are done, so your cabinet fills up again.
 - Keep paper and ink in the cabinet and on the desk. Without them nothing prints and nothing translates.
-- The mod was written almost entirely with AI. If you find a bug, a wrong translation or a strange Greek word, that is a bug, not a lesson.
+- Found a wrong translation, an odd word tile or a bug? Please report it in the [issues](https://github.com/MaxRebhorn/Scribery/issues).
