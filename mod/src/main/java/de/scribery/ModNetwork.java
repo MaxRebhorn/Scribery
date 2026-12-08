@@ -97,10 +97,24 @@ public final class ModNetwork {
     }
 
     /** Vom Server zum Client: die ganze Sammlung des Spielers im Manuscript Archive (siehe ArchiveService). */
-    public record SyncArchive(List<ArchiveData.Entry> entries) implements CustomPacketPayload {
+    public record SyncArchive(List<ArchiveData.Entry> entries, List<String> stored) implements CustomPacketPayload {
         public static final Type<SyncArchive> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "sync_archive"));
         public static final StreamCodec<ByteBuf, SyncArchive> CODEC = StreamCodec.composite(
-                ArchiveData.Entry.STREAM_CODEC.apply(ByteBufCodecs.list(4096)), SyncArchive::entries, SyncArchive::new);
+                ArchiveData.Entry.STREAM_CODEC.apply(ByteBufCodecs.list(4096)), SyncArchive::entries,
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(65536)), SyncArchive::stored, SyncArchive::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Vom Client zum Server: dieses eingelagerte Fragment aus dem Archiv bei {@code pos} herausnehmen (Klick im Archiv-Screen). */
+    public record TakeFragment(BlockPos pos, String id) implements CustomPacketPayload {
+        public static final Type<TakeFragment> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "take_fragment"));
+        public static final StreamCodec<ByteBuf, TakeFragment> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, TakeFragment::pos,
+                ByteBufCodecs.STRING_UTF8, TakeFragment::id, TakeFragment::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -119,7 +133,8 @@ public final class ModNetwork {
 
     /** Vom Lader aufgerufen: meldet alle Nachrichten des Mods an. */
     public static void register(Registrar r) {
-        r.toClient(SyncArchive.TYPE, SyncArchive.CODEC, p -> de.scribery.client.ClientArchive.set(ArchiveData.fromEntries(p.entries())));
+        r.toClient(SyncArchive.TYPE, SyncArchive.CODEC, p -> de.scribery.client.ClientArchive.set(ArchiveData.fromEntries(p.entries()), p.stored()));
+        r.toServer(TakeFragment.TYPE, TakeFragment.CODEC, ModNetwork::takeFragment);
         r.toServer(CommitCabinet.TYPE, CommitCabinet.CODEC, ModNetwork::commit);
         r.toServer(TakeItem.TYPE, TakeItem.CODEC, ModNetwork::take);
         r.toServer(Refill.TYPE, Refill.CODEC, ModNetwork::refill);
@@ -142,6 +157,16 @@ public final class ModNetwork {
         var out = SheetItem.of(ModItems.TRANSLATED_SHEET.get(), new SheetData(sheet.fragment(), sheet.page(), sheet.lines(), p.english()));
         if (!player.getInventory().add(out)) player.drop(out, false);
         player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
+    }
+
+    /** Der Server gibt nur heraus, was wirklich eingelagert ist, und nimmt es dabei aus der Liste (kein Verdoppeln). */
+    private static void takeFragment(TakeFragment p, ServerPlayer player) {
+        if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
+        if (!(player.level().getBlockState(p.pos()).getBlock() instanceof ArchiveBlock)) return;
+        var out = ArchiveService.takeOutFragment(player, p.id());
+        if (out == null) return;
+        if (!player.getInventory().add(out)) player.drop(out, false);
+        player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 0.8f);
     }
 
     private static void take(TakeItem p, ServerPlayer player) {

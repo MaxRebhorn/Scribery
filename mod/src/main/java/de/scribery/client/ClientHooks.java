@@ -34,8 +34,8 @@ public final class ClientHooks {
     }
 
     /** Archiv angeklickt: das Evangelium als Text in drei Spalten mit dem, was der Spieler eingetragen hat. */
-    public static void openArchive() {
-        Minecraft.getInstance().setScreen(new ArchiveScreen());
+    public static void openArchive(net.minecraft.core.BlockPos pos) {
+        Minecraft.getInstance().setScreen(new ArchiveScreen(pos));
     }
 
     /** Fragment in der Hand angeschaut: gleiche Anordnung wie am Pult. */

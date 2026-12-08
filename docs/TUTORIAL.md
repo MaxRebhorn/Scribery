@@ -89,7 +89,7 @@ Every manuscript belongs to a place in the Gospel. Each biome prefers the manusc
    - Fill every gap with an English word: drag a **tile** from the boxes (each tile costs one wooden word tablet, also when the answer is wrong), or **click the gap and type** the word yourself (typing costs no tablets). Capital letters do not matter.
    - Click the inkwell. Right words stay, wrong words are smeared and you can try again.
    - A finished translation costs one more sheet of paper and gives you a **Translated Sheet**.
-6. **Collect.** Put your manuscripts, printed sheets and translated sheets into the **Manuscript Archive**. It shows the Gospel as one long text with gaps for everything you are still missing.
+6. **Collect.** Put your manuscripts, printed sheets and translated sheets into the **Manuscript Archive**. It shows the Gospel as one long text with gaps for everything you are still missing. The button at the top right switches between all manuscripts and only the ones you found. Filed fragments stay in the archive: click a manuscript's Greek text to take it out, and right-click the archive with it to put it back.
 
 ## 5. Books and the scribe
 

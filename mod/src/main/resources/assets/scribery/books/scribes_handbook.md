@@ -89,7 +89,7 @@ Lay the printed sheet on a **Translator's Desk** and stock the desk with ink, pa
 
 ## Page 8 — The archive {#archive}
 
-Put your manuscripts and sheets into the **Manuscript Archive**. It shows the Gospel as one long text, with gaps for everything you still miss.
+Put your manuscripts and sheets into the **Manuscript Archive**. It shows the Gospel as one long text, with gaps for everything you still miss. The button at the top right shows only what you found. To take a fragment out, click its Greek text.
 
 ![Manuscript Archive](manuscript_archive)
 

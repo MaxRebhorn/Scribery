@@ -56,14 +56,23 @@ public final class ArchiveService {
         var list = new java.util.ArrayList<>(ModAttachments.STORED.get(player));
         list.add(id);
         ModAttachments.STORED.set(player, java.util.List.copyOf(list));
+        sync(player);
     }
 
-    /** Das zuletzt abgelegte Fragment herausnehmen; null, wenn nichts liegt. Der Fortschritt im Archiv bleibt. */
-    public static ItemStack takeOutFragment(ServerPlayer player) {
+    /** Liegt dieses Manuskript gerade als Item im Archiv? */
+    public static boolean isStored(ServerPlayer player, String id) {
+        return ModAttachments.STORED.get(player).contains(id);
+    }
+
+    /**
+     * Genau dieses Fragment herausnehmen (Klick im Archiv-Screen); null, wenn es nicht eingelagert ist. Der Fortschritt im
+     * Archiv bleibt.
+     */
+    public static ItemStack takeOutFragment(ServerPlayer player, String id) {
         var list = new java.util.ArrayList<>(ModAttachments.STORED.get(player));
-        if (list.isEmpty()) return null;
-        String id = list.remove(list.size() - 1);
+        if (!list.remove(id)) return null;
         ModAttachments.STORED.set(player, java.util.List.copyOf(list));
+        sync(player);
         return ManuscriptFragmentItem.of(id);
     }
 
@@ -78,7 +87,7 @@ public final class ArchiveService {
 
     /** Die ganze Sammlung zum Client schicken (bis zu 1.540 kurze Eintraege). */
     public static void sync(ServerPlayer player) {
-        Platform.get().sendToPlayer(player, new ModNetwork.SyncArchive(data(player).toEntries()));
+        Platform.get().sendToPlayer(player, new ModNetwork.SyncArchive(data(player).toEntries(), ModAttachments.STORED.get(player)));
     }
 
     public static void message(Player player, String text) {

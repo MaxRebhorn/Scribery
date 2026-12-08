@@ -37,7 +37,17 @@ final class ArchiveScreen extends Screen {
     private final List<Manuscripts.Fragment> all = Manuscripts.load();
 
     /** Eine Zeile: Kapitelschild oder bis zu vier Woerter eines Bogens. */
-    private record Row(boolean header, int mi, int first, int count, int chapter, String label, int page, boolean pageStart) {}
+    private record Row(boolean header, int mi, int first, int count, int chapter, String label, int page, boolean pageStart,
+                       boolean gapBefore) {}
+
+    /** Abstand ueber einer Zeile, vor der in der Gefunden-Ansicht Manuskripte fehlen (dort reisst das Papier). */
+    private static final int GAP_H = 8;
+
+    /** Ansicht: false = alle Manuskripte (Standard), true = nur die gefundenen. Bleibt fuer die Sitzung erhalten. */
+    private static boolean foundOnly;
+    /** Archivblock, an dem der Screen geoeffnet wurde (null im Selbsttest): dort werden Fragmente herausgenommen. */
+    private final net.minecraft.core.BlockPos archivePos;
+    private int builtVersion = -1;
 
     // pro Manuskript, einmal berechnet
     private final int[][] pageOf = new int[all.size()][];
@@ -66,8 +76,9 @@ final class ArchiveScreen extends Screen {
     private double scroll;
     private boolean draggingMap;
 
-    ArchiveScreen() {
+    ArchiveScreen(net.minecraft.core.BlockPos archivePos) {
         super(Component.literal("Manuscript Archive"));
+        this.archivePos = archivePos;
         for (int mi = 0; mi < all.size(); mi++) {
             var words = all.get(mi).words();
             pageOf[mi] = ArchiveModel.pageOfWord(words.stream().map(w -> w.latin().length()).toList(),
@@ -140,6 +151,7 @@ final class ArchiveScreen extends Screen {
         laneW = Math.max(40, (tableW - GUTTER - 2 * LANE_GAP - 4) / 3);
         for (int i = 0; i < 3; i++) laneX[i] = GUTTER + i * (laneW + LANE_GAP);
         buildRows();
+        builtVersion = ClientArchive.version();
         builtWidth = width;
         builtZoom = zoom;
         seenVersion = -1;
@@ -151,12 +163,19 @@ final class ArchiveScreen extends Screen {
         rows.clear();
         int textW = laneW - 2 * PAD;
         int lastChapter = -1;
+        java.util.Arrays.fill(chapterRow, -1);
+        boolean skipped = false;
         for (int mi = 0; mi < all.size(); mi++) {
             var f = all.get(mi);
+            if (foundOnly && !ClientArchive.get(f.id()).found()) {
+                skipped = true;
+                continue;
+            }
             if (f.chapter() != lastChapter) {
                 lastChapter = f.chapter();
                 chapterRow[Math.min(lastChapter, 22)] = rows.size();
-                rows.add(new Row(true, mi, 0, 0, lastChapter, null, 0, false));
+                rows.add(new Row(true, mi, 0, 0, lastChapter, null, 0, false, false));
+                skipped = false;
             }
             int n = f.words().size();
             int w = 0;
@@ -171,14 +190,17 @@ final class ArchiveScreen extends Screen {
                     count++;
                 }
                 boolean pageStart = !firstRow && (w == 0 || pageOf[mi][w - 1] != page);
-                rows.add(new Row(false, mi, w, count, f.chapter(), firstRow ? shortRef(f.ref()) : null, page, pageStart));
+                rows.add(new Row(false, mi, w, count, f.chapter(), firstRow ? shortRef(f.ref()) : null, page, pageStart,
+                        firstRow && skipped));
                 firstRow = false;
+                skipped = false;
                 w += count;
             }
         }
         rowTop = new int[rows.size() + 1];
         int y = 0;
         for (int i = 0; i < rows.size(); i++) {
+            if (rows.get(i).gapBefore) y += GAP_H;
             rowTop[i] = y;
             y += rows.get(i).header ? HEADER_H : ROW_H;
         }
@@ -234,6 +256,10 @@ final class ArchiveScreen extends Screen {
             boolean tearTop = false, seenText = false;
             for (int r = 0; r < n; r++) {
                 if (rows.get(r).header) continue;
+                if (present[lane][r] && start >= 0 && rows.get(r).gapBefore) {
+                    runs[lane].add(new int[] { start, last, tearTop ? 1 : 0, 1 });   // fehlende Manuskripte dazwischen
+                    start = -1;
+                }
                 if (present[lane][r]) {
                     if (start < 0) {
                         start = r;
@@ -282,7 +308,7 @@ final class ArchiveScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
-        if (builtWidth != width || builtZoom != zoom) layout();
+        if (builtWidth != width || builtZoom != zoom || (foundOnly && builtVersion != ClientArchive.version())) layout();
         refreshProgress();
         g.fill(0, 0, width, height, 0xFF241E1A);
         g.fill(px0 - 3, py0 - 3, px1 + 3, py1 + 3, col("wood_1"));
@@ -301,9 +327,63 @@ final class ArchiveScreen extends Screen {
         g.pose().popPose();
         g.disableScissor();
 
+        if (rows.isEmpty()) {
+            String none = "Nothing found yet. Fragments you file here show up in this view.";
+            g.drawCenteredString(font, none, (viewX0 + mapX0) / 2, (viewY0 + viewY1) / 2, col("parchment_3"));
+        }
         drawHeader(g);
         drawMap(g);
         drawChapterButtons(g, mx, my);
+        drawViewToggle(g, mx, my);
+        drawTakeHover(g, mx, my);
+    }
+
+    // ------------------------------------------------------------------ Ansicht umschalten, Fragmente herausnehmen
+
+    private String toggleText() {
+        return foundOnly ? "Showing: found" : "Showing: all";
+    }
+
+    private int[] toggleBox() {
+        int w = font.width(toggleText()) + 10;
+        return new int[] { px1 - 6 - w, py0 + 4, px1 - 6, py0 + 17 };
+    }
+
+    private void drawViewToggle(GuiGraphics g, int mx, int my) {
+        int[] b = toggleBox();
+        boolean over = mx >= b[0] && mx < b[2] && my >= b[1] && my < b[3];
+        g.fill(b[0], b[1], b[2], b[3], over ? col("parchment_3") : col("wood_0"));
+        g.fill(b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1, col("wood_3"));
+        g.drawString(font, toggleText(), b[0] + 5, b[1] + 3, col("parchment_3"), true);
+        if (over) g.renderTooltip(font, Component.literal(foundOnly ? "Click to show all manuscripts" : "Click to show only the manuscripts you found"), mx, my);
+    }
+
+    private void setFoundOnly(boolean on) {
+        foundOnly = on;
+        scroll = 0;
+        layout();
+    }
+
+    /** Zeile unter der Maus, wenn sie auf der griechischen Bahn liegt; sonst -1. */
+    private int greekRowAt(double mx, double my) {
+        if (mx < viewX0 || mx >= mapX0 - 2 || my < viewY0 || my >= viewY1 || rows.isEmpty()) return -1;
+        double tx = (mx - viewX0) / zoom, ty = (my - viewY0) / zoom + scroll;
+        if (tx < laneX[0] || tx >= laneX[0] + laneW) return -1;
+        for (int r = firstVisibleRow(); r < rows.size(); r++) {
+            if (rowTop[r] > ty) break;
+            if (ty < rowTop[r + 1] && !rows.get(r).header && present[0].length > r && present[0][r]) return r;
+        }
+        return -1;
+    }
+
+    private void drawTakeHover(GuiGraphics g, int mx, int my) {
+        int r = greekRowAt(mx, my);
+        if (r < 0) return;
+        var f = all.get(rows.get(r).mi);
+        int n = ClientArchive.stored(f.id());
+        g.renderTooltip(font, Component.literal(n > 0
+                ? shortRef(f.ref()) + " (" + f.id() + "): click to take the fragment out" + (n > 1 ? " (" + n + " stored)" : "")
+                : shortRef(f.ref()) + " (" + f.id() + "): filed, the fragment itself is not stored here"), mx, my);
     }
 
     private int firstVisibleRow() {
@@ -543,6 +623,19 @@ final class ArchiveScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button != 0) return super.mouseClicked(mx, my, button);
+        int[] b = toggleBox();
+        if (mx >= b[0] && mx < b[2] && my >= b[1] && my < b[3]) {
+            setFoundOnly(!foundOnly);
+            return true;
+        }
+        int r = greekRowAt(mx, my);
+        if (r >= 0 && archivePos != null) {
+            String id = all.get(rows.get(r).mi).id();
+            if (ClientArchive.stored(id) > 0) {
+                de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.TakeFragment(archivePos, id));
+                return true;
+            }
+        }
         int y = viewY1 + 4, w = buttonW();
         for (int c = 1; c <= 21; c++) {
             int x = buttonX(c);
@@ -606,7 +699,11 @@ final class ArchiveScreen extends Screen {
     }
 
     private void jumpToChapter(int chapter) {
-        scroll = rowTop[Math.min(rows.size() - 1, chapterRow[Math.min(chapter, 22)])];
+        if (rows.isEmpty()) return;
+        int row = -1;
+        for (int c = Math.min(chapter, 22); c <= 22 && row < 0; c++) row = chapterRow[c];   // Kapitel ohne Funde: das naechste
+        if (row < 0) row = rows.size() - 1;
+        scroll = rowTop[row];
         clampScroll();
     }
 
@@ -615,6 +712,10 @@ final class ArchiveScreen extends Screen {
     void debugJumpToChapter(int chapter) {
         if (builtWidth != width) layout();
         jumpToChapter(chapter);
+    }
+
+    void debugFoundOnly(boolean on) {
+        setFoundOnly(on);
     }
 
     void debugScrollBy(double units) {

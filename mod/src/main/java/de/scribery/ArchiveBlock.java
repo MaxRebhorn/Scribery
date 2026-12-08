@@ -49,14 +49,23 @@ public class ArchiveBlock extends FacingBlock {
             SheetData sheet = held.get(ModComponents.SHEET.get());
             result = sheet == null ? ArchiveService.Result.NOT_ACCEPTED : ArchiveService.registerSheet(sp, sheet, translated);
         }
+        String id = fragment ? held.get(ModComponents.MANUSCRIPT.get()) : null;
+        if (result == ArchiveService.Result.ALREADY_THERE && fragment && id != null && !ArchiveService.isStored(sp, id)) {
+            // schon eingetragen, aber herausgenommen: wieder einlagern
+            ArchiveService.storeFragment(sp, id);
+            if (!player.getAbilities().instabuild) held.shrink(1);
+            level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
+            ArchiveService.message(player, "Put back into the archive.");
+            return ItemInteractionResult.CONSUME;
+        }
         switch (result) {
             case ADDED -> {
                 if (fragment) {
-                    ArchiveService.storeFragment(sp, held.get(ModComponents.MANUSCRIPT.get()));   // Item wandert ins Archiv
+                    ArchiveService.storeFragment(sp, id);   // Item wandert ins Archiv
                 }
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
-                ArchiveService.message(player, fragment ? "Filed in the archive: the Greek text is now in your collection. Sneak and click with an empty hand to take it out again."
+                ArchiveService.message(player, fragment ? "Filed in the archive: the Greek text is now in your collection. Click its Greek text in the archive to take it out again."
                         : translated ? "Filed in the archive: the translation is now in your collection"
                         : "Filed in the archive: the transliteration is now in your collection");
             }
@@ -70,21 +79,8 @@ public class ArchiveBlock extends FacingBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.isShiftKeyDown()) {   // Schleichen + leere Hand: zuletzt abgelegtes Fragment herausnehmen
-            if (!level.isClientSide && player instanceof ServerPlayer sp) {
-                ItemStack out = ArchiveService.takeOutFragment(sp);
-                if (out == null) {
-                    ArchiveService.message(player, "Nothing stored in the archive.");
-                } else {
-                    if (!player.getInventory().add(out)) player.drop(out, false);
-                    level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 0.8f);
-                    ArchiveService.message(player, "Took a fragment out of the archive (" + ArchiveService.storedCount(sp) + " left).");
-                }
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
-        }
         if (level.isClientSide) {
-            de.scribery.client.ClientHooks.openArchive();
+            de.scribery.client.ClientHooks.openArchive(pos);
         } else if (player instanceof ServerPlayer sp) {
             ArchiveService.sync(sp);   // aktueller Stand, falls sich seit der Anmeldung etwas geaendert hat
         }

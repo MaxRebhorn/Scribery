@@ -444,14 +444,17 @@ final class SelfTest {
                 }
                 if (!p.isEmpty()) data = data.with(real.get(i).id(), p);
             }
-            ClientArchive.set(data);
-            mc.setScreen(new ArchiveScreen());
+            ClientArchive.set(data, java.util.List.of());
+            mc.setScreen(new ArchiveScreen(null));
         });
         shot(mc, "26-archive-top");
         then(0, () -> ((ArchiveScreen) mc.screen).debugScrollBy(300));
         shot(mc, "27-archive-gaps");
         then(0, () -> ((ArchiveScreen) mc.screen).debugJumpToChapter(4));
         shot(mc, "28-archive-chapter-4");
+        then(0, () -> ((ArchiveScreen) mc.screen).debugFoundOnly(true));
+        shot(mc, "28b-archive-found-only");
+        then(0, () -> ((ArchiveScreen) mc.screen).debugFoundOnly(false));
 
         // Buecher mit Querverweisen: Inhaltsverzeichnis, Sprung zu einem Buchstaben, Sprung ins andere Buch, Zurueck
         then(0, () -> mc.setScreen(new BookScreen("greek_alphabet_primer", BookText.read("greek_alphabet_primer"))));
