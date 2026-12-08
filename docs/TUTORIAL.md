@@ -72,7 +72,7 @@ Fragments are not sold. You find them:
 
 What a fragment looks like depends on where it was found: charred, water damaged, faded or frozen. The look does not change how it works.
 
-Every manuscript belongs to a place in the Gospel. Which manuscripts a biome gives is chosen by the story of the passage, not by how hard it is. Difficulty is a separate property: easy, medium and hard manuscripts are mixed.
+Every manuscript belongs to a place in the Gospel. Each biome prefers the manuscripts that fit the story of its passage, but any manuscript can turn up anywhere, just less often. So a world with few deserts or swamps still gives you every fragment. Difficulty is a separate property: easy, medium and hard manuscripts are mixed.
 
 ## 4. From fragment to translation
 

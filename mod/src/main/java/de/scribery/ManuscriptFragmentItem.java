@@ -18,11 +18,15 @@ public class ManuscriptFragmentItem extends Item {
         super(props.stacksTo(1));
     }
 
+    /** Ein Fragment im normalen Zustand. */
     public static ItemStack of(String id) {
+        return of(id, 0);
+    }
+
+    /** Ein Fragment mit Zustand {@code look} (siehe {@link #variant}); den Zustand bestimmt der Fundort, siehe FindPools.variantFor. */
+    public static ItemStack of(String id, int look) {
         ItemStack s = new ItemStack(ModItems.MANUSCRIPT_FRAGMENT.get());
         s.set(ModComponents.MANUSCRIPT.get(), id);
-        // Aussehen nach Fundart des Manuskripts (Schlamm wassergeschaedigt, Asche verkohlt, Eis gefroren, Sand teils verblasst)
-        int look = FindPools.variantOf(id);
         if (look > 0) s.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA,
                 new net.minecraft.world.item.component.CustomModelData(look));
         return s;

@@ -16,8 +16,9 @@ import net.minecraft.util.RandomSource;
 
 /**
  * Die Fundart-Pools: Welcher Fundblock (Sand, Schlamm, Asche, Eis, Scherbenhaufen) liefert welche Manuskripte.
- * Daten aus tools/data/find-pools.json (erzeugt von tools/export_find_pools.py). Der Fundblock bestimmt auch das
- * Aussehen des Fragments, siehe docs/DESIGN-FINDS.md.
+ * Daten aus tools/data/find-pools.json (erzeugt von tools/export_find_pools.py). Die Pools sind nicht exklusiv: Ein Fund
+ * zieht meist aus dem Pool seiner Fundart, sonst aus allen Manuskripten, so kann jedes Manuskript ueberall auftauchen.
+ * Der Fundblock bestimmt das Aussehen des Fragments ({@link #variantFor}), nicht das Manuskript. Siehe docs/DESIGN-FINDS.md.
  */
 public final class FindPools {
     /** Die erlaubten Werte fuer das Feld "find" der Loot-Funktion. */
@@ -26,7 +27,14 @@ public final class FindPools {
     /** Wert von custom_model_data fuer die Zustandsvarianten (siehe ModItems.VARIANT_NAMES). */
     public static final int CHARRED = 1, WATER_DAMAGED = 2, FADED = 3, FROZEN = 4;
 
+    /** Anteil der Funde, die aus dem Pool der eigenen Fundart ziehen; der Rest zieht aus allen Manuskripten. */
+    public static final double HOME_CHANCE = 0.7;
+
+    /** Anteil der Sandfunde, die verblasst aussehen. */
+    public static final double FADED_SAND_CHANCE = 0.35;
+
     private static Map<String, List<String>> pools;
+    private static List<String> allIds;
     private static Map<String, String> findOfId;
     private static Map<String, Integer> tiers;
 
@@ -53,6 +61,9 @@ public final class FindPools {
                 out.put(find, List.copyOf(ids));
             }
             findOfId = Map.copyOf(reverse);
+            List<String> every = new ArrayList<>();
+            for (List<String> ids : out.values()) every.addAll(ids);
+            allIds = List.copyOf(every);
         } catch (java.io.IOException e) {
             throw new IllegalStateException(e);
         }
@@ -64,9 +75,24 @@ public final class FindPools {
         return pools().getOrDefault(find, List.of());
     }
 
-    /** Ein zufaelliges Manuskript dieser Fundart, oder null, wenn der Pool leer ist. */
+    /** Alle Manuskript-IDs aus allen Pools. */
+    public static List<String> all() {
+        pools();
+        return allIds;
+    }
+
+    /**
+     * Der Pool, aus dem ein Fund dieser Fundart zieht: mit {@link #HOME_CHANCE} der eigene, sonst alle Manuskripte.
+     * Ist der eigene Pool leer (unbekannte Fundart), immer alle.
+     */
+    public static List<String> drawPool(String find, RandomSource random) {
+        List<String> home = pool(find);
+        return !home.isEmpty() && random.nextDouble() < HOME_CHANCE ? home : all();
+    }
+
+    /** Ein zufaelliges Manuskript fuer einen Fund dieser Fundart (meist aus dem eigenen Pool), oder null ohne Manuskripte. */
     public static String pick(String find, RandomSource random) {
-        List<String> ids = pool(find);
+        List<String> ids = drawPool(find, random);
         return ids.isEmpty() ? null : ids.get(random.nextInt(ids.size()));
     }
 
@@ -83,18 +109,17 @@ public final class FindPools {
     }
 
     /**
-     * Aussehen des Fragments nach Fundart: 0 = normal, sonst eine der Zustandsvarianten. Haengt nur vom Manuskript ab
-     * (nicht vom Zufall), damit ein Manuskript in der Liste, im Loot und auf dem Pult gleich aussieht.
-     * Scherben und Amphoren: normal. Sand: gut ein Drittel der Manuskripte verblasst (feste Auswahl nach ID).
+     * Aussehen eines Fragments aus diesem Fundort: 0 = normal, sonst eine der Zustandsvarianten. Haengt am Fundort, nicht am
+     * Manuskript: Schlamm wassergeschaedigt, Asche verkohlt, Eis gefroren, Sand zu {@link #FADED_SAND_CHANCE} verblasst,
+     * Scherben und Amphoren normal.
      */
-    public static int variantOf(String id) {
-        String find = findOf(id);
+    public static int variantFor(String find, RandomSource random) {
         if (find == null) return 0;
         return switch (find) {
             case "mud" -> WATER_DAMAGED;
             case "ashes" -> CHARRED;
             case "ice" -> FROZEN;
-            case "sand" -> Math.floorMod(id.hashCode(), 100) < 35 ? FADED : 0;
+            case "sand" -> random.nextDouble() < FADED_SAND_CHANCE ? FADED : 0;
             default -> 0;
         };
     }

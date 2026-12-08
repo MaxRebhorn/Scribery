@@ -13,8 +13,9 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /**
- * Loot-Funktion {@code scribery:random_manuscript}: macht aus dem Eintrag ein zufaelliges Manuskript der Fundart
- * ({@code "find": "sand" | "mud" | "ashes" | "ice" | "shards"}) und setzt das Aussehen passend zum Fundblock.
+ * Loot-Funktion {@code scribery:random_manuscript}: macht aus dem Eintrag ein zufaelliges Manuskript, meist aus dem Pool der
+ * Fundart ({@code "find": "sand" | "mud" | "ashes" | "ice" | "shards"}), sonst irgendeins, und setzt das Aussehen passend
+ * zum Fundblock.
  * Ob ueberhaupt etwas herauskommt, regelt die Loot-Tabelle (Bedingung random_chance).
  */
 public class RandomManuscriptFunction extends LootItemConditionalFunction {
@@ -37,6 +38,6 @@ public class RandomManuscriptFunction extends LootItemConditionalFunction {
     protected ItemStack run(ItemStack stack, LootContext context) {
         String id = FindPools.pick(find, context.getRandom());
         if (id == null) return stack;
-        return ManuscriptFragmentItem.of(id);   // das Aussehen setzt of() nach dem Manuskript, siehe FindPools.variantOf
+        return ManuscriptFragmentItem.of(id, FindPools.variantFor(find, context.getRandom()));
     }
 }

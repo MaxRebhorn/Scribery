@@ -18,7 +18,8 @@ import net.minecraft.world.level.Level;
 
 /**
  * Fundbeutel des Scribe Villagers (ein Item je Fundart). Rechtsklick oeffnet ihn auf dem Server und gibt ein Fragment aus dem
- * Pool dieser Fundart; rund 70 % der Zuege waehlen ein Manuskript, das im Archiv des Spielers noch fehlt (FindLuck).
+ * Pool dieser Fundart (manchmal aus allen, wie beim Graben); rund 70 % der Zuege waehlen ein Manuskript, das im Archiv des
+ * Spielers noch fehlt (FindLuck). Das Aussehen passt zur Fundart des Beutels.
  */
 public class FindPouchItem extends Item {
     private final String find;
@@ -37,11 +38,11 @@ public class FindPouchItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide || !(player instanceof ServerPlayer sp)) return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         ArchiveData archive = ArchiveService.data(sp);
-        String id = FindLuck.pick(FindPools.pool(find), m -> archive.get(m).found(), FindLuck.MISSING_CHANCE,
+        String id = FindLuck.pick(FindPools.drawPool(find, level.random), m -> archive.get(m).found(), FindLuck.MISSING_CHANCE,
                 new Random(level.random.nextLong()));
         if (id == null) return InteractionResultHolder.fail(stack);
         if (!player.getAbilities().instabuild) stack.shrink(1);
-        ItemStack fragment = ManuscriptFragmentItem.of(id);
+        ItemStack fragment = ManuscriptFragmentItem.of(id, FindPools.variantFor(find, level.random));
         if (!player.getInventory().add(fragment)) player.drop(fragment, false);
         level.playSound(null, player.blockPosition(), SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.PLAYERS, 1f, 1f);
         return InteractionResultHolder.sidedSuccess(stack, false);

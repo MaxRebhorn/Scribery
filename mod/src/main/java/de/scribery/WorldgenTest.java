@@ -264,5 +264,19 @@ public final class WorldgenTest {
         net.minecraft.world.item.ItemStack frag = ManuscriptFragmentItem.of(Manuscripts.load().get(0).id());
         LOG.info("[wgtest] Beutel-Angebot gefunden: {}; Fragment akzeptiert: {}; Papier akzeptiert: {}", pouch != null,
                 pouch != null && pouch.getItemCostA().test(frag), pouch != null && pouch.getItemCostA().test(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.PAPER)));
+        // Gewichtete Pools und Aussehen nach Fundort: 2000 Ziehungen je Fundart
+        var rnd = net.minecraft.util.RandomSource.create(42);
+        for (String find : FindPools.FINDS) {
+            int home = 0;
+            int[] looks = new int[5];
+            java.util.Set<String> others = new java.util.HashSet<>();
+            for (int i = 0; i < 2000; i++) {
+                String id = FindPools.pick(find, rnd);
+                if (find.equals(FindPools.findOf(id))) home++; else others.add(FindPools.findOf(id));
+                looks[FindPools.variantFor(find, rnd)]++;
+            }
+            LOG.info("[wgtest] Fund {}: eigener Pool {}/2000, fremde Fundarten {}, Aussehen {}", find, home, others,
+                    java.util.Arrays.toString(looks));
+        }
     }
 }
