@@ -60,6 +60,7 @@ loom {
             runDir '../run-fabric'
             programArg '--nogui'
             property 'scribery.worldgentest', providers.gradleProperty('wgtest').getOrElse('')
+            property 'scribery.villagesReplaced', providers.gradleProperty('villagesReplaced').getOrElse('false')
         }
     }
 }

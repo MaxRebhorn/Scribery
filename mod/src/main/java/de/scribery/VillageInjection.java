@@ -28,6 +28,7 @@ public final class VillageInjection {
 
     /** Vom Lader aufgerufen, kurz bevor der Server startet. */
     public static void onServerAboutToStart(MinecraftServer server) {
+        VillageCompat.detect(server);
         Registry<StructureTemplatePool> pools = server.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
         inject(pools, "minecraft:village/plains/houses", "scribery:village_scribe_house_plains");
         inject(pools, "minecraft:village/taiga/houses", "scribery:village_scribe_house_taiga");

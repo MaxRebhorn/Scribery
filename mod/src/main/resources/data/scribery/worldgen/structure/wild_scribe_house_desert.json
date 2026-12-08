@@ -1,0 +1,8 @@
+{
+  "type": "scribery:wild_scribe_house",
+  "start_pool": "scribery:wild_scribe_house/desert",
+  "biomes": "#minecraft:has_structure/village_desert",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

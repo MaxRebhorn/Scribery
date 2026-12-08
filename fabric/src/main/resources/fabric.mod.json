@@ -4,7 +4,12 @@
   "version": "${mod_version}",
   "name": "${mod_name}",
   "description": "Restore torn Koine Greek manuscripts with a printing press.",
-  "authors": [],
+  "authors": ["MaxRebhorn"],
+  "contact": {
+    "homepage": "https://github.com/MaxRebhorn/Scribery",
+    "sources": "https://github.com/MaxRebhorn/Scribery",
+    "issues": "https://github.com/MaxRebhorn/Scribery/issues"
+  },
   "license": "All Rights Reserved",
   "environment": "*",
   "entrypoints": {

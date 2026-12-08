@@ -11,6 +11,9 @@ public final class ModStructures {
 
     public static final Reg.Entry<StructureType<ScriberyStructure>> SCRIBERY =
             TYPES.register("scribery", () -> () -> ScriberyStructure.CODEC);
+    /** Ein Schreiberhaus allein in der Wildnis (siehe WildScribeHouse). */
+    public static final Reg.Entry<StructureType<WildScribeHouse>> WILD_SCRIBE_HOUSE =
+            TYPES.register("wild_scribe_house", () -> () -> WildScribeHouse.CODEC);
     public static final Reg.Entry<StructurePieceType> PIECE =
             PIECES.register("piece", () -> (StructurePieceType.ContextlessType) ScriberyPiece::new);
 

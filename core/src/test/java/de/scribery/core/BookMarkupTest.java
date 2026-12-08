@@ -83,7 +83,8 @@ class BookMarkupTest {
         assertFalse(texts.isEmpty());
         Map<String, Set<String>> anchorsByBook = new HashMap<>();
         for (var e : texts.entrySet()) anchorsByBook.put(e.getKey(), anchors(e.getValue()));
-        Pattern link = Pattern.compile("\\[[^\\[\\]]+\\]\\(([^)\\s]+)\\)");
+        // Bilder (![Bildunterschrift](name)) sind keine Links
+        Pattern link = Pattern.compile("(?<!!)\\[[^\\[\\]]+\\]\\(([^)\\s]+)\\)");
         int links = 0;
         for (var e : texts.entrySet()) {
             Matcher m = link.matcher(e.getValue());
