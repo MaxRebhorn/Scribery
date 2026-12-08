@@ -17,9 +17,7 @@
 
 You have found a way to read an old book, one scrap at a time. Somewhere in this world lie torn pieces of the **Gospel of John**, written in Greek. You find them, you print them in letters you can read, and then you translate them.
 
-You do not need to know any Greek to start. The letters, the endings and the words are explained in books, and everything you need to look up is only a click away.
-
-This handbook shows the first steps. The contents on the next page let you jump around.
+You do not need to know any Greek to start. This handbook shows the first steps.
 
 ## Page 2 — Finding fragments {#finding}
 
@@ -29,17 +27,11 @@ Fragments are not sold. You dig them up:
 - **Amphorae** and heaps of shards, also as cargo in **shipwrecks**.
 - **Ruins and catacombs** that wait in the world.
 
-A fragment may look charred, water damaged, faded or frozen. That only tells you where it was found.
-
-Keep what you find. Every manuscript belongs to a passage of the Gospel, and the Manuscript Archive will show you what is still missing.
-
 ## Page 3 — The village scribe {#scribe}
 
 Some villages have a **scribe**. His work block is the **Scribe's Lectern**. You pay him in **emeralds**.
 
-- He sells books, starting with the Greek Alphabet Primer.
-- He buys **duplicate** manuscripts.
-- At his top level he sells a map to a ruin.
+He sells books, starting with the Greek Alphabet Primer.
 
 No scribe in your village? Place a lectern next to an unemployed villager and he will take the job.
 
@@ -65,9 +57,7 @@ The press prints with metal letter types. You cast them at the **Minting Table**
 
 ![Minting Table](minting_table)
 
-Put fuel into the furnace, iron nuggets in, and pick a letter from the list, like at a stonecutter. One nugget gives two letters. The table is built from a casting mold and a mini anvil, see the recipes in the creative tab.
-
-Keep a few spare letters. They wear out slowly.
+Put fuel into the furnace, iron nuggets in, and pick a letter from the list, like at a stonecutter. One nugget gives two letters. Craft a casting mold and a mini anvil first, the table is made from them.
 
 Put your letters, ink sacs and paper into the cabinet with a right-click, or use the two refill buttons at the top of the press screen.
 
@@ -103,15 +93,10 @@ Put your manuscripts and sheets into the **Manuscript Archive**. It shows the Go
 
 ![Manuscript Archive](manuscript_archive)
 
-You can only open a book away from the press or the desk, so step aside when you need to look something up.
-
 ## Page 9 — Good to know {#tips}
 
 - Print the shortest manuscripts first. You learn the letters before the long words.
-- Take your letters out of the press when you are done.
-- Keep paper and ink in the cabinet and at the desk. Without them nothing prints and nothing translates.
-- Extra recipes: paper from papyrus scraps, an oil lamp and amphora storage.
-
-![Paper from papyrus scraps](papyrus_paper)
+- Without paper and ink nothing prints and nothing translates.
+- You can only open a book away from the press or the desk, so step aside when you need to look something up.
 
 Happy reading. Start with a fragment, a lectern and the Alphabet Primer.
