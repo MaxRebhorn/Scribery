@@ -51,17 +51,21 @@ public class DeskBlock extends FacingBlock implements EntityBlock {
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof DeskBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         boolean sheet = held.is(ModItems.PRINTED_SHEET.get()) && be.sheet().isEmpty();
-        boolean ink = held.is(Items.INK_SAC), paper = held.is(Items.PAPER), tablets = held.is(ModItems.WOODEN_WORD_TABLET.get());
+        boolean ink = Ink.value(held) > 0, paper = held.is(Items.PAPER), tablets = held.is(ModItems.WOODEN_WORD_TABLET.get());
         if (!sheet && !ink && !paper && !tablets) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
             int n = held.getCount();
             if (sheet) {
                 be.setSheet(held.copyWithCount(1));
                 n = 1;
-            } else if (ink) be.addInk(n * CabinetBlockEntity.INK_PER_SAC);
+            } else if (ink) be.addInk(n * Ink.value(held));
             else if (paper) be.addPaper(n);
             else be.addTablets(n);
-            if (!player.getAbilities().instabuild) held.shrink(n);
+            ItemStack rest = ink && !sheet ? Ink.leftover(held, n) : ItemStack.EMPTY;
+            if (!player.getAbilities().instabuild) {
+                held.shrink(n);
+                if (!rest.isEmpty() && !player.getInventory().add(rest)) player.drop(rest, false);
+            }
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6f, 1.2f);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -77,7 +81,7 @@ public class DeskBlock extends FacingBlock implements EntityBlock {
                     be.setSheet(ItemStack.EMPTY);
                     if (!player.getInventory().add(back)) player.drop(back, false);
                 }
-                Give.items(player, Items.INK_SAC, be.ink() / CabinetBlockEntity.INK_PER_SAC);
+                Give.items(player, ModItems.DILUTED_INK.get(), be.ink() / Ink.PER_DILUTED);
                 Give.items(player, Items.PAPER, be.paper());
                 Give.items(player, ModItems.WOODEN_WORD_TABLET.get(), be.tablets());
                 be.clearResources();
@@ -99,7 +103,7 @@ public class DeskBlock extends FacingBlock implements EntityBlock {
         if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof DeskBlockEntity be) {
             double x = pos.getX() + .5, y = pos.getY() + .5, z = pos.getZ() + .5;
             Containers.dropItemStack(level, x, y, z, be.sheet());
-            drop(level, x, y, z, Items.INK_SAC, be.ink() / CabinetBlockEntity.INK_PER_SAC);
+            drop(level, x, y, z, ModItems.DILUTED_INK.get(), be.ink() / Ink.PER_DILUTED);
             drop(level, x, y, z, Items.PAPER, be.paper());
             drop(level, x, y, z, ModItems.WOODEN_WORD_TABLET.get(), be.tablets());
         }

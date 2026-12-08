@@ -78,7 +78,8 @@ Every manuscript belongs to a place in the Gospel. Each biome prefers the manusc
 
 1. **Lay the fragment on a lectern** with a right-click. A right-click on the lectern without an item opens it. Sneak and right-click with an empty hand takes the fragment back.
 2. **Make letter types.** At the **Minting Table** the furnace has to burn (put fuel in). Put iron nuggets in and take out letter types: one nugget gives two. Pick the letter you want from the list, like at a stonecutter.
-3. **Fill the Letter Cabinet.** Right-click it with letter types, ink sacs and paper, or press the two refill buttons on top of the press screen to move them from your inventory. Sneak and right-click with an empty hand gives everything back.
+3. **Fill the Letter Cabinet.** Right-click it with letter types, ink sacs and paper, or press the two refill buttons on top of the press screen to move them from your inventory. Sneak and right-click with an empty hand gives everything back (the ink comes back as bottles of Diluted Ink).
+   - Short of ink sacs? Craft **Diluted Ink** from a water bottle and black dye, charcoal or coal. It fills half as much as an ink sac and you get the bottle back.
 4. **Print.** Open the press (next to the cabinet and the lectern). Drag letters from the letter box into the forme, one for every Latin letter of the words on the manuscript. Take the ink roller, roll over the type, put paper on the tray, turn the crank, pull the lever.
    - A wrong word is printed **smeared**. Fix the letters and print again, it costs another sheet of paper.
    - Letter types wear out slowly, so keep spares.
@@ -104,3 +105,7 @@ Reading the books is part of learning: letters, endings and words are explained 
 - The press remembers the letters you set. Take them out again when you are done, so your cabinet fills up again.
 - Keep paper and ink in the cabinet and on the desk. Without them nothing prints and nothing translates.
 - Found a wrong translation, an odd word tile or a bug? Please report it in the [issues](https://github.com/MaxRebhorn/Scribery/issues).
+
+## Candles without bees
+
+Honeycomb is hard to get. Cook **rotten flesh** in a furnace, smoker or campfire to get **Tallow**, then put string above tallow in the crafting grid for a candle. Tallow also burns as fuel, though only very briefly.

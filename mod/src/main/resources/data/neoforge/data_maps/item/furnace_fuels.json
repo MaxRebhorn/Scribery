@@ -2,6 +2,9 @@
   "values": {
     "scribery:papyrus_scrap": {
       "burn_time": 100
+    },
+    "scribery:tallow": {
+      "burn_time": 40
     }
   }
 }

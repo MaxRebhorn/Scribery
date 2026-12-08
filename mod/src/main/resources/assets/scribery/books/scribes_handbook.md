@@ -59,7 +59,7 @@ The press prints with metal letter types. You cast them at the **Minting Table**
 
 Put fuel into the furnace, iron nuggets in, and pick a letter from the list, like at a stonecutter. One nugget gives two letters. Craft a casting mold and a mini anvil first, the table is made from them.
 
-Put your letters, ink sacs and paper into the cabinet with a right-click, or use the two refill buttons at the top of the press screen.
+Put your letters, ink sacs (or Diluted Ink: a water bottle with black dye or charcoal) and paper into the cabinet with a right-click, or use the two refill buttons at the top of the press screen.
 
 ## Page 6 — Printing {#printing}
 

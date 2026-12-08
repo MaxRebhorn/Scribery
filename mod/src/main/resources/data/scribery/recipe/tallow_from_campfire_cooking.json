@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "group": "tallow",
+  "ingredient": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "result": {
+    "id": "scribery:tallow"
+  },
+  "experience": 0.1,
+  "cookingtime": 600
+}

@@ -278,5 +278,31 @@ public final class WorldgenTest {
             LOG.info("[wgtest] Fund {}: eigener Pool {}/2000, fremde Fundarten {}, Aussehen {}", find, home, others,
                     java.util.Arrays.toString(looks));
         }
+        // Ersatztinte und Talg: Rezepte und Brennwert
+        var rm = level.getServer().getRecipeManager();
+        var water = net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION,
+                net.minecraft.world.item.alchemy.Potions.WATER);
+        var awkward = net.minecraft.world.item.alchemy.PotionContents.createItemStack(net.minecraft.world.item.Items.POTION,
+                net.minecraft.world.item.alchemy.Potions.AWKWARD);
+        java.util.function.BiFunction<net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack, String> craft = (a, b) -> {
+            var in = net.minecraft.world.item.crafting.CraftingInput.of(2, 1, java.util.List.of(a, b));
+            return rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, in, level)
+                    .map(r -> r.value().assemble(in, level.registryAccess()).toString()).orElse("nichts");
+        };
+        LOG.info("[wgtest] Tinte: Wasser+Farbe {}, Wasser+Holzkohle {}, Seltsamer Trank+Farbe {}, Ink.value {}",
+                craft.apply(water, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BLACK_DYE)),
+                craft.apply(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHARCOAL), water),
+                craft.apply(awkward, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BLACK_DYE)),
+                Ink.value(new net.minecraft.world.item.ItemStack(ModItems.DILUTED_INK.get())));
+        var flesh = new net.minecraft.world.item.crafting.SingleRecipeInput(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ROTTEN_FLESH));
+        LOG.info("[wgtest] Talg: Ofen {}, Raeucherofen {}, Lagerfeuer {}, Brennwert {}",
+                rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING, flesh, level).map(r -> r.value().getResultItem(level.registryAccess()).toString()).orElse("nichts"),
+                rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMOKING, flesh, level).map(r -> r.value().getResultItem(level.registryAccess()).toString()).orElse("nichts"),
+                rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CAMPFIRE_COOKING, flesh, level).map(r -> r.value().getResultItem(level.registryAccess()).toString()).orElse("nichts"),
+                Platform.get().burnTime(new net.minecraft.world.item.ItemStack(ModItems.TALLOW.get())));
+        var candleIn = net.minecraft.world.item.crafting.CraftingInput.of(1, 2, java.util.List.of(
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STRING), new net.minecraft.world.item.ItemStack(ModItems.TALLOW.get())));
+        LOG.info("[wgtest] Kerze aus Talg: {}", rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, candleIn, level)
+                .map(r -> r.value().assemble(candleIn, level.registryAccess()).toString()).orElse("nichts"));
     }
 }

@@ -125,6 +125,7 @@ public final class ScriberyFabric implements ModInitializer {
     /** NeoForge liest den Brennwert aus data/neoforge/data_maps/item/furnace_fuels.json; Fabric braucht ihn im Code. */
     private static void registerFuel() {
         FuelRegistry.INSTANCE.add(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "papyrus_scrap")), 100);
+        FuelRegistry.INSTANCE.add(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "tallow")), 40);
     }
 
     /**

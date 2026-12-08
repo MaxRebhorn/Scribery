@@ -171,8 +171,13 @@ public final class ModNetwork {
                 int letter = ModItems.letterIndex(stack.getItem());
                 if (letter < 0) continue;
                 be.addLetters(letter, stack.getCount());
-            } else if (stack.is(Items.INK_SAC)) {
-                be.addInk(stack.getCount() * CabinetBlockEntity.INK_PER_SAC);
+            } else if (Ink.value(stack) > 0) {
+                be.addInk(stack.getCount() * Ink.value(stack));
+                var rest = Ink.leftover(stack, stack.getCount());
+                if (!rest.isEmpty()) {
+                    inv.items.set(i, rest);
+                    continue;
+                }
             } else if (stack.is(Items.PAPER)) {
                 be.addPaper(stack.getCount());
             } else {

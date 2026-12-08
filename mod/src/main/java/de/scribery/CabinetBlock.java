@@ -55,14 +55,18 @@ public class CabinetBlock extends FacingBlock implements EntityBlock {
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof CabinetBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         int letter = ModItems.letterIndex(held.getItem());
-        boolean ink = held.is(Items.INK_SAC), paper = held.is(Items.PAPER);
+        boolean ink = Ink.value(held) > 0, paper = held.is(Items.PAPER);
         if (letter < 0 && !ink && !paper) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide) {
             int n = held.getCount();
             if (letter >= 0) be.addLetters(letter, n);
-            else if (ink) be.addInk(n * CabinetBlockEntity.INK_PER_SAC);
+            else if (ink) be.addInk(n * Ink.value(held));
             else be.addPaper(n);
-            if (!player.getAbilities().instabuild) held.shrink(n);
+            ItemStack rest = ink ? Ink.leftover(held, n) : ItemStack.EMPTY;
+            if (!player.getAbilities().instabuild) {
+                held.shrink(n);
+                if (!rest.isEmpty() && !player.getInventory().add(rest)) player.drop(rest, false);
+            }
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6f, 1.2f);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -86,7 +90,7 @@ public class CabinetBlock extends FacingBlock implements EntityBlock {
         for (int i = 0; i < letters.length; i++) {
             if (letters[i] > 0) Give.items(player, ModItems.LETTER_ITEMS.get(i).get(), letters[i]);
         }
-        if (be.ink() >= CabinetBlockEntity.INK_PER_SAC) Give.items(player, Items.INK_SAC, be.ink() / CabinetBlockEntity.INK_PER_SAC);
+        if (be.ink() >= Ink.PER_DILUTED) Give.items(player, ModItems.DILUTED_INK.get(), be.ink() / Ink.PER_DILUTED);
         if (be.paper() > 0) Give.items(player, Items.PAPER, be.paper());
     }
 
@@ -103,7 +107,7 @@ public class CabinetBlock extends FacingBlock implements EntityBlock {
         for (int i = 0; i < letters.length; i++) {
             if (letters[i] > 0) drop(level, pos, ModItems.LETTER_ITEMS.get(i).get(), letters[i]);
         }
-        if (be.ink() >= CabinetBlockEntity.INK_PER_SAC) drop(level, pos, Items.INK_SAC, be.ink() / CabinetBlockEntity.INK_PER_SAC);
+        if (be.ink() >= Ink.PER_DILUTED) drop(level, pos, ModItems.DILUTED_INK.get(), be.ink() / Ink.PER_DILUTED);
         if (be.paper() > 0) drop(level, pos, Items.PAPER, be.paper());
     }
 

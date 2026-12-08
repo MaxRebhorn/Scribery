@@ -125,6 +125,10 @@ public final class ModItems {
 
     public static final Supplier<Item> OSTRAKON = ITEMS.registerItem("ostrakon", OstrakonItem::new);
     public static final Supplier<Item> WOODEN_WORD_TABLET = ITEMS.registerSimpleItem("wooden_word_tablet");
+    /** Verduennte Tinte: Ersatz fuer Tintenfischbeutel, fuellt halb so viel (siehe Ink, DilutedInkRecipe). */
+    public static final Supplier<Item> DILUTED_INK = ITEMS.registerItem("diluted_ink", p -> new Item(p.stacksTo(16)));
+    /** Talg: aus verrottetem Fleisch geschmolzen, Ersatz fuer Bienenwachs bei Kerzen. */
+    public static final Supplier<Item> TALLOW = ITEMS.registerSimpleItem("tallow");
     public static final Supplier<Item> PRINTED_SHEET = ITEMS.registerItem("printed_sheet", SheetItem::new);
     public static final Supplier<Item> TRANSLATED_SHEET = ITEMS.registerItem("translated_sheet", SheetItem::new);
     static {
@@ -132,6 +136,8 @@ public final class ModItems {
         ALL.add(PRINTED_SHEET);
         ALL.add(TRANSLATED_SHEET);
         ALL.add(OSTRAKON);
+        ALL.add(DILUTED_INK);
+        ALL.add(TALLOW);
         // Papyrusfetzen: nur Brennstoff (data/neoforge/data_maps/item/furnace_fuels.json), sonst zu nichts zu gebrauchen
         ALL.add(ITEMS.registerSimpleItem("papyrus_scrap"));
         // Scherbe: Beifund aus Amphoren und Scherbenhaufen
