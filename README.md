@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MaxRebhorn/Scribery/releases/latest"><img src="https://img.shields.io/github/v/release/MaxRebhorn/Scribery?label=release&color=9c2f25" alt="Latest release"></a>
+  <a href="https://github.com/MaxRebhorn/Scribery/releases"><img src="https://img.shields.io/github/v/release/MaxRebhorn/Scribery?include_prereleases&label=release&color=9c2f25" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Minecraft-1.21.1-7a5230" alt="Minecraft 1.21.1">
   <img src="https://img.shields.io/badge/NeoForge-21.1-5a3a22" alt="NeoForge 21.1">
   <img src="https://img.shields.io/badge/Fabric-0.16%2B-5a3a22" alt="Fabric">
@@ -14,7 +14,9 @@ A Minecraft mod for people who **want to learn biblical Greek**. We all know it:
 
 It is built on the **Gospel of John**, because compared to the rest of the New Testament John writes in fairly simple Greek: short sentences, a small vocabulary and the same words again and again (*light*, *life*, *word*, *to believe*). You dig up torn manuscripts of the Gospel, set their Greek text with metal letter types on a printing press, translate it word by word at a desk, and slowly fill an archive with your own copy of the whole Gospel.
 
-**[⬇ Download the latest release](https://github.com/MaxRebhorn/Scribery/releases/latest)** · for NeoForge and Fabric
+**[⬇ Download the beta](https://github.com/MaxRebhorn/Scribery/releases)** · for NeoForge and Fabric
+
+> **Beta.** The whole game loop is in and playable, but it has not been played much by real players yet. Prices, find rates, difficulty and the Greek glosses will change with your feedback. Tell me what works and what does not in the [issues](https://github.com/MaxRebhorn/Scribery/issues).
 
 <p align="center">
   <img src="docs/images/screenshots/archive.png" alt="The Manuscript Archive: Greek text, transliteration and English translation side by side" width="90%">
@@ -48,7 +50,7 @@ You learn the letters, the words and the endings by doing the same small steps a
 
 ## Installation
 
-Requires **Minecraft 1.21.1** and **Java 21**. Download the file for your loader from the [latest release](https://github.com/MaxRebhorn/Scribery/releases/latest) and put it into the `mods` folder.
+Requires **Minecraft 1.21.1** and **Java 21**. Download the file for your loader from the [releases page](https://github.com/MaxRebhorn/Scribery/releases) and put it into the `mods` folder.
 
 | Loader | File | Also needed |
 |---|---|---|
