@@ -74,6 +74,14 @@ final class CoopRooms {
         for (ServerPlayer m : room.values()) Platform.get().sendToPlayer(m, msg);
     }
 
+    /** Ein Ereignis (Animation) geht an alle anderen im Raum. */
+    static void event(ServerPlayer player, BlockPos pos, String text) {
+        var room = ROOMS.get(key(player, pos));
+        if (room == null || !room.containsKey(player.getUUID())) return;
+        var msg = new ModNetwork.CoopEvent(pos, player.getUUID().toString(), text);
+        for (ServerPlayer m : room.values()) if (m != player) Platform.get().sendToPlayer(m, msg);
+    }
+
     /** Position und Hand eines Spielers gehen an alle anderen im Raum. */
     static void cursor(ServerPlayer player, BlockPos pos, int x, int y, String hold) {
         var room = ROOMS.get(key(player, pos));

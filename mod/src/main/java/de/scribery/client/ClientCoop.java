@@ -24,6 +24,11 @@ public final class ClientCoop {
         if (s != null) s.coopState(sender, seq, payload);
     }
 
+    public static void onEvent(BlockPos pos, String sender, String text) {
+        StationScreen s = screenAt(pos);
+        if (s != null) s.coopPlay(text);
+    }
+
     public static void onCursor(BlockPos pos, String sender, int x, int y, String hold) {
         StationScreen s = screenAt(pos);
         if (s != null) s.coopCursor(sender, x, y, hold);

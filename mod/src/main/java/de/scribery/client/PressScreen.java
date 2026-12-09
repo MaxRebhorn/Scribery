@@ -39,6 +39,8 @@ public class PressScreen extends StationScreen {
 
     private int crankAnim, leverAnim, finishDelay;
     private PullResult proof;
+    /** Hebel und Kurbel laufen, weil dieser Spieler sie bedient hat (er schliesst den Bogen ab); sonst spielen sie nur nach. */
+    private boolean animOwner = true;
 
     public PressScreen() {
         this(new Workbench(0));
@@ -115,7 +117,7 @@ public class PressScreen extends StationScreen {
             if (leverAnim == LEVER_PROOF_AT && proof != null) {
                 sound(proof.allCorrect() ? SoundEvents.EXPERIENCE_ORB_PICKUP : SoundEvents.VILLAGER_NO, 1f, 0.5f);
             }
-            if (leverAnim == 0 && proof != null && proof.allCorrect()) finishDelay = FINISH_TICKS;
+            if (leverAnim == 0 && proof != null && proof.allCorrect() && animOwner) finishDelay = FINISH_TICKS;
         } else if (finishDelay > 0 && --finishDelay == 0) {
             session.finishPage();
             proof = null;
@@ -267,6 +269,7 @@ public class PressScreen extends StationScreen {
             Refusal r = session.crank();
             if (r == null) {
                 crankAnim = CRANK_TICKS;
+                coopEmit("C");
                 sound(SoundEvents.GRINDSTONE_USE, 1.2f, 0.4f);
             } else {
                 flash(refusalText(r));
@@ -281,7 +284,14 @@ public class PressScreen extends StationScreen {
             } else {
                 proof = r;
                 remoteFinishing = false;
+                animOwner = true;
                 leverAnim = LEVER_TICKS;
+                StringBuilder printed = new StringBuilder(), smudged = new StringBuilder();
+                for (int i = 0; i < r.printed().length; i++) {
+                    printed.append(r.printed()[i] == 0 ? (char) 183 : r.printed()[i]);
+                    smudged.append(r.smudged()[i] ? '1' : '0');
+                }
+                coopEmit("P" + (char) 28 + (r.allCorrect() ? 1 : 0) + (char) 28 + printed + (char) 28 + smudged);
                 sound(SoundEvents.LEVER_CLICK, 0.7f, 0.8f);
             }
         }
@@ -342,8 +352,30 @@ public class PressScreen extends StationScreen {
         String[] p = snapshot.split(String.valueOf((char) 28), -1);
         if (session == null || p.length != 2 || !p[0].equals(coopHeader()) || !session.loadShared(p[1])) return false;
         remoteFinishing = session.awaitingFinish();
-        proof = null;
+        if (leverAnim == 0) proof = null;   // laeuft gerade der Abzug eines anderen, bleibt sein Bild stehen
         return true;
+    }
+
+    /** Kurbel und Hebel eines anderen Spielers: laufen hier genauso. Den Bogen schliesst er selbst ab. */
+    @Override
+    protected void coopPlay(String event) {
+        if (!hasPress() || busy()) return;
+        String[] p = event.split(String.valueOf((char) 28), -1);
+        if (p[0].equals("C")) {
+            crankAnim = CRANK_TICKS;
+            sound(SoundEvents.GRINDSTONE_USE, 1.2f, 0.4f);
+        } else if (p[0].equals("P") && p.length == 4 && p[2].length() == session.slotCount() && p[3].length() == session.slotCount()) {
+            char[] printed = p[2].toCharArray();
+            boolean[] smudged = new boolean[printed.length];
+            for (int i = 0; i < printed.length; i++) {
+                if (printed[i] == (char) 183) printed[i] = 0;
+                smudged[i] = p[3].charAt(i) == '1';
+            }
+            proof = new PullResult(null, printed, smudged, p[1].equals("1"));
+            animOwner = false;
+            leverAnim = LEVER_TICKS;
+            sound(SoundEvents.LEVER_CLICK, 0.7f, 0.8f);
+        }
     }
 
     @Override

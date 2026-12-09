@@ -106,6 +106,17 @@ public abstract class StationScreen extends Screen {
     /** Uebernimmt einen Stand der anderen. false, wenn er nicht zu diesem Tisch passt. */
     protected boolean coopRestore(String snapshot) { return false; }
 
+    /** Ein Ereignis eines anderen Spielers (Animation) nachspielen. */
+    protected void coopPlay(String event) {}
+
+    /** Schickt den anderen am Tisch ein Ereignis, das sie nachspielen. */
+    protected void coopEmit(String event) {
+        net.minecraft.core.BlockPos pos = coopPos();
+        if (pos != null && coopJoined && !coopAlone()) {
+            de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CoopEventIn(pos, event));
+        }
+    }
+
     /** Nach einem uebernommenen Stand: Eigenes (Hand, Eingabefeld) wieder zurechtruecken. */
     protected void coopRestored() {}
 

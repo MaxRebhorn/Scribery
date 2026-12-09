@@ -194,6 +194,28 @@ public final class ModNetwork {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+
+    /** Client -> Server: ein kurzes Ereignis (Animation), das die anderen am Tisch nachspielen sollen. */
+    public record CoopEventIn(BlockPos pos, String text) implements CustomPacketPayload {
+        public static final Type<CoopEventIn> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "coop_event_in"));
+        public static final StreamCodec<ByteBuf, CoopEventIn> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, CoopEventIn::pos, ByteBufCodecs.STRING_UTF8, CoopEventIn::text, CoopEventIn::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Server -> Client: das Ereignis eines anderen Spielers. */
+    public record CoopEvent(BlockPos pos, String sender, String text) implements CustomPacketPayload {
+        public static final Type<CoopEvent> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "coop_event"));
+        public static final StreamCodec<ByteBuf, CoopEvent> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, CoopEvent::pos, ByteBufCodecs.STRING_UTF8, CoopEvent::sender,
+                ByteBufCodecs.STRING_UTF8, CoopEvent::text, CoopEvent::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** Laengste Zustandsnachricht, die der Server weiterreicht. */
     private static final int MAX_STATE = 12000;
 
@@ -221,6 +243,10 @@ public final class ModNetwork {
         r.toServer(CoopCursorIn.TYPE, CoopCursorIn.CODEC, (p, player) -> {
             if (p.hold().length() <= 24) CoopRooms.cursor(player, p.pos(), p.x(), p.y(), p.hold());
         });
+        r.toServer(CoopEventIn.TYPE, CoopEventIn.CODEC, (p, player) -> {
+            if (p.text().length() <= 600) CoopRooms.event(player, p.pos(), p.text());
+        });
+        r.toClient(CoopEvent.TYPE, CoopEvent.CODEC, p -> de.scribery.client.ClientCoop.onEvent(p.pos(), p.sender(), p.text()));
         r.toClient(CoopRoster.TYPE, CoopRoster.CODEC, p -> de.scribery.client.ClientCoop.onRoster(p.pos(), p.ids(), p.names()));
         r.toClient(CoopState.TYPE, CoopState.CODEC, p -> de.scribery.client.ClientCoop.onState(p.pos(), p.sender(), p.seq(), p.payload()));
         r.toClient(CoopCursor.TYPE, CoopCursor.CODEC, p -> de.scribery.client.ClientCoop.onCursor(p.pos(), p.sender(), p.x(), p.y(), p.hold()));

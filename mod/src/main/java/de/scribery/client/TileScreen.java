@@ -53,6 +53,8 @@ public class TileScreen extends StationScreen {
     private int[] writeTileIds = new int[0];
     private WriteResult writeResult;
     private int finishDelay;
+    /** Die Animation laeuft, weil dieser Spieler geschrieben hat (er schliesst das Blatt ab); sonst spielt sie nur nach, was ein anderer tat. */
+    private boolean writeOwner = true;
 
     public TileScreen(Workbench bench) {
         super(bench);
@@ -156,7 +158,7 @@ public class TileScreen extends StationScreen {
                 if (n >= writeOrder.size()) {
                     writeTick = -1;
                     sound(writeResult.allCorrect() ? SoundEvents.EXPERIENCE_ORB_PICKUP : SoundEvents.VILLAGER_NO, 1f, 0.5f);
-                    if (writeResult.allCorrect()) finishDelay = FINISH_TICKS;
+                    if (writeResult.allCorrect() && writeOwner) finishDelay = FINISH_TICKS;
                 }
             }
         } else if (finishDelay > 0 && --finishDelay == 0) {
@@ -253,6 +255,54 @@ public class TileScreen extends StationScreen {
         String[] h = p[1].split(String.valueOf(ITEM), -1);
         if (h.length == heads.length) for (int i = 0; i < h.length; i++) heads[i] = h[i].isEmpty() ? null : h[i];
         return true;
+    }
+
+    private static String csv(List<Integer> l) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < l.size(); i++) sb.append(i > 0 ? "," : "").append(l.get(i));
+        return sb.toString();
+    }
+
+    private static String bits(boolean[] b) {
+        StringBuilder sb = new StringBuilder();
+        for (boolean x : b) sb.append(x ? '1' : '0');
+        return sb.toString();
+    }
+
+    private static boolean[] unbits(String s) {
+        boolean[] b = new boolean[s.length()];
+        for (int i = 0; i < b.length; i++) b[i] = s.charAt(i) == '1';
+        return b;
+    }
+
+    private static int[] uncsv(String s) {
+        if (s.isEmpty()) return new int[0];
+        return java.util.Arrays.stream(s.split(",")).mapToInt(Integer::parseInt).toArray();
+    }
+
+    /** Die Feder eines anderen Spielers schreibt: Sie laeuft hier genauso ueber das Blatt. Abgeschlossen wird es von ihm. */
+    @Override
+    protected void coopPlay(String event) {
+        String[] p = event.split(String.valueOf(PART), -1);
+        if (p.length != 7 || !p[0].equals("W") || session == null || writeTick >= 0) return;
+        try {
+            int[] order = uncsv(p[1]), ids = uncsv(p[5]);
+            boolean[] attempted = unbits(p[2]), wrong = unbits(p[3]);
+            String[] faces = p[6].split(String.valueOf(ITEM), -1);
+            int n = session.slotCount();
+            if (attempted.length != n || wrong.length != n || ids.length != n || faces.length != n) return;
+            for (int s : order) if (s < 0 || s >= n) return;
+            writeResult = new WriteResult(null, attempted, wrong, p[4].equals("1"));
+            writeFaces = faces;
+            writeTileIds = ids;
+            List<Integer> o = new ArrayList<>();
+            for (int s : order) o.add(s);
+            writeOrder = o;
+            writeOwner = false;
+            writeTick = 0;
+        } catch (RuntimeException ignored) {
+            // ein unlesbares Ereignis wird nicht gespielt
+        }
     }
 
     @Override
@@ -512,6 +562,10 @@ public class TileScreen extends StationScreen {
         for (int i = 0; i < n; i++) if (r.attempted()[i]) order.add(i);
         writeOrder = order;
         writeTick = 0;
+        writeOwner = true;
+        coopEmit("W" + PART + csv(order) + PART + bits(r.attempted()) + PART + bits(r.wrong()) + PART + (r.allCorrect() ? 1 : 0)
+                + PART + csv(java.util.Arrays.stream(ids).boxed().toList()) + PART + String.join(String.valueOf(ITEM),
+                        java.util.Arrays.stream(faces).map(f -> f == null ? "" : f).toList()));
     }
 
     /** Dieser Slot wird in der laufenden Animation erst noch geschrieben. */
