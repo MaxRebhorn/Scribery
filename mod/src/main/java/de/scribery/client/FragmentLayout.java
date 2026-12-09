@@ -47,7 +47,8 @@ final class FragmentLayout {
             bh = Math.max(bh, cy + 9);
             cx += w + space;
         }
-        int pw = Math.min(area[2], Math.max(24, bw + 2 * PAD));
+        // Ein einzelnes Wort, das breiter ist als die Flaeche, macht das Papier breiter, statt ueber den Rand zu laufen.
+        int pw = Math.max(24, bw + 2 * PAD);
         int ph = Math.max(16, bh + 2 * PAD);
         int px = area[0] + (area[2] - pw) / 2;
         int py = area[1] + Math.max(0, (area[3] - ph) / 2);
