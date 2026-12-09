@@ -62,6 +62,8 @@ Amphora shards and papyrus scraps are things you find (see section 3). They make
 ![Oil Lamp](images/recipes/oil_lamp.png)
 ![Amphora Storage](images/recipes/amphora_storage.png)
 
+The Amphora Storage holds nine stacks and works like a shulker box: when you break it, the contents stay inside the item, so you can carry it around full. An amphora storage does not fit into another one.
+
 ## 3. Finding manuscripts
 
 Fragments are not sold. You find them:

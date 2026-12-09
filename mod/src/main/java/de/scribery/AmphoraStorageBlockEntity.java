@@ -10,10 +10,14 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Inhalt der Lager-Amphore: neun Plaetze in einer Reihe. */
+/**
+ * Inhalt der Lager-Amphore: neun Plaetze in einer Reihe. Wie bei der Schulkerbox bleibt der Inhalt beim Abbauen im Item
+ * (Komponente container) und kommt beim Platzieren wieder zurueck. Eine Amphore passt nicht in eine Amphore.
+ */
 public class AmphoraStorageBlockEntity extends RandomizableContainerBlockEntity {
     private static final int SIZE = 9;
     private NonNullList<ItemStack> items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
@@ -48,6 +52,32 @@ public class AmphoraStorageBlockEntity extends RandomizableContainerBlockEntity 
     @Override
     protected void setItems(NonNullList<ItemStack> items) {
         this.items = items;
+    }
+
+    @Override
+    protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        components.set(net.minecraft.core.component.DataComponents.CONTAINER,
+                net.minecraft.world.item.component.ItemContainerContents.fromItems(items));
+    }
+
+    @Override
+    protected void applyImplicitComponents(BlockEntity.DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
+        input.getOrDefault(net.minecraft.core.component.DataComponents.CONTAINER,
+                net.minecraft.world.item.component.ItemContainerContents.EMPTY).copyInto(items);
+    }
+
+    @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove("Items");
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return !stack.is(ModBlocks.AMPHORA_STORAGE.get().asItem()) && super.canPlaceItem(slot, stack);
     }
 
     @Override

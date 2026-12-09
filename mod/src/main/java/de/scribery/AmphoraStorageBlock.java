@@ -3,9 +3,9 @@ package de.scribery;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -82,9 +82,23 @@ public class AmphoraStorageBlock extends BaseEntityBlock {
         return InteractionResult.CONSUME;
     }
 
+    /** Der Inhalt bleibt im Item (Loot-Tabelle kopiert die Komponente container), wie bei der Schulkerbox: kein Ausschuetten. */
     @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        Containers.dropContentsOnDestroy(state, newState, level, pos);
-        super.onRemove(state, level, pos, newState, movedByPiston);
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext ctx,
+                                java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, ctx, tip, flag);
+        var contents = stack.get(net.minecraft.core.component.DataComponents.CONTAINER);
+        if (contents == null) return;
+        int shown = 0, more = 0;
+        for (ItemStack s : contents.nonEmptyItems()) {
+            if (shown < 5) {
+                tip.add(net.minecraft.network.chat.Component.translatable("container.shulkerBox.itemCount", s.getHoverName(), s.getCount()));
+                shown++;
+            } else {
+                more++;
+            }
+        }
+        if (more > 0) tip.add(net.minecraft.network.chat.Component.translatable("container.shulkerBox.more", more)
+                .withStyle(net.minecraft.ChatFormatting.ITALIC));
     }
 }

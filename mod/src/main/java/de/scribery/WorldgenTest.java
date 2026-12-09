@@ -300,6 +300,24 @@ public final class WorldgenTest {
                 rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMOKING, flesh, level).map(r -> r.value().getResultItem(level.registryAccess()).toString()).orElse("nichts"),
                 rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CAMPFIRE_COOKING, flesh, level).map(r -> r.value().getResultItem(level.registryAccess()).toString()).orElse("nichts"),
                 Platform.get().burnTime(new net.minecraft.world.item.ItemStack(ModItems.TALLOW.get())));
+        // Vorratsamphore: Inhalt bleibt beim Abbauen im Item und kommt beim Platzieren zurueck
+        {
+            BlockPos ap = new BlockPos(200, 150, 200);
+            level.setBlock(ap, ModBlocks.AMPHORA_STORAGE.get().defaultBlockState(), 3);
+            var abe = (AmphoraStorageBlockEntity) level.getBlockEntity(ap);
+            abe.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 5));
+            abe.setItem(8, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE, 3));
+            var drops = net.minecraft.world.level.block.Block.getDrops(level.getBlockState(ap), level, ap, abe);
+            var held = drops.isEmpty() ? net.minecraft.world.item.ItemStack.EMPTY : drops.get(0);
+            var contents = held.get(net.minecraft.core.component.DataComponents.CONTAINER);
+            LOG.info("[wgtest] Amphore abgebaut: {} Drops, Item {}, Inhalt im Item: {}", drops.size(), held,
+                    contents == null ? "keiner" : contents.nonEmptyStream().map(net.minecraft.world.item.ItemStack::toString).toList());
+            var fresh = new AmphoraStorageBlockEntity(ap.above(), ModBlocks.AMPHORA_STORAGE.get().defaultBlockState());
+            fresh.applyComponentsFromItemStack(held);
+            LOG.info("[wgtest] Amphore platziert: Platz 0 {}, Platz 8 {}; Amphore in Amphore erlaubt: {}", fresh.getItem(0), fresh.getItem(8),
+                    fresh.canPlaceItem(1, new net.minecraft.world.item.ItemStack(ModBlocks.AMPHORA_STORAGE.get())));
+            level.removeBlock(ap, false);
+        }
         var candleIn = net.minecraft.world.item.crafting.CraftingInput.of(1, 2, java.util.List.of(
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STRING), new net.minecraft.world.item.ItemStack(ModItems.TALLOW.get())));
         LOG.info("[wgtest] Kerze aus Talg: {}", rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, candleIn, level)
