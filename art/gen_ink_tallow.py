@@ -79,7 +79,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     tex = os.path.join(ROOT, "mod/src/main/resources/assets/scribery/textures/item")
     mod = os.path.join(ROOT, "mod/src/main/resources/assets/scribery/models/item")
-    # Die Textur der verduennten Tinte kommt aus art/gen_ink_options.py (Entwurf B, vom Nutzer gewaehlt), nicht von hier.
+    # Die Textur der verduennten Tinte kommt aus art/gen_ink_options.py (Entwurf A, das Tintenfass, vom Nutzer gewaehlt), nicht von hier.
     for name, fn in (("tallow", tallow),):
         im = fn()
         im.save(os.path.join(tex, name + ".png"))
