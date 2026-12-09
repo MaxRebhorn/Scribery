@@ -22,5 +22,6 @@ public final class ClientEvents {
     public static void onClientTick() {
         SelfTest.tick();
         HouseWorld.tick();
+        PlayTest.tick();
     }
 }

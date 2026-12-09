@@ -37,6 +37,11 @@ neoForge {
             client()
             systemProperty 'scribery.houseworld', 'true'
         }
+        // Spielt den ganzen Ablauf an den Stationen in einer echten Welt durch (client/PlayTest): gradlew :mod:runPlaytest
+        playtest {
+            client()
+            systemProperty 'scribery.playtest', 'true'
+        }
         // Testserver fuer die Weltgenerierung: gradlew runServer -Pwgtest=scribery:catacomb,scribery:grave (siehe WorldgenTest)
         server {
             server()

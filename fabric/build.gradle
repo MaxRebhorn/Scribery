@@ -54,6 +54,12 @@ loom {
             ideConfigGenerated false
             property 'scribery.houseworld', 'true'
         }
+        playtest {
+            client()
+            runDir '../run-fabric'
+            ideConfigGenerated false
+            property 'scribery.playtest', 'true'
+        }
         // Testserver fuer die Weltgenerierung: gradlew :fabric:runServer -Pwgtest=scribery:catacomb,scribery:grave
         server {
             server()

@@ -720,6 +720,10 @@ public class PressScreen extends StationScreen {
 
     // ------------------------------------------------------------------ Hilfen fuer den Selbsttest
 
+    String debugForme() {
+        return session.formeString();
+    }
+
     public void debugClick(String rectName) {
         int[] r = ui.rect(rectName);
         clickCanvas(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0, 0);

@@ -714,6 +714,10 @@ final class ArchiveScreen extends Screen {
         jumpToChapter(chapter);
     }
 
+    int debugRowCount() {
+        return rows.size();
+    }
+
     void debugFoundOnly(boolean on) {
         setFoundOnly(on);
     }
