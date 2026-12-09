@@ -68,7 +68,8 @@ public class TileScreen extends StationScreen {
     /** Uebernimmt den Arbeitsstand. Die Blaetter sind dieselben wie die Boegen der Presse. */
     @Override
     protected void onBenchChanged() {
-        if (bench.tiles == null) {
+        boolean created = bench.tiles == null;
+        if (created) {
             long seed = bench.fragment.id().hashCode();
             List<List<Integer>> sheets = bench.sheetPage >= 0
                     ? List.of(bench.press.sheets().get(bench.sheetPage)) : bench.press.sheets();
@@ -83,6 +84,19 @@ public class TileScreen extends StationScreen {
         writeTick = -1;
         penSlot = -1;
         finishDelay = 0;
+        if (created && bench.deskPos != null && !bench.deskProgress.isEmpty()) resume();
+    }
+
+    /** Macht dort weiter, wo am Tisch aufgehoert wurde. Die Vorraete zaehlt der Tisch, nicht der alte Stand. */
+    private void resume() {
+        if (!coopRestore(bench.deskProgress)) return;
+        session.setInk(bench.deskInk);
+        session.setTablets(bench.deskTablets);
+        // Geschlossen, waehrend die Feder schon ein richtiges Blatt schrieb: jetzt abschliessen.
+        if (session.pageDone() && !session.isComplete()) {
+            writeOwner = true;
+            finishDelay = FINISH_TICKS;
+        }
     }
 
     /**
@@ -222,6 +236,8 @@ public class TileScreen extends StationScreen {
         if (bench.deskPos == null) return;
         de.scribery.ModNetwork.sendToServer(
                 new de.scribery.ModNetwork.CommitDesk(bench.deskPos, session.ink(), session.tablets(), english, lines, page));
+        de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.SaveDesk(bench.deskPos,
+                session.isComplete() ? "" : coopSnapshot()));
         bench.deskInk = session.ink();
         bench.deskTablets = session.tablets();
     }
@@ -543,7 +559,17 @@ public class TileScreen extends StationScreen {
         sound(placed ? SoundEvents.STONE_BUTTON_CLICK_ON : SoundEvents.ITEM_PICKUP, placed ? 1.1f : 0.9f, 0.5f);
     }
 
+    /** Papier im Vorrat des Tisches, live vom Block. Ohne Tisch (Debug) fehlt nie etwas. */
+    private int deskPaper() {
+        if (bench.deskPos == null || minecraft == null || minecraft.level == null) return 1;
+        return minecraft.level.getBlockEntity(bench.deskPos) instanceof de.scribery.DeskBlockEntity be ? be.paper() : 0;
+    }
+
     private void startWriting() {
+        if (deskPaper() <= 0) {   // vor dem Schreiben: sonst waeren Tinte und Uebersetzung verloren
+            flash(NO_PAPER);
+            return;
+        }
         if (!printed()) {
             flash("Print this sheet at the press first");
             return;
@@ -591,6 +617,24 @@ public class TileScreen extends StationScreen {
         };
     }
 
+    private static final String NO_PAPER = "No paper: right-click the desk with it";
+    private static final String NO_INK = "No ink: right-click the desk with it";
+
+    /** Vorraete des Tisches wie an der Presse; was fehlt, steht rot da. */
+    private void drawStock(GuiGraphics g) {
+        int[] r = ui.rect("t_hint");
+        int x = r[0] + 1, y = r[1] + 13;
+        String[] text = { "Paper " + deskPaper(), "Ink " + session.ink(), "Tablets " + session.tablets() };
+        int[] have = { deskPaper(), session.ink(), session.tablets() };
+        int w = -8;
+        for (String s : text) w += font.width(s) + 8;
+        g.fill(x - 3, y - 2, x + w + 3, y + 10, 0x99000000);
+        for (int i = 0; i < text.length; i++) {
+            g.drawString(font, text[i], x, y, have[i] > 0 ? col("gui_light") : col("flame_1"), true);
+            x += font.width(text[i]) + 8;
+        }
+    }
+
     private static String hintText(Hint h) {
         return switch (h) {
             case PICK_WORDS -> "Click a word on the manuscript";
@@ -624,8 +668,11 @@ public class TileScreen extends StationScreen {
         }
         String sheet = session.isComplete() ? "" : "Sheet " + (session.pageIndex() + 1) + "/" + session.pageCount();
         boolean waiting = !session.isComplete() && !printed();
+        String missing = session.isComplete() ? null : deskPaper() <= 0 ? NO_PAPER : session.ink() <= 0 ? NO_INK : null;
         drawHintLine(g, ui.rect("t_hint"), sheet, waiting ? "Print this sheet at the press first"
+                : missing != null ? missing
                 : session.isComplete() && bench.deskPos != null ? "Done" : hintText(session.hint()));
+        if (bench.deskPos != null) drawStock(g);
     }
 
     private void drawCentered(GuiGraphics g, String text, int x, int y, int width, int color) {
@@ -650,12 +697,12 @@ public class TileScreen extends StationScreen {
     @Override
     protected net.minecraft.network.chat.Component tooltipAt(int cx, int cy) {
         String t = null;
-        if (over(ui.rect("t_quill"), cx, cy)) t = "Quill: write the words you placed onto the sheet. Costs ink. Wrong words smudge.";
+        if (over(ui.rect("t_quill"), cx, cy)) t = "Write the sheet (costs ink)";
         else if (bench.deskPos != null && over(takeRect(), cx, cy)) t = bench.direct ? "Take the manuscript back" : "Take the sheet back";
         else if (!session.isComplete()) {
             for (int b = 0; b < BOXES; b++) {
                 if (over(ui.rect("t_box_" + b), cx, cy)) {
-                    t = "Word tiles. Drag one into a gap (costs a wooden word tablet), or click a gap and type the word.";
+                    t = "Drag into a gap (costs a tablet) or type it";
                     break;
                 }
             }

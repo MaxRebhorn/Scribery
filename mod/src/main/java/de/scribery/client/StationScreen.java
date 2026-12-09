@@ -397,7 +397,7 @@ public abstract class StationScreen extends Screen {
         g.pose().popPose();
         if (!busy()) {
             net.minecraft.network.chat.Component tip = tooltipAt(mouseCX, mouseCY);
-            if (tip != null) g.renderTooltip(font, tip, mouseX, mouseY);
+            if (tip != null) g.renderTooltip(font, font.split(tip, 160), mouseX, mouseY);   // umbrechen wie bei Gegenstaenden
         }
     }
 

@@ -103,7 +103,6 @@ public class DeskBlock extends FacingBlock implements EntityBlock {
             boolean direct = d == null && be.manuscriptIndex() >= 0;
             if (d == null && !direct) player.displayClientMessage(Component.literal("Place a printed sheet or a manuscript on the desk first"), true);
             else if (d != null && !d.translatable()) player.displayClientMessage(Component.literal("This sheet cannot be translated"), true);
-            else if (be.paper() <= 0) player.displayClientMessage(Component.literal("The desk needs a sheet of paper for the translation"), true);
             else de.scribery.client.ClientHooks.openDesk(pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

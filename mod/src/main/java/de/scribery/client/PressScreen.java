@@ -300,12 +300,12 @@ public class PressScreen extends StationScreen {
     @Override
     protected net.minecraft.network.chat.Component tooltipAt(int cx, int cy) {
         String t = null;
-        if (hasCabinet() && over(ui.rect("barrel"), cx, cy)) t = "Ink barrel: " + session.ink() + " left. Click to take the ink roller, then roll it over the type.";
-        else if (hasCabinet() && over(ui.rect("paper_stock"), cx, cy)) t = "Paper: " + session.paperStock() + " sheets. Click to take one, then lay it on the tray.";
-        else if (hasPress() && over(ui.rect("paper_tray"), cx, cy)) t = "Paper tray: lay a sheet here";
-        else if (hasPress() && over(ui.rect("crank"), cx, cy)) t = "Crank: turn it to roll the sheet under the press";
-        else if (hasPress() && over(ui.rect("lever"), cx, cy)) t = "Lever: pull it to press the sheet onto the inked type";
-        else if (hasPress() && over(ui.rect("forme"), cx, cy)) t = "Type form: drag letters here from the case";
+        if (hasCabinet() && over(ui.rect("barrel"), cx, cy)) t = "Ink: " + session.ink() + ". Click for the roller";
+        else if (hasCabinet() && over(ui.rect("paper_stock"), cx, cy)) t = "Paper: " + session.paperStock() + ". Click to take one";
+        else if (hasPress() && over(ui.rect("paper_tray"), cx, cy)) t = "Lay paper here";
+        else if (hasPress() && over(ui.rect("crank"), cx, cy)) t = "Turn to feed the sheet";
+        else if (hasPress() && over(ui.rect("lever"), cx, cy)) t = "Pull to print";
+        else if (hasPress() && over(ui.rect("forme"), cx, cy)) t = "Drag letters here";
         return t == null ? null : net.minecraft.network.chat.Component.literal(t);
     }
 

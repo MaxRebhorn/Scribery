@@ -98,6 +98,20 @@ public final class ModNetwork {
         }
     }
 
+    /** Die angefangene Uebersetzung, damit der Tisch sie behaelt. */
+    public record SaveDesk(BlockPos pos, String progress) implements CustomPacketPayload {
+        public static final Type<SaveDesk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "save_desk"));
+        public static final StreamCodec<ByteBuf, SaveDesk> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, SaveDesk::pos,
+                ByteBufCodecs.STRING_UTF8, SaveDesk::progress,
+                SaveDesk::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** Vom Server zum Client: die ganze Sammlung des Spielers im Manuscript Archive (siehe ArchiveService). */
     public record SyncArchive(List<ArchiveData.Entry> entries, List<String> stored) implements CustomPacketPayload {
         public static final Type<SyncArchive> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "sync_archive"));
@@ -236,6 +250,7 @@ public final class ModNetwork {
         r.toServer(TakeItem.TYPE, TakeItem.CODEC, ModNetwork::take);
         r.toServer(Refill.TYPE, Refill.CODEC, ModNetwork::refill);
         r.toServer(CommitDesk.TYPE, CommitDesk.CODEC, ModNetwork::commitDesk);
+        r.toServer(SaveDesk.TYPE, SaveDesk.CODEC, ModNetwork::saveDesk);
         r.toServer(CoopJoin.TYPE, CoopJoin.CODEC, (p, player) -> CoopRooms.join(player, p.pos(), p.join()));
         r.toServer(CoopStateIn.TYPE, CoopStateIn.CODEC, (p, player) -> {
             if (p.payload().length() <= MAX_STATE) CoopRooms.state(player, p.pos(), p.seq(), p.payload());
@@ -255,6 +270,11 @@ public final class ModNetwork {
     /** Vom Client zum Server schicken. */
     public static void sendToServer(CustomPacketPayload payload) {
         Platform.get().sendToServer(payload);
+    }
+
+    private static void saveDesk(SaveDesk p, ServerPlayer player) {
+        if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR || p.progress().length() > MAX_STATE) return;
+        if (player.level().getBlockEntity(p.pos()) instanceof DeskBlockEntity be) be.setProgress(p.progress());
     }
 
     private static void commitDesk(CommitDesk p, ServerPlayer player) {

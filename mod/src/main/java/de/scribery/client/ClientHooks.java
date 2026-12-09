@@ -69,6 +69,7 @@ public final class ClientHooks {
             // Nur das Manuskript liegt auf dem Tisch: Uebersetzen aus dem Original, ohne gedruckten Bogen.
             Workbench direct = Workbench.forManuscript(be.manuscriptIndex(), pos, be.ink(), be.tablets());
             direct.variant = be.manuscriptVariant();
+            direct.deskProgress = be.progress();
             mc.setScreen(new TileScreen(direct));
             return;
         }
@@ -78,6 +79,7 @@ public final class ClientHooks {
         boolean manuscript = net.hasManuscript(d.fragment());
         Workbench bench = Workbench.forSheet(d.fragment(), d.page(), pos, be.ink(), be.tablets(), manuscript);
         bench.variant = manuscript ? net.lecternVariant() : 0;   // Papyrus, Scherbe ... wie auf dem Pult
+        bench.deskProgress = be.progress();
         mc.setScreen(new TileScreen(bench));
     }
 

@@ -37,6 +37,8 @@ final class Workbench {
     /** Beim Uebersetzungstisch: nur dieser Bogen des Fragments wird uebersetzt, sonst -1. */
     int sheetPage = -1;
     int deskInk, deskTablets;
+    /** Am Tisch gespeicherte, angefangene Uebersetzung. */
+    String deskProgress = "";
     /** Am Uebersetzungstisch: das Original liegt auf einem Pult daneben. Sonst ist nur der Druck da. */
     boolean manuscript = true;
     /** Am Uebersetzungstisch liegt nur das Manuskript: kein gedruckter Bogen, das Griechische ist die Vorlage. */

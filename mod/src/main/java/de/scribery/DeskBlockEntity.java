@@ -12,6 +12,8 @@ public class DeskBlockEntity extends SyncedBlockEntity {
     /** Ein Manuskript (oder Ostrakon), direkt auf den Tisch gelegt: Uebersetzen aus dem griechischen Original, ohne Druck. */
     private ItemStack manuscript = ItemStack.EMPTY;
     private int ink, paper, tablets;
+    /** Angefangene Uebersetzung (Stand des Bildschirms), wie die Setzform beim Letter Cabinet; leer = keine. */
+    private String progress = "";
 
     public DeskBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.DESK.get(), pos, state);
@@ -29,6 +31,8 @@ public class DeskBlockEntity extends SyncedBlockEntity {
         if (manuscript.getItem() instanceof OstrakonItem) return LecternBlockEntity.OSTRAKON_LOOK;
         return manuscript.getItem() instanceof ManuscriptFragmentItem ? ManuscriptFragmentItem.variant(manuscript) : 0;
     }
+    public String progress() { return progress; }
+    public void setProgress(String s) { if (!progress.equals(s)) { progress = s; changed(); } }
     public int ink() { return ink; }
     public int paper() { return paper; }
     public int tablets() { return tablets; }
@@ -74,6 +78,7 @@ public class DeskBlockEntity extends SyncedBlockEntity {
         tag.putInt("ink", ink);
         tag.putInt("paper", paper);
         tag.putInt("tablets", tablets);
+        if (!progress.isEmpty()) tag.putString("progress", progress);
     }
 
     @Override
@@ -84,5 +89,6 @@ public class DeskBlockEntity extends SyncedBlockEntity {
         ink = tag.getInt("ink");
         paper = tag.getInt("paper");
         tablets = tag.getInt("tablets");
+        progress = tag.getString("progress");
     }
 }
