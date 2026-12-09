@@ -622,16 +622,10 @@ public class TileScreen extends StationScreen {
                 g.drawString(font, s, r[0] + (r[2] - font.width(s)) / 2, r[1] + 2, 0xFFC9CCD1, false);
             }
         }
-        if (session.isComplete()) {
-            // Fertig: nicht nur ein leeres Blatt zeigen, sondern sagen, was nun ist
-            int[] sh = ui.rect("t_sheet");
-            drawCentered(g, "Translation finished", sh[0], sh[1] + sh[3] / 2 - 14, sh[2], col("rubric"));
-            drawCentered(g, "N: next sheet", sh[0], sh[1] + sh[3] / 2 - 2, sh[2], col("ink_0"));
-            drawCentered(g, "R: write it again", sh[0], sh[1] + sh[3] / 2 + 8, sh[2], col("ink_0"));
-        }
         String sheet = session.isComplete() ? "" : "Sheet " + (session.pageIndex() + 1) + "/" + session.pageCount();
         boolean waiting = !session.isComplete() && !printed();
-        drawHintLine(g, ui.rect("t_hint"), sheet, waiting ? "Print this sheet at the press first" : hintText(session.hint()));
+        drawHintLine(g, ui.rect("t_hint"), sheet, waiting ? "Print this sheet at the press first"
+                : session.isComplete() && bench.deskPos != null ? "Done" : hintText(session.hint()));
     }
 
     private void drawCentered(GuiGraphics g, String text, int x, int y, int width, int color) {
@@ -685,6 +679,7 @@ public class TileScreen extends StationScreen {
 
     /** Das Blatt, das beschrieben wird. Ein Wort erscheint erst, wenn es angeklickt wurde. */
     private void drawSheet(GuiGraphics g) {
+        if (session.isComplete()) return;   // fertig: das Blatt ist weg, der Tisch sichtbar leer
         int[] sh = ui.rect("t_sheet");
         RaggedPaper.drawClean(g, ui, sh[0], sh[1], sh[2], sh[3]);
 
