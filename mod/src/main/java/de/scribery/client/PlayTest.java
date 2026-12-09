@@ -19,6 +19,7 @@ import de.scribery.ManuscriptFragmentItem;
 import de.scribery.Manuscripts;
 import de.scribery.ModBlocks;
 import de.scribery.ModItems;
+import de.scribery.ModVillagers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -184,6 +185,14 @@ final class PlayTest {
         then(10, self[0]);
     }
 
+    /** Screenshot nach run/screenshots/playtest-NAME.png, nach ein paar Ticks, damit der Bildschirm fertig gezeichnet ist. */
+    private static void shot(Minecraft mc, String name) {
+        then(8, () -> {
+            net.minecraft.client.Screenshot.grab(mc.gameDirectory, "playtest-" + name + ".png", mc.getMainRenderTarget(), msg -> { });
+            LOG.info("[playtest] Screenshot {}", name);
+        });
+    }
+
     private static void check(String what, boolean ok) {
         checks++;
         if (!ok) failures++;
@@ -231,6 +240,51 @@ final class PlayTest {
     private static int[] stock = new int[4];
 
     private static void script(Minecraft mc) {
+        // ---- 0. Vergleichsbilder: so sehen die Minecraft-Oberflaechen aus
+        waitFor(() -> mc.level.getBlockEntity(desk) instanceof DeskBlockEntity b && b.manuscriptIndex() >= 0);
+        then(5, () -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+        shot(mc, "ref-1-inventory");
+        then(5, () -> mc.setScreen(null));
+        then(5, () -> onServer(() -> {
+            ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            var lvl = mc.getSingleplayerServer().overworld();
+            p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new net.minecraft.world.inventory.CraftingMenu(id, inv,
+                    net.minecraft.world.inventory.ContainerLevelAccess.create(lvl, desk)), net.minecraft.network.chat.Component.translatable("container.crafting")));
+            return 0;
+        }));
+        shot(mc, "ref-2-crafting-table");
+        then(5, () -> mc.setScreen(null));
+        then(5, () -> onServer(() -> {
+            ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            var lvl = mc.getSingleplayerServer().overworld();
+            p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> new net.minecraft.world.inventory.AnvilMenu(id, inv,
+                    net.minecraft.world.inventory.ContainerLevelAccess.create(lvl, desk)), net.minecraft.network.chat.Component.translatable("container.repair")));
+            return 0;
+        }));
+        shot(mc, "ref-3-anvil");
+        then(5, () -> mc.setScreen(null));
+        then(5, () -> onServer(() -> {
+            ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            p.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, pl) -> net.minecraft.world.inventory.ChestMenu.threeRows(id, inv),
+                    net.minecraft.network.chat.Component.translatable("container.chest")));
+            return 0;
+        }));
+        shot(mc, "ref-4-chest");
+        then(5, () -> mc.setScreen(null));
+        then(5, () -> onServer(() -> {
+            ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            var lvl = mc.getSingleplayerServer().overworld();
+            var v = net.minecraft.world.entity.EntityType.VILLAGER.create(lvl);
+            v.moveTo(6.5, ground, 3.5);
+            v.setVillagerData(v.getVillagerData().setProfession(ModVillagers.SCRIBE.get()).setLevel(2));
+            lvl.addFreshEntity(v);
+            v.setTradingPlayer(p);
+            v.openTradingScreen(p, v.getDisplayName(), 2);
+            return 0;
+        }));
+        shot(mc, "ref-5-scribe-trade");
+        then(5, () -> mc.setScreen(null));
+
         // ---- 1. Uebersetzungstisch mit dem Manuskript darauf
         then(0, () -> stock = call(() -> new int[] { deskBe().ink(), deskBe().paper(), deskBe().tablets(), 0 }));
         waitFor(() -> mc.level.getBlockEntity(desk) instanceof DeskBlockEntity b && b.manuscriptIndex() >= 0 && b.tablets() > 0
@@ -255,11 +309,15 @@ final class PlayTest {
             }
             LOG.info("[playtest] {} Woerter am Tisch gesetzt, Taefelchen im Bildschirm {}", n, t.bench.tiles.tablets());
         });
+        shot(mc, "desk-1-words-placed");
         then(5, () -> ((TileScreen) mc.screen).debugClickQuill());
-        then(400, () -> {
+        then(60, () -> { });
+        shot(mc, "desk-2-writing");
+        then(340, () -> {
             TileScreen t = (TileScreen) mc.screen;
             check("Uebersetzung ist fertig geschrieben", t.bench.tiles.isComplete());
         });
+        shot(mc, "desk-3-finished");
         then(30, () -> {
             check("Uebersetzter Bogen liegt im Inventar", call(() -> countInInventory(ModItems.TRANSLATED_SHEET.get())) == 1);
             int[] now = call(() -> new int[] { deskBe().ink(), deskBe().paper(), deskBe().tablets() });
@@ -295,14 +353,17 @@ final class PlayTest {
                     + call(() -> countInInventory(ModItems.TRANSLATED_SHEET.get())) + ")", hand.startsWith("0 ") );
             ClientHooks.openArchive(archive);
         });
+        shot(mc, "archive-1-all");
         then(10, () -> {
             ArchiveScreen a = (ArchiveScreen) mc.screen;
             a.debugFoundOnly(false);
             int all = a.debugRowCount();
             a.debugFoundOnly(true);
             int found = a.debugRowCount();
+            a.debugFoundOnly(true);
             check("Archiv 'found' zeigt das Manuskript mit der Uebersetzung (alle " + all + " Zeilen, found " + found + ")", found > 0 && found < all);
         });
+        shot(mc, "archive-2-found-only");
 
         // ---- 3. Presse mit Schrank: setzen, drucken, schliessen, wieder oeffnen
         then(0, () -> mc.setScreen(null));
@@ -316,6 +377,7 @@ final class PlayTest {
                 s.debugReleaseOnSlot(3 + i);
             }
         });
+        shot(mc, "press-1-set");
         then(5, () -> {
             PressScreen s = (PressScreen) mc.screen;
             s.debugClick("barrel");
@@ -325,12 +387,14 @@ final class PlayTest {
             s.debugClick("paper_stock");
             s.debugClick("paper_tray");
         });
+        shot(mc, "press-2-inked-paper");
         then(5, () -> {
             PressScreen s = (PressScreen) mc.screen;
             s.debugClick("crank");
         });
         then(20, () -> ((PressScreen) mc.screen).debugClick("lever"));
         then(60, () -> { });
+        shot(mc, "press-3-printed");
         then(0, () -> mc.setScreen(null));   // schliessen: meldet an den Schrank
         then(20, () -> {
             Object[] r = call(() -> new Object[] { cabinetBe().forme().strip(), cabinetBe().ink(), cabinetBe().paper() });
