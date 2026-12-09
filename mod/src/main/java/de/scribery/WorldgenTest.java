@@ -318,6 +318,14 @@ public final class WorldgenTest {
                     fresh.canPlaceItem(1, new net.minecraft.world.item.ItemStack(ModBlocks.AMPHORA_STORAGE.get())));
             level.removeBlock(ap, false);
         }
+        // Die Setzform der Presse hat 4 x 17 = 68 Plaetze: der Schrank muss so einen Stand annehmen, sonst bleibt nichts liegen
+        var cab = new CabinetBlockEntity(net.minecraft.core.BlockPos.ZERO, ModBlocks.LETTER_CABINET.get().defaultBlockState());
+        cab.addLetters(0, 1);
+        cab.addLetters(1, 1);
+        int[] none = new int[CabinetBlockEntity.LETTERS];
+        String forme = "A" + " ".repeat(66) + "B";
+        int taken = cab.commit(none, 0, 0, forme);
+        LOG.info("[wgtest] Schrank nimmt eine Setzform mit {} Plaetzen an: {}", forme.length(), taken >= 0);
         var candleIn = net.minecraft.world.item.crafting.CraftingInput.of(1, 2, java.util.List.of(
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STRING), new net.minecraft.world.item.ItemStack(ModItems.TALLOW.get())));
         LOG.info("[wgtest] Kerze aus Talg: {}", rm.getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, candleIn, level)

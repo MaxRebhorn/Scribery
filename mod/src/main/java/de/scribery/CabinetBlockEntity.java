@@ -15,7 +15,7 @@ public class CabinetBlockEntity extends SyncedBlockEntity {
     private int ink;
     private int paper;
     private String forme = "";
-    public static final int FORME_SLOTS = 64;
+    public static final int FORME_SLOTS = 128;
 
     public CabinetBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CABINET.get(), pos, state);
