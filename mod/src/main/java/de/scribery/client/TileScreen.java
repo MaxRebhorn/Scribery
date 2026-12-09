@@ -249,7 +249,14 @@ public class TileScreen extends StationScreen {
     @Override
     protected boolean coopRestore(String snapshot) {
         String[] p = snapshot.split(String.valueOf(PART), -1);
-        if (session == null || p.length != 3 || !p[0].equals(coopHeader()) || !session.load(p[2])) return false;
+        if (session == null || p.length != 3 || !p[0].equals(coopHeader())) return false;
+        // Wer frisch dazukommt, kennt die Vorraete vom Tisch besser (z.B. gerade Taefelchen nachgelegt) als der alte Stand der anderen.
+        int ink = session.ink(), tablets = session.tablets();
+        if (!session.load(p[2])) return false;
+        if (coopFreshJoin) {
+            session.setInk(Math.max(ink, session.ink()));
+            session.setTablets(Math.max(tablets, session.tablets()));
+        }
         loadedPage = -1;
         syncPage();
         String[] h = p[1].split(String.valueOf(ITEM), -1);

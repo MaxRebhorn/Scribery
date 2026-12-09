@@ -101,6 +101,7 @@ final class SelfTest {
                 case "minecraft:planks" -> "minecraft:oak_planks";
                 case "minecraft:candles" -> "minecraft:candle";
                 case "minecraft:wooden_slabs" -> "minecraft:oak_slab";
+                case "minecraft:signs" -> "minecraft:oak_sign";
                 default -> "minecraft:barrier";
             };
         }

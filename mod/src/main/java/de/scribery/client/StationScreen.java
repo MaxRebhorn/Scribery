@@ -102,6 +102,8 @@ public abstract class StationScreen extends Screen {
     private final java.util.LinkedHashMap<String, String> coopRoster = new java.util.LinkedHashMap<>();
     private final java.util.Map<String, RemoteCursor> remotes = new java.util.HashMap<>();
     private boolean coopJoined;
+    /** Wahr, bis der erste Stand der anderen uebernommen ist: Wer einem laufenden Tisch beitritt, hat frischere Vorraete als dessen Stand. */
+    protected boolean coopFreshJoin;
     private String coopLast;
     private int coopSeq, coopSentX = Integer.MIN_VALUE, coopSentY;
     private String coopSentHold = "";
@@ -189,7 +191,10 @@ public abstract class StationScreen extends Screen {
         remotes.keySet().removeIf(id -> !coopRoster.containsKey(id));
         if (newcomer && !ids.isEmpty() && ids.get(0).equals(coopMe)) coopLast = null;   // naechster Tick sendet
         // Wer neu dazukommt, wartet erst auf den Stand des Aeltesten, statt ihn mit einem leeren zu ueberschreiben.
-        else if (first && ids.size() > 1) coopLast = coopSnapshot();
+        else if (first && ids.size() > 1) {
+            coopLast = coopSnapshot();
+            coopFreshJoin = true;
+        }
         if (coopAlone()) coopSentX = Integer.MIN_VALUE;
     }
 
@@ -198,9 +203,11 @@ public abstract class StationScreen extends Screen {
         // Der eigene Stand kommt zurueck, damit alle dieselbe Reihenfolge sehen. Ein aelterer eigener Stand zaehlt nicht mehr.
         if (own && (seq != coopSeq || payload.equals(coopLast))) return;
         if (!own && payload.equals(coopLast)) return;
+        boolean fresh = coopFreshJoin;
         if (coopRestore(payload)) {
             String now = coopSnapshot();
-            coopLast = now != null ? now : payload;
+            coopLast = now == null ? payload : fresh && !payload.equals(now) ? null : now;   // bei frischem Beitritt: eigene Vorraete an die anderen melden
+            coopFreshJoin = false;
             coopRestored();
         }
     }

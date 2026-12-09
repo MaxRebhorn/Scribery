@@ -181,6 +181,7 @@ public final class TileSession {
 
     public int ink() { return ink; }
     public int tablets() { return tablets; }
+    public void setInk(int n) { ink = Math.max(0, n); }
     public void setTablets(int n) { tablets = Math.max(0, n); }
     public int pageIndex() { return pageIndex; }
     public int pageCount() { return pages.size(); }
