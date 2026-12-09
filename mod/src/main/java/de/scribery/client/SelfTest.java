@@ -129,10 +129,12 @@ final class SelfTest {
                             if (c != ' ') grid[row * 3 + col] = recipeStack(key.getAsJsonObject(String.valueOf(c)));
                         }
                     }
-                } else {
+                } else if (r.has("ingredients")) {
                     int i = 0;
                     for (var e : r.getAsJsonArray("ingredients")) grid[i++] = recipeStack(e.getAsJsonObject());
                 }
+                // Steinsaege: ein Gegenstand hinein, das Ergebnis rechts
+                var cut = r.has("ingredient") ? recipeStack(r.getAsJsonObject("ingredient")) : null;
                 var res = r.getAsJsonObject("result");
                 var result = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
                         net.minecraft.resources.ResourceLocation.parse(res.get("id").getAsString())), res.has("count") ? res.get("count").getAsInt() : 1);
@@ -142,13 +144,15 @@ final class SelfTest {
                         g.fill(0, 0, width, height, 0xFF202024);
                         g.pose().pushPose();
                         g.pose().translate(10, 10, 0);
-                        g.blit(net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/gui/container/crafting_table.png"),
+                        g.blit(net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/gui/container/" + (cut != null ? "stonecutter" : "crafting_table") + ".png"),
                                 0, 0, 0, 0, 176, 78);
                         for (int i = 0; i < 9; i++) {
                             if (grid[i] != null) g.renderItem(grid[i], 30 + (i % 3) * 18, 17 + (i / 3) * 18);
                         }
-                        g.renderItem(result, 124, 35);
-                        g.renderItemDecorations(font, result, 124, 35);
+                        if (cut != null) g.renderItem(cut, 20, 33);
+                        int rx = cut != null ? 143 : 124, ry = cut != null ? 33 : 35;
+                        g.renderItem(result, rx, ry);
+                        g.renderItemDecorations(font, result, rx, ry);
                         g.pose().popPose();
                     }
                 });

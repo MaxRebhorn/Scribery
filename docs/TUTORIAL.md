@@ -50,7 +50,7 @@ The Minting Table is built from three small parts: a casting mold, a mini anvil,
 
 ### Wooden Word Tablets
 
-You need one for every word you translate with a tile.
+You need one for every word you translate with a tile. Make them on a **Stonecutter**: one plank (any wood) gives two tablets.
 
 ![Wooden Word Tablets](images/recipes/wooden_word_tablet.png)
 

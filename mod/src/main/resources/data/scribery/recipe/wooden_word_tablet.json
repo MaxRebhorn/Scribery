@@ -1,13 +1,5 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {
-      "tag": "minecraft:signs"
-    }
-  ],
-  "result": {
-    "id": "scribery:wooden_word_tablet",
-    "count": 3
-  }
+  "type": "minecraft:stonecutting",
+  "ingredient": { "tag": "minecraft:planks" },
+  "result": { "id": "scribery:wooden_word_tablet", "count": 2 }
 }

@@ -85,6 +85,8 @@ Lay the printed sheet on a **Translator's Desk** and stock the desk with ink, pa
 - Fill the gap with an English word. Drag a tile from the boxes (each costs one wooden word tablet), or click the gap and type the word yourself. Typing costs nothing, and capitals do not matter.
 - Click the inkwell. Right words stay, wrong ones smear and you may try again.
 
+Wooden word tablets are cut on a **Stonecutter**: one plank of any wood gives two.
+
 ![Wooden Word Tablets](wooden_word_tablet)
 
 ## Page 8 — The archive {#archive}
