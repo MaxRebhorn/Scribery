@@ -167,7 +167,7 @@ final class ArchiveScreen extends Screen {
         boolean skipped = false;
         for (int mi = 0; mi < all.size(); mi++) {
             var f = all.get(mi);
-            if (foundOnly && !ClientArchive.get(f.id()).found()) {
+            if (foundOnly && ClientArchive.get(f.id()).isEmpty()) {   // auch nur gedruckte oder uebersetzte Boegen zaehlen
                 skipped = true;
                 continue;
             }
@@ -355,7 +355,7 @@ final class ArchiveScreen extends Screen {
         g.fill(b[0], b[1], b[2], b[3], over ? col("parchment_3") : col("wood_0"));
         g.fill(b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1, col("wood_3"));
         g.drawString(font, toggleText(), b[0] + 5, b[1] + 3, col("parchment_3"), true);
-        if (over) g.renderTooltip(font, Component.literal(foundOnly ? "Click to show all manuscripts" : "Click to show only the manuscripts you found"), mx, my);
+        if (over) g.renderTooltip(font, Component.literal(foundOnly ? "Click to show all manuscripts" : "Click to show only the manuscripts you have something of"), mx, my);
     }
 
     private void setFoundOnly(boolean on) {
