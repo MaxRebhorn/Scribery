@@ -621,7 +621,22 @@ public class TileScreen extends StationScreen {
     }
 
     private void drawCentered(GuiGraphics g, String text, int x, int y, int width, int color) {
-        g.drawString(font, text, x + (width - font.width(text)) / 2, y, color, false);
+        drawFit(g, text, x, y, width, color);
+    }
+
+    /** Zentrierter Text; ist er breiter als der Platz, wird er verkleinert, statt ueber den Rand zu laufen. */
+    private void drawFit(GuiGraphics g, String text, int x, int y, int width, int color) {
+        int w = font.width(text);
+        if (w <= width) {
+            g.drawString(font, text, x + (width - w) / 2, y, color, false);
+            return;
+        }
+        float k = (float) width / w;
+        g.pose().pushPose();
+        g.pose().translate(x, y + (1 - k) * 4, 0);   // die Zeile bleibt mittig, auch verkleinert
+        g.pose().scale(k, k, 1f);
+        g.drawString(font, text, 0, 0, color, false);
+        g.pose().popPose();
     }
 
     /** Der gedruckte lateinische Bogen unter dem Pult. Leer, solange an der Presse nichts gedruckt ist. */
@@ -723,7 +738,7 @@ public class TileScreen extends StationScreen {
         fill(g, x, y, 1, ui.tileH, col("parchment_1"));
         fill(g, x, y + ui.tileH - 1, w, 1, col("wood_1"));
         fill(g, x + w - 1, y, 1, ui.tileH, col("wood_1"));
-        g.drawString(font, text, x + (w - font.width(text)) / 2 + 1, y + 1, col("ink_0"), false);
+        drawFit(g, text, x + 2, y + 1, w - 3, col("ink_0"));
     }
 
     /** Das Federglas. Die Feder steckt darin, ausser sie schreibt gerade auf dem Blatt. */
