@@ -463,4 +463,67 @@ public final class PressSession {
         loadPage();
         return true;
     }
+
+    // ---- Gemeinsamer Stand (zwei Spieler an derselben Presse) ----
+
+    /** Platzhalter fuer einen leeren Slot im gesicherten Stand. */
+    private static final char DOT = (char) 183;
+
+    /**
+     * Der Stand des laufenden Bogens als Text: gesetzte Lettern, Einfaerbung, Papier, fertige Zeilen und Abzuege.
+     * Vorraete (Lettern, Tinte, Papier, Eisen) gehoeren dem Schrank und sind nicht dabei, ebenso die Walze,
+     * die ein Spieler in der Hand haelt.
+     */
+    public String saveShared() {
+        StringBuilder sl = new StringBuilder();
+        for (char c : slots) sl.append(c == 0 ? DOT : c);
+        List<String> sheets = new ArrayList<>();
+        for (char[] sheet : printedSheets) {
+            StringBuilder b = new StringBuilder();
+            for (char c : sheet) b.append(c == 0 ? DOT : c);
+            sheets.add(b.toString());
+        }
+        String[] f = {
+            "P1", Integer.toString(pageIndex), sl.toString(), Snap.ints(inkLevel), paper.name(),
+            awaitingFinish ? "1" : "0", Snap.list(finishedLines), Snap.list(sheets)
+        };
+        return String.join(String.valueOf(Snap.FIELD), f);
+    }
+
+    /** Uebernimmt einen mit {@link #saveShared()} gesicherten Stand. Passt er nicht, bleibt alles wie es ist. */
+    public boolean loadShared(String data) {
+        try {
+            String[] f = Snap.fields(data);
+            if (f.length != 8 || !f[0].equals("P1")) return false;
+            int page = Integer.parseInt(f[1]);
+            if (page < 0 || (!free && page > pages.size())) return false;
+            int[] lv = Snap.unints(f[3]);
+            if (f[2].length() != slotCount || lv.length != slotCount) return false;
+            Paper p = Paper.valueOf(f[4]);
+            List<String> sheets = Snap.unlist(f[7]);
+            for (String sh : sheets) if (sh == null || sh.length() != slotCount) return false;
+            pageIndex = page;
+            loadPage();
+            if (!isComplete()) {
+                for (int i = 0; i < slotCount; i++) {
+                    char c = f[2].charAt(i);
+                    if (c != DOT && !fixed[i]) slots[i] = c;
+                    inkLevel[i] = lv[i];
+                }
+                paper = p;
+                awaitingFinish = f[5].equals("1");
+            }
+            finishedLines.clear();
+            for (String l : Snap.unlist(f[6])) finishedLines.add(l == null ? "" : l);
+            printedSheets.clear();
+            for (String sh : sheets) {
+                char[] c = sh.toCharArray();
+                for (int i = 0; i < c.length; i++) if (c[i] == DOT) c[i] = 0;
+                printedSheets.add(c);
+            }
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
 }

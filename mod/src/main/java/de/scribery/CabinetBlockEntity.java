@@ -52,11 +52,16 @@ public class CabinetBlockEntity extends SyncedBlockEntity {
      * Uebernimmt, was in der Presse verbraucht wurde, und die neue Setzform. Alles als Differenz: Der Client
      * gibt an, wie viel er verbraucht hat (Verschleiss, Tinte, Papier), nie, wie viel da ist. Dadurch gehen
      * Einlagen zwischendurch nicht verloren, und er kann nicht mehr beanspruchen, als im Block liegt.
-     * Liefert false bei ungueltigen Werten, dann bleibt alles unveraendert.
+     * Was der Schrank inzwischen weniger hat als der Client annimmt (jemand hat zwischendurch entnommen), wird
+     * auf den echten Bestand gekuerzt, statt die ganze Meldung zu verwerfen: sonst ginge der fertige Druck verloren.
+     * Liefert das wirklich entnommene Papier oder -1 bei ungueltigen Werten (dann bleibt alles unveraendert).
      */
-    public boolean commit(int[] lost, int inkUsed, int paperUsed, String newForme) {
-        if (lost.length != LETTERS || inkUsed < 0 || inkUsed > ink || paperUsed < 0 || paperUsed > paper) return false;
-        if (!validForme(newForme)) return false;
+    public int commit(int[] lost, int inkUsed, int paperUsed, String newForme) {
+        if (lost.length != LETTERS || inkUsed < 0 || paperUsed < 0) return -1;
+        if (!validForme(newForme)) return -1;
+        inkUsed = Math.min(inkUsed, ink);
+        paperUsed = Math.min(paperUsed, paper);
+        lost = lost.clone();
         int[] total = totalLetters();
         int[] inForme = new int[LETTERS];
         for (char c : newForme.toCharArray()) {
@@ -65,16 +70,17 @@ public class CabinetBlockEntity extends SyncedBlockEntity {
         }
         int[] newStock = new int[LETTERS];
         for (int i = 0; i < LETTERS; i++) {
-            if (lost[i] < 0 || lost[i] > total[i]) return false;
+            if (lost[i] < 0) return -1;
+            lost[i] = Math.min(lost[i], Math.max(0, total[i] - inForme[i]));
             newStock[i] = total[i] - lost[i] - inForme[i];
-            if (newStock[i] < 0) return false;
+            if (newStock[i] < 0) return -1;
         }
         System.arraycopy(newStock, 0, letters, 0, LETTERS);
         ink -= inkUsed;
         paper -= paperUsed;
         forme = newForme;
         changed();
-        return true;
+        return paperUsed;
     }
 
     public void clear() {

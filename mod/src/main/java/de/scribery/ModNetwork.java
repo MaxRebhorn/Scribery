@@ -81,13 +81,15 @@ public final class ModNetwork {
     }
 
     /** Stand des Uebersetzungstisches: Tinte, Taefelchen und, wenn fertig, die Uebersetzung (ein Wort pro Eintrag). */
-    public record CommitDesk(BlockPos pos, int ink, int tablets, List<String> english) implements CustomPacketPayload {
+    public record CommitDesk(BlockPos pos, int ink, int tablets, List<String> english, List<String> lines, int page) implements CustomPacketPayload {
         public static final Type<CommitDesk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "commit_desk"));
         public static final StreamCodec<ByteBuf, CommitDesk> CODEC = StreamCodec.composite(
                 BlockPos.STREAM_CODEC, CommitDesk::pos,
                 ByteBufCodecs.VAR_INT, CommitDesk::ink,
                 ByteBufCodecs.VAR_INT, CommitDesk::tablets,
                 ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(64)), CommitDesk::english,
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(64)), CommitDesk::lines,
+                ByteBufCodecs.VAR_INT, CommitDesk::page,
                 CommitDesk::new);
 
         @Override
@@ -122,6 +124,79 @@ public final class ModNetwork {
         }
     }
 
+
+    // ---- Gemeinsames Arbeiten (siehe CoopRooms) ----
+
+    /** Client -> Server: Tisch {@code pos} betreten oder verlassen. */
+    public record CoopJoin(BlockPos pos, boolean join) implements CustomPacketPayload {
+        public static final Type<CoopJoin> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "coop_join"));
+        public static final StreamCodec<ByteBuf, CoopJoin> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, CoopJoin::pos, ByteBufCodecs.BOOL, CoopJoin::join, CoopJoin::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Client -> Server: mein Arbeitsstand am Tisch. */
+    public record CoopStateIn(BlockPos pos, int seq, String payload) implements CustomPacketPayload {
+        public static final Type<CoopStateIn> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "coop_state_in"));
+        public static final StreamCodec<ByteBuf, CoopStateIn> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, CoopStateIn::pos, ByteBufCodecs.VAR_INT, CoopStateIn::seq,
+                ByteBufCodecs.STRING_UTF8, CoopStateIn::payload, CoopStateIn::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Client -> Server: wo mein Mauszeiger steht (Leinwand-Pixel) und was ich in der Hand halte. */
+    public record CoopCursorIn(BlockPos pos, int x, int y, String hold) implements CustomPacketPayload {
+        public static final Type<CoopCursorIn> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "coop_cursor_in"));
+        public static final StreamCodec<ByteBuf, CoopCursorIn> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, CoopCursorIn::pos, ByteBufCodecs.VAR_INT, CoopCursorIn::x,
+                ByteBufCodecs.VAR_INT, CoopCursorIn::y, ByteBufCodecs.STRING_UTF8, CoopCursorIn::hold, CoopCursorIn::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Server -> Client: wer gerade am Tisch sitzt, in der Reihenfolge des Beitritts (der erste ist der aelteste). */
+    public record CoopRoster(BlockPos pos, List<String> ids, List<String> names) implements CustomPacketPayload {
+        public static final Type<CoopRoster> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "coop_roster"));
+        public static final StreamCodec<ByteBuf, CoopRoster> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, CoopRoster::pos,
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(16)), CoopRoster::ids,
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(16)), CoopRoster::names, CoopRoster::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Server -> Client: der Arbeitsstand von {@code sender}; geht auch an den Absender zurueck. */
+    public record CoopState(BlockPos pos, String sender, int seq, String payload) implements CustomPacketPayload {
+        public static final Type<CoopState> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "coop_state"));
+        public static final StreamCodec<ByteBuf, CoopState> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, CoopState::pos, ByteBufCodecs.STRING_UTF8, CoopState::sender,
+                ByteBufCodecs.VAR_INT, CoopState::seq, ByteBufCodecs.STRING_UTF8, CoopState::payload, CoopState::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Server -> Client: Mauszeiger und Hand eines anderen Spielers. */
+    public record CoopCursor(BlockPos pos, String sender, int x, int y, String hold) implements CustomPacketPayload {
+        public static final Type<CoopCursor> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "coop_cursor"));
+        public static final StreamCodec<ByteBuf, CoopCursor> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, CoopCursor::pos, ByteBufCodecs.STRING_UTF8, CoopCursor::sender,
+                ByteBufCodecs.VAR_INT, CoopCursor::x, ByteBufCodecs.VAR_INT, CoopCursor::y,
+                ByteBufCodecs.STRING_UTF8, CoopCursor::hold, CoopCursor::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Laengste Zustandsnachricht, die der Server weiterreicht. */
+    private static final int MAX_STATE = 12000;
+
     /** Was der Lader zum Anmelden der Nachrichten anbietet. Die Handler laufen im Haupt-Thread (Server: mit dem Absender). */
     public interface Registrar {
         <T extends CustomPacketPayload> void toServer(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
@@ -139,6 +214,16 @@ public final class ModNetwork {
         r.toServer(TakeItem.TYPE, TakeItem.CODEC, ModNetwork::take);
         r.toServer(Refill.TYPE, Refill.CODEC, ModNetwork::refill);
         r.toServer(CommitDesk.TYPE, CommitDesk.CODEC, ModNetwork::commitDesk);
+        r.toServer(CoopJoin.TYPE, CoopJoin.CODEC, (p, player) -> CoopRooms.join(player, p.pos(), p.join()));
+        r.toServer(CoopStateIn.TYPE, CoopStateIn.CODEC, (p, player) -> {
+            if (p.payload().length() <= MAX_STATE) CoopRooms.state(player, p.pos(), p.seq(), p.payload());
+        });
+        r.toServer(CoopCursorIn.TYPE, CoopCursorIn.CODEC, (p, player) -> {
+            if (p.hold().length() <= 24) CoopRooms.cursor(player, p.pos(), p.x(), p.y(), p.hold());
+        });
+        r.toClient(CoopRoster.TYPE, CoopRoster.CODEC, p -> de.scribery.client.ClientCoop.onRoster(p.pos(), p.ids(), p.names()));
+        r.toClient(CoopState.TYPE, CoopState.CODEC, p -> de.scribery.client.ClientCoop.onState(p.pos(), p.sender(), p.seq(), p.payload()));
+        r.toClient(CoopCursor.TYPE, CoopCursor.CODEC, p -> de.scribery.client.ClientCoop.onCursor(p.pos(), p.sender(), p.x(), p.y(), p.hold()));
     }
 
     /** Vom Client zum Server schicken. */
@@ -150,10 +235,17 @@ public final class ModNetwork {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
         if (!(player.level().getBlockEntity(p.pos()) instanceof DeskBlockEntity be)) return;
         SheetData sheet = be.sheetData();
+        boolean direct = sheet == null && be.manuscriptIndex() >= 0;
         if (!be.commit(p.ink(), p.tablets())) return;
-        if (p.english().isEmpty() || sheet == null || !sheet.translatable()) return;
+        if (p.english().isEmpty()) return;
+        if (direct) {
+            // Aus dem Original uebersetzt: Der Bogen entsteht hier, seine Zeilen kommen vom Client und werden gegen das Manuskript geprueft.
+            if (p.lines().size() > 16 || p.lines().stream().anyMatch(l -> l.length() > 64)) return;
+            sheet = new SheetData(be.manuscriptIndex(), Math.max(0, p.page()), p.lines(), List.of());
+        }
+        if (sheet == null || !sheet.translatable()) return;
         if (!Translation.isCorrect(sheet, p.english()) || !be.usePaper()) return;
-        be.setSheet(net.minecraft.world.item.ItemStack.EMPTY);
+        if (!direct) be.setSheet(net.minecraft.world.item.ItemStack.EMPTY);
         var out = SheetItem.of(ModItems.TRANSLATED_SHEET.get(), new SheetData(sheet.fragment(), sheet.page(), sheet.lines(), p.english()));
         if (!player.getInventory().add(out)) player.drop(out, false);
         player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
@@ -179,6 +271,10 @@ public final class ModNetwork {
         } else if (be instanceof DeskBlockEntity d) {
             back = d.sheet();
             d.setSheet(net.minecraft.world.item.ItemStack.EMPTY);
+            if (back.isEmpty()) {
+                back = d.manuscript();
+                d.setManuscript(net.minecraft.world.item.ItemStack.EMPTY);
+            }
         }
         if (back.isEmpty()) return;
         if (!player.getInventory().add(back)) player.drop(back, false);
@@ -216,9 +312,13 @@ public final class ModNetwork {
     private static void commit(CommitCabinet p, ServerPlayer player) {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
         if (!(player.level().getBlockEntity(p.pos()) instanceof CabinetBlockEntity be)) return;
-        if (!be.commit(p.lost().stream().mapToInt(Integer::intValue).toArray(), p.inkUsed(), p.paperUsed(), p.forme())) return;
+        int taken = be.commit(p.lost().stream().mapToInt(Integer::intValue).toArray(), p.inkUsed(), p.paperUsed(), p.forme());
+        if (taken < 0) {
+            com.mojang.logging.LogUtils.getLogger().warn("Letter cabinet at {} rejected a press report from {}", p.pos(), player.getName().getString());
+            return;
+        }
         // Jeder Bogen kostet ein Blatt Papier: nie mehr Boegen, als Papier verbraucht wurde.
-        int allowed = p.paperUsed();
+        int allowed = taken;
         for (SheetOut s : p.sheets()) {
             if (allowed-- <= 0) break;
             if (s.lines().size() > 16 || s.lines().stream().anyMatch(l -> l.length() > 64)) continue;

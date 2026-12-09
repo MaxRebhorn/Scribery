@@ -39,6 +39,10 @@ final class Workbench {
     int deskInk, deskTablets;
     /** Am Uebersetzungstisch: das Original liegt auf einem Pult daneben. Sonst ist nur der Druck da. */
     boolean manuscript = true;
+    /** Am Uebersetzungstisch liegt nur das Manuskript: kein gedruckter Bogen, das Griechische ist die Vorlage. */
+    boolean direct;
+    /** Raum fuer gemeinsames Arbeiten (siehe CoopRooms): der Uebersetzungstisch oder der Anker des Stationsnetzes; null im Debug. */
+    net.minecraft.core.BlockPos coopPos;
 
     Workbench(int index) {
         this(index, Stations.DEBUG);
@@ -58,9 +62,22 @@ final class Workbench {
         Workbench w = new Workbench(fragment, Stations.NONE);
         w.sheetPage = page;
         w.deskPos = desk;
+        w.coopPos = desk;
         w.deskInk = ink;
         w.deskTablets = tablets;
         w.manuscript = manuscript;
+        return w;
+    }
+
+    /** Fuer den Uebersetzungstisch: nur das Manuskript liegt darauf, alle Blaetter werden direkt aus dem Griechischen uebersetzt. */
+    static Workbench forManuscript(int fragment, net.minecraft.core.BlockPos desk, int ink, int tablets) {
+        Workbench w = new Workbench(fragment, Stations.NONE);
+        w.deskPos = desk;
+        w.coopPos = desk;
+        w.deskInk = ink;
+        w.deskTablets = tablets;
+        w.manuscript = true;
+        w.direct = true;
         return w;
     }
 

@@ -161,9 +161,24 @@ public class TileScreen extends StationScreen {
             }
         } else if (finishDelay > 0 && --finishDelay == 0) {
             java.util.List<String> english = new java.util.ArrayList<>();
-            if (bench.deskPos != null) for (int i = 0; i < session.slotCount(); i++) english.add(session.written(i));
+            java.util.List<String> lines = new java.util.ArrayList<>();
+            int page = session.pageIndex();
+            if (bench.deskPos != null) {
+                StringBuilder line = new StringBuilder();
+                for (int i = 0; i < session.slotCount(); i++) {
+                    english.add(session.written(i));
+                    String w = session.word(i).latin();
+                    if (line.length() > 0 && line.length() + 1 + w.length() > 60) {
+                        lines.add(line.toString());
+                        line.setLength(0);
+                    }
+                    if (line.length() > 0) line.append(' ');
+                    line.append(w);
+                }
+                if (line.length() > 0) lines.add(line.toString());
+            }
             session.finishPage();
-            if (bench.deskPos != null) commit(english);
+            if (bench.deskPos != null) commit(english, bench.direct ? lines : java.util.List.of(), page);
             sound(SoundEvents.BOOK_PAGE_TURN, 1f, 0.6f);
         }
     }
@@ -201,17 +216,89 @@ public class TileScreen extends StationScreen {
     }
 
     /** Meldet dem Server Tinte und Taefelchen, bei fertiger Uebersetzung auch den Text. Ohne Tisch (Debug) passiert nichts. */
-    private void commit(java.util.List<String> english) {
+    private void commit(java.util.List<String> english, java.util.List<String> lines, int page) {
         if (bench.deskPos == null) return;
         de.scribery.ModNetwork.sendToServer(
-                new de.scribery.ModNetwork.CommitDesk(bench.deskPos, session.ink(), session.tablets(), english));
+                new de.scribery.ModNetwork.CommitDesk(bench.deskPos, session.ink(), session.tablets(), english, lines, page));
         bench.deskInk = session.ink();
         bench.deskTablets = session.tablets();
     }
 
+    // ------------------------------------------------------------------ gemeinsames Arbeiten
+
+    private static final char PART = (char) 28, ITEM = (char) 30;
+
+    /** Gleicher Tisch, gleiches Manuskript, gleiche Seitenaufteilung: nur dann passt der Stand des anderen. */
+    private String coopHeader() {
+        return fragmentIndex + "#" + bench.sheetPage + "#" + (bench.direct ? 1 : 0);
+    }
+
+    @Override
+    protected String coopSnapshot() {
+        if (session == null) return null;
+        StringBuilder h = new StringBuilder();
+        for (int i = 0; i < heads.length; i++) {
+            if (i > 0) h.append(ITEM);
+            if (heads[i] != null) h.append(heads[i]);
+        }
+        return coopHeader() + PART + h + PART + session.save();
+    }
+
+    @Override
+    protected boolean coopRestore(String snapshot) {
+        String[] p = snapshot.split(String.valueOf(PART), -1);
+        if (session == null || p.length != 3 || !p[0].equals(coopHeader()) || !session.load(p[2])) return false;
+        loadedPage = -1;
+        syncPage();
+        String[] h = p[1].split(String.valueOf(ITEM), -1);
+        if (h.length == heads.length) for (int i = 0; i < h.length; i++) heads[i] = h[i].isEmpty() ? null : h[i];
+        return true;
+    }
+
+    @Override
+    protected void coopRestored() {
+        if (handTile >= 0 && (handTile >= session.tiles().size() || session.tiles().get(handTile).used()
+                || session.tiles().get(handTile).slot() >= 0)) handTile = -1;
+        if (typingSlot >= session.slotCount() || (typingSlot >= 0 && session.isDone(typingSlot))) typingSlot = -1;
+    }
+
+    @Override
+    protected String coopHold() {
+        return handTile >= 0 ? "tile:" + handTile : typingSlot >= 0 ? "type:" + typingSlot : "";
+    }
+
+    private boolean heldByOther(int tileId) {
+        return remoteHolds().contains("tile:" + tileId);
+    }
+
+    @Override
+    protected void drawRemoteHold(GuiGraphics g, String hold, int x, int y, int color) {
+        try {
+            if (hold.startsWith("tile:")) {
+                int id = Integer.parseInt(hold.substring(5));
+                if (id < 0 || id >= homes.length || id >= session.tiles().size()) return;
+                int w = homes[id][2];
+                drawTile(g, x - w / 2, y - ui.tileH / 2, w, session.tiles().get(id).face());
+                outline(g, x - w / 2, y - ui.tileH / 2, w, ui.tileH, color);
+            } else if (hold.startsWith("type:")) {
+                int slot = Integer.parseInt(hold.substring(5));
+                if (slot >= 0 && slot < session.slotCount()) outline(g, cellX(slot), cellY(slot) + ui.slotDy, ui.slotW, ui.tileH, color);
+            }
+        } catch (NumberFormatException ignored) {
+            // eine kaputte Hand-Angabe wird nicht gezeichnet
+        }
+    }
+
+    private static void outline(GuiGraphics g, int x, int y, int w, int h, int color) {
+        fill(g, x - 1, y - 1, w + 2, 1, color);
+        fill(g, x - 1, y + h, w + 2, 1, color);
+        fill(g, x - 1, y, 1, h, color);
+        fill(g, x + w, y, 1, h, color);
+    }
+
     @Override
     public void removed() {
-        if (bench.deskPos != null && !session.isComplete()) commit(java.util.List.of());
+        if (bench.deskPos != null && !session.isComplete()) commit(java.util.List.of(), java.util.List.of(), 0);
         super.removed();
     }
 
@@ -220,7 +307,7 @@ public class TileScreen extends StationScreen {
     /** Der Bogen dieses Blatts ist an der Presse schon gedruckt. */
     private boolean printed() {
         // Mit einem verbundenen Pult braucht der Tisch kein gedrucktes Blatt: Der Text kommt vom Pult.
-        return !session.isComplete() && (bench.stations.lectern() || bench.sheetPage >= 0
+        return !session.isComplete() && (bench.direct || bench.stations.lectern() || bench.sheetPage >= 0
                 || bench.press.printedCount() > session.pageIndex());
     }
 
@@ -275,7 +362,7 @@ public class TileScreen extends StationScreen {
 
     private Tile tileAt(double x, double y) {
         for (Tile t : session.tiles()) {
-            if (t.used() || t.id() == handTile) continue;
+            if (t.used() || t.id() == handTile || heldByOther(t.id())) continue;
             if (in(tileRect(t), x, y, 0)) return t;
         }
         return null;
@@ -316,7 +403,7 @@ public class TileScreen extends StationScreen {
             pick(word, session.word(word).greek());
             return;
         }
-        if (printed()) {
+        if (printed() && !bench.direct) {
             word = wordAt(latinWordRects(), x, y);
             if (word >= 0) {
                 pick(word, session.word(word).latin());
@@ -345,9 +432,10 @@ public class TileScreen extends StationScreen {
     // ------------------------------------------------------------------ Tippen
 
     private static final String TAKE = "Take printed sheet";
+    private static final String TAKE_MANUSCRIPT = "Take manuscript";
 
     private int[] takeRect() {
-        return buttonRect(TAKE, 8, 196);
+        return buttonRect(bench.direct ? TAKE_MANUSCRIPT : TAKE, 8, 196);
     }
 
     private static final char[] SPECIAL = { '\u0112', '\u014C' }; // Ē Ō
@@ -463,7 +551,7 @@ public class TileScreen extends StationScreen {
         drawPrintedSheet(g);
         drawSheet(g);
         drawBoxes(g);
-        if (bench.deskPos != null) drawButton(g, takeRect(), TAKE);
+        if (bench.deskPos != null) drawButton(g, takeRect(), bench.direct ? TAKE_MANUSCRIPT : TAKE);
         drawQuill(g);
         if (typingSlot >= 0) {
             for (int i = 0; i < SPECIAL.length; i++) {
@@ -485,7 +573,7 @@ public class TileScreen extends StationScreen {
     /** Der gedruckte lateinische Bogen unter dem Pult. Leer, solange an der Presse nichts gedruckt ist. */
     private void drawPrintedSheet(GuiGraphics g) {
         int[] r = ui.rect("t_latin");
-        if (!printed()) return;
+        if (!printed() || bench.direct) return;
         // Ein ganzer gedruckter Bogen, nicht nur ein Stueck davon
         RaggedPaper.drawClean(g, ui, r[0], r[1], r[2], r[3]);
         List<String> words = pageWords(false);
@@ -504,7 +592,7 @@ public class TileScreen extends StationScreen {
         for (int i = 0; i < session.slotCount(); i++) {
             if (!session.isRevealed(i)) continue;
             int x = cellX(i), y = cellY(i), sy = y + ui.slotDy;
-            drawCentered(g, heads[i] == null ? session.word(i).latin() : heads[i], x, y + ui.headDy, ui.slotW, col("rubric"));
+            drawCentered(g, heads[i] == null ? (bench.direct ? session.word(i).greek() : session.word(i).latin()) : heads[i], x, y + ui.headDy, ui.slotW, col("rubric"));
 
             if (pendingWrite(i)) {
                 // die Feder ist noch nicht hier: das gelegte Plaettchen liegt noch
@@ -560,7 +648,7 @@ public class TileScreen extends StationScreen {
         }
         for (Tile t : session.tiles()) {
             if (t.used() || t.slot() >= 0 || t.id() == handTile) continue;
-            if (hiddenWhileWriting(t.id())) continue;
+            if (hiddenWhileWriting(t.id()) || heldByOther(t.id())) continue;
             int[] h = homes[t.id()];
             drawTile(g, h[0], h[1], h[2], t.face());
         }

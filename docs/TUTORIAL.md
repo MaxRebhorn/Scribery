@@ -12,7 +12,7 @@ All crafting pictures below were rendered by the game itself from the recipe fil
 | **Printing Press** | You set movable letters in the forme, ink them and print the Greek text in Latin letters. |
 | **Letter Cabinet** | Stores the letter types, ink and paper the press uses. Put it next to the press. |
 | **Minting Table** | Turns iron nuggets into letter types. |
-| **Translator's Desk** | You write the English translation under a printed sheet. |
+| **Translator's Desk** | You write the English translation under a printed sheet or straight from the manuscript. |
 | **Manuscript Archive** | Collects your finished manuscripts. |
 
 Stations that **touch each other** form one workstation. Each station only shows the parts it can reach: a press on its own shows just the forme, a cabinet next to it adds the letters, the ink barrel and the paper. A lectern next to the press adds the manuscript text you are setting. Without a lectern the press works in free mode, you can print any letters you like.
@@ -91,6 +91,8 @@ Every manuscript belongs to a place in the Gospel. Each biome prefers the manusc
    - Fill every gap with an English word: drag a **tile** from the boxes (each tile costs one wooden word tablet, also when the answer is wrong), or **click the gap and type** the word yourself (typing costs no tablets). Capital letters do not matter.
    - Click the inkwell. Right words stay, wrong words are smeared and you can try again.
    - A finished translation costs one more sheet of paper and gives you a **Translated Sheet**.
+   - **For advanced players:** you can skip the press. Lay the **manuscript itself** on the desk (right-click with the fragment in your hand) and translate straight from the Greek. Every sheet of the manuscript gives you a Translated Sheet and costs one sheet of paper, and the manuscript stays on the desk. Sneak + right-click with an empty hand takes everything back.
+   - **Together:** several players can stand at the same desk (or at the same press) and open it. Everyone sees the others' cursor with their name and the tile they are dragging, and every change shows up on all screens. Good for practising: one reads, the other translates. The finished sheet goes to the player who clicked the inkwell last.
 6. **Collect.** Put your manuscripts, printed sheets and translated sheets into the **Manuscript Archive**. It shows the Gospel as one long text with gaps for everything you are still missing. The button at the top right switches between all manuscripts and only the ones you found. Filed fragments stay in the archive: click a manuscript's Greek text to take it out, and right-click the archive with it to put it back.
 
 ## 5. Books and the scribe

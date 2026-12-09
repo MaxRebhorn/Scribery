@@ -65,6 +65,13 @@ public final class ClientHooks {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || !(mc.level.getBlockEntity(pos) instanceof de.scribery.DeskBlockEntity be)) return;
         de.scribery.SheetData d = be.sheetData();
+        if (d == null && be.manuscriptIndex() >= 0) {
+            // Nur das Manuskript liegt auf dem Tisch: Uebersetzen aus dem Original, ohne gedruckten Bogen.
+            Workbench direct = Workbench.forManuscript(be.manuscriptIndex(), pos, be.ink(), be.tablets());
+            direct.variant = be.manuscriptVariant();
+            mc.setScreen(new TileScreen(direct));
+            return;
+        }
         if (d == null || !d.translatable()) return;
         // Das Original (Manuskript) ist nur da, wenn ein Pult mit diesem Fragment am Tisch steht.
         StationNetwork net = StationNetwork.scan(mc.level, pos);
@@ -89,6 +96,7 @@ public final class ClientHooks {
         bench.variant = lecternFragment >= 0 ? net.lecternVariant() : 0;   // Aussehen des Fragments auf dem Pult
         bench.cabinetPos = net.cabinet();
         bench.lecternPos = net.lectern();
+        bench.coopPos = net.anchor();
         if (net.cabinet() != null && level.getBlockEntity(net.cabinet()) instanceof CabinetBlockEntity cbe) {
             bench.applyResources(cbe.letters(), cbe.ink(), cbe.paper(), cbe.forme());
         }

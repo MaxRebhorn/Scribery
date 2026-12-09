@@ -223,6 +223,22 @@ final class SelfTest {
         then(40, () -> { });
         shot(mc, "15-tiles-complete");
 
+        // Translator's Desk nur mit dem Manuskript (kein gedruckter Bogen), dazu der Zeiger eines zweiten Spielers
+        then(0, () -> {
+            Workbench direct = Workbench.forManuscript(0, net.minecraft.core.BlockPos.ZERO, 8, 99);
+            mc.setScreen(new TileScreen(direct));
+        });
+        shot(mc, "15a-desk-manuscript-only");
+        then(0, () -> {
+            TileScreen t = (TileScreen) mc.screen;
+            t.debugPick(0, true);
+            t.debugPick(1, true);
+            t.debugPlace("in", 0);
+            t.debugRemote("other", "Ruth", 150, 110, "tile:3");
+        });
+        shot(mc, "15b-desk-two-cursors");
+        then(0, () -> ((TileScreen) mc.screen).bench.deskPos = null);   // sonst meldet das Schliessen an einen Server, den es hier nicht gibt
+
         // Die echten Manuskripte: laden, in Boegen aufteilen, Plaettchen bauen
         then(0, () -> {
             var real = de.scribery.Manuscripts.loadReal();

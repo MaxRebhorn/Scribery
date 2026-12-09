@@ -13,6 +13,6 @@ public final class ClientModEvents {
     }
 
     public static BlockEntityRendererProvider<DeskBlockEntity> deskRenderer() {
-        return ctx -> new LecternRenderer<>(DeskBlockEntity::sheet, 12 / 16.0 + 0.01, 1 / 16.0);
+        return ctx -> new LecternRenderer<>(be -> be.sheet().isEmpty() ? be.manuscript() : be.sheet(), 12 / 16.0 + 0.01, 1 / 16.0);
     }
 }

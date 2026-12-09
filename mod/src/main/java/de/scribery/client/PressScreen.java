@@ -280,6 +280,7 @@ public class PressScreen extends StationScreen {
                 flash(refusalText(r.refusal()));
             } else {
                 proof = r;
+                remoteFinishing = false;
                 leverAnim = LEVER_TICKS;
                 sound(SoundEvents.LEVER_CLICK, 0.7f, 0.8f);
             }
@@ -322,14 +323,60 @@ public class PressScreen extends StationScreen {
         sound(SoundEvents.ITEM_PICKUP, 0.9f, 0.3f);
     }
 
+    // ------------------------------------------------------------------ gemeinsames Arbeiten
+
+    /** Der Stand des laufenden Bogens stammt von einem anderen Spieler, der ihn noch abschliesst. Dann raeumt dessen Screen auf, nicht dieser. */
+    private boolean remoteFinishing;
+
+    private String coopHeader() {
+        return fragmentIndex + "#" + session.pageCount();
+    }
+
+    @Override
+    protected String coopSnapshot() {
+        return session == null ? null : coopHeader() + (char) 28 + session.saveShared();
+    }
+
+    @Override
+    protected boolean coopRestore(String snapshot) {
+        String[] p = snapshot.split(String.valueOf((char) 28), -1);
+        if (session == null || p.length != 2 || !p[0].equals(coopHeader()) || !session.loadShared(p[1])) return false;
+        remoteFinishing = session.awaitingFinish();
+        proof = null;
+        return true;
+    }
+
+    @Override
+    protected String coopHold() {
+        return switch (hand) {
+            case SORT -> "sort:" + handSort;
+            case ROLLER -> "roller";
+            case PAPER -> "paper";
+            default -> "";
+        };
+    }
+
+    @Override
+    protected void drawRemoteHold(GuiGraphics g, String hold, int x, int y, int color) {
+        String text = hold.startsWith("sort:") ? hold.substring(5) : hold.equals("roller") ? "ink roller" : hold.equals("paper") ? "paper" : "";
+        if (text.isEmpty()) return;
+        int w = font.width(text) + 6;
+        fill(g, x - w / 2, y - 6, w, 12, col("wood_4"));
+        fill(g, x - w / 2, y - 6, w, 1, color);
+        fill(g, x - w / 2, y + 5, w, 1, color);
+        g.drawString(font, text, x - w / 2 + 3, y - 4, col("ink_0"), false);
+    }
+
     @Override
     public void removed() {
         if (rollerSound != null) rollerSound.end();
         if (hand == Hand.SORT) session.returnToCase(handSort);
         if (hand == Hand.ROLLER) session.returnRoller();
         hand = Hand.NONE;
-        session.closeOut();
-        commit();
+        if (!remoteFinishing) {
+            session.closeOut();
+            commit();
+        }
         super.removed();
     }
 

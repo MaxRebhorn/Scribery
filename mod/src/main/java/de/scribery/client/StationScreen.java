@@ -50,6 +50,7 @@ public abstract class StationScreen extends Screen {
         Workbench old = bench;
         bench = new Workbench(index, old.stations);
         bench.inherit(old);
+        bench.coopPos = old.coopPos;
         fragmentIndex = bench.fragmentIndex;
         flashTicks = 0;
         onBenchChanged();
@@ -78,6 +79,149 @@ public abstract class StationScreen extends Screen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
+    // ------------------------------------------------------------------ gemeinsames Arbeiten
+
+    /** Was ein anderer Spieler am selben Tisch gerade tut: Zeigerposition (Leinwand-Pixel) und Inhalt seiner Hand. */
+    private record RemoteCursor(int x, int y, String hold) {}
+
+    private static final int[] COOP_COLORS = { 0xFF55FFFF, 0xFFFFAA00, 0xFFFF55FF, 0xFF55FF55 };
+
+    private String coopMe;
+    private final java.util.LinkedHashMap<String, String> coopRoster = new java.util.LinkedHashMap<>();
+    private final java.util.Map<String, RemoteCursor> remotes = new java.util.HashMap<>();
+    private boolean coopJoined;
+    private String coopLast;
+    private int coopSeq, coopSentX = Integer.MIN_VALUE, coopSentY;
+    private String coopSentHold = "";
+
+    /** Der Raum, in dem dieser Screen mit anderen Spielern arbeitet; null, wenn er das nicht tut (Pult, Debug). */
+    protected net.minecraft.core.BlockPos coopPos() {
+        Stations.Kind k = kind();
+        return k == Stations.Kind.PRESS || k == Stations.Kind.DESK ? bench.coopPos : null;
+    }
+
+    /** Der gemeinsame Arbeitsstand als Text, oder null, wenn es keinen gibt. */
+    protected String coopSnapshot() { return null; }
+
+    /** Uebernimmt einen Stand der anderen. false, wenn er nicht zu diesem Tisch passt. */
+    protected boolean coopRestore(String snapshot) { return false; }
+
+    /** Nach einem uebernommenen Stand: Eigenes (Hand, Eingabefeld) wieder zurechtruecken. */
+    protected void coopRestored() {}
+
+    /** Was dieser Spieler in der Hand haelt, kurz; leer = nichts. */
+    protected String coopHold() { return ""; }
+
+    /** Zeichnet, was ein anderer in der Hand haelt, am Zeiger. */
+    protected void drawRemoteHold(GuiGraphics g, String hold, int x, int y, int color) {}
+
+    /** Was gerade ein anderer in der Hand haelt (zum Verbergen und Sperren). */
+    protected java.util.List<String> remoteHolds() {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (RemoteCursor c : remotes.values()) if (!c.hold().isEmpty()) out.add(c.hold());
+        return out;
+    }
+
+    private boolean coopAlone() {
+        return coopRoster.size() < 2;
+    }
+
+    private void coopSend(String state) {
+        coopSeq++;
+        de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CoopStateIn(coopPos(), coopSeq, state));
+    }
+
+    private void coopTick() {
+        net.minecraft.core.BlockPos pos = coopPos();
+        if (pos == null || minecraft == null || minecraft.player == null) return;
+        if (!coopJoined) {
+            coopJoined = true;
+            coopMe = minecraft.player.getUUID().toString();
+            de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CoopJoin(pos, true));
+        }
+        if (coopAlone()) return;
+        String s = coopSnapshot();
+        if (s != null && !s.equals(coopLast)) {
+            coopLast = s;
+            coopSend(s);
+        }
+        if (ticks % 2 == 0) {
+            String hold = coopHold();
+            if (mouseCX != coopSentX || mouseCY != coopSentY || !hold.equals(coopSentHold)) {
+                coopSentX = mouseCX;
+                coopSentY = mouseCY;
+                coopSentHold = hold;
+                de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CoopCursorIn(pos, mouseCX, mouseCY, hold));
+            }
+        }
+    }
+
+    /** Wer am Tisch sitzt hat sich geaendert. Wer der Aelteste ist, schickt Neuen seinen Stand. */
+    void coopRoster(java.util.List<String> ids, java.util.List<String> names) {
+        boolean first = coopRoster.isEmpty();
+        boolean newcomer = false;
+        for (String id : ids) if (!id.equals(coopMe) && !coopRoster.containsKey(id)) newcomer = true;
+        coopRoster.clear();
+        for (int i = 0; i < ids.size(); i++) coopRoster.put(ids.get(i), names.get(i));
+        remotes.keySet().removeIf(id -> !coopRoster.containsKey(id));
+        if (newcomer && !ids.isEmpty() && ids.get(0).equals(coopMe)) coopLast = null;   // naechster Tick sendet
+        // Wer neu dazukommt, wartet erst auf den Stand des Aeltesten, statt ihn mit einem leeren zu ueberschreiben.
+        else if (first && ids.size() > 1) coopLast = coopSnapshot();
+        if (coopAlone()) coopSentX = Integer.MIN_VALUE;
+    }
+
+    void coopState(String sender, int seq, String payload) {
+        boolean own = sender.equals(coopMe);
+        // Der eigene Stand kommt zurueck, damit alle dieselbe Reihenfolge sehen. Ein aelterer eigener Stand zaehlt nicht mehr.
+        if (own && (seq != coopSeq || payload.equals(coopLast))) return;
+        if (!own && payload.equals(coopLast)) return;
+        if (coopRestore(payload)) {
+            String now = coopSnapshot();
+            coopLast = now != null ? now : payload;
+            coopRestored();
+        }
+    }
+
+    void coopCursor(String sender, int x, int y, String hold) {
+        if (!sender.equals(coopMe)) remotes.put(sender, new RemoteCursor(x, y, hold));
+    }
+
+    /** Nur fuer den Selbsttest: ein zweiter Spieler mit Zeiger und Hand, ohne Netz. */
+    public void debugRemote(String id, String name, int x, int y, String hold) {
+        coopRoster.putIfAbsent("self", "Me");
+        coopRoster.put(id, name);
+        remotes.put(id, new RemoteCursor(x, y, hold));
+    }
+
+    private void coopLeave() {
+        net.minecraft.core.BlockPos pos = coopPos();
+        if (!coopJoined || pos == null) return;
+        coopJoined = false;
+        String s = coopAlone() ? null : coopSnapshot();
+        if (s != null && !s.equals(coopLast)) coopSend(s);   // der Rest sieht, wie ich aufgeraeumt habe
+        de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CoopJoin(pos, false));
+    }
+
+    /** Der Zeiger eines anderen Spielers: kleiner Pfeil in seiner Farbe, sein Name und, was er in der Hand haelt. */
+    private void drawRemoteCursors(GuiGraphics g) {
+        int idx = 0;
+        for (var e : coopRoster.entrySet()) {
+            int color = COOP_COLORS[idx++ % COOP_COLORS.length];
+            RemoteCursor c = remotes.get(e.getKey());
+            if (c == null || e.getKey().equals(coopMe)) continue;
+            if (!c.hold().isEmpty()) drawRemoteHold(g, c.hold(), c.x(), c.y(), color);
+            for (int i = 0; i < 10; i++) fill(g, c.x() - 1, c.y() + i - 1, i / 2 + 3, 3, 0xFF000000);
+            for (int i = 0; i < 10; i++) fill(g, c.x(), c.y() + i, i / 2 + 1, 1, color);
+            g.drawString(font, e.getValue(), c.x() + 7, c.y() + 9, color, true);
+        }
+    }
+
+    @Override
+    public void removed() {
+        coopLeave();
+        super.removed();
+    }
+
     protected abstract void drawStation(GuiGraphics g);
 
     /** Was am Cursor haengt. */
@@ -104,6 +248,7 @@ public abstract class StationScreen extends Screen {
         ticks++;
         if (flashTicks > 0) flashTicks--;
         stationTick();
+        coopTick();
     }
 
     protected void flash(String text) {
@@ -188,6 +333,7 @@ public abstract class StationScreen extends Screen {
         drawCandle(g);
         drawStation(g);
         drawHand(g);
+        drawRemoteCursors(g);
 
         g.pose().popPose();
     }

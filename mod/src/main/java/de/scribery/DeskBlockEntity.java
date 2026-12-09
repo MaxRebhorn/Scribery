@@ -9,6 +9,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Der Uebersetzungstisch: haelt den aufgelegten Bogen sowie Tinte, Papier und Holztaefelchen. */
 public class DeskBlockEntity extends SyncedBlockEntity {
     private ItemStack sheet = ItemStack.EMPTY;
+    /** Ein Manuskript (oder Ostrakon), direkt auf den Tisch gelegt: Uebersetzen aus dem griechischen Original, ohne Druck. */
+    private ItemStack manuscript = ItemStack.EMPTY;
     private int ink, paper, tablets;
 
     public DeskBlockEntity(BlockPos pos, BlockState state) {
@@ -16,6 +18,17 @@ public class DeskBlockEntity extends SyncedBlockEntity {
     }
 
     public ItemStack sheet() { return sheet; }
+    public ItemStack manuscript() { return manuscript; }
+    public void setManuscript(ItemStack s) { manuscript = s; changed(); }
+
+    /** Index des Textes auf dem Tisch (Manuskript), oder -1. */
+    public int manuscriptIndex() { return LecternBlockEntity.indexOfItem(manuscript); }
+
+    /** Zustand des aufgelegten Manuskripts (0 normal, sonst eine Variante). */
+    public int manuscriptVariant() {
+        if (manuscript.getItem() instanceof OstrakonItem) return LecternBlockEntity.OSTRAKON_LOOK;
+        return manuscript.getItem() instanceof ManuscriptFragmentItem ? ManuscriptFragmentItem.variant(manuscript) : 0;
+    }
     public int ink() { return ink; }
     public int paper() { return paper; }
     public int tablets() { return tablets; }
@@ -57,6 +70,7 @@ public class DeskBlockEntity extends SyncedBlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         if (!sheet.isEmpty()) tag.put("sheet", sheet.save(registries));
+        if (!manuscript.isEmpty()) tag.put("manuscript", manuscript.save(registries));
         tag.putInt("ink", ink);
         tag.putInt("paper", paper);
         tag.putInt("tablets", tablets);
@@ -66,6 +80,7 @@ public class DeskBlockEntity extends SyncedBlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         sheet = tag.contains("sheet") ? ItemStack.parseOptional(registries, tag.getCompound("sheet")) : ItemStack.EMPTY;
+        manuscript = tag.contains("manuscript") ? ItemStack.parseOptional(registries, tag.getCompound("manuscript")) : ItemStack.EMPTY;
         ink = tag.getInt("ink");
         paper = tag.getInt("paper");
         tablets = tag.getInt("tablets");

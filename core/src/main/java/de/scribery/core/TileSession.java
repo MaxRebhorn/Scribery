@@ -312,4 +312,57 @@ public final class TileSession {
         loadPage();
         return true;
     }
+
+    // ---- Gemeinsamer Stand (zwei Spieler am selben Tisch) ----
+
+    /** Der ganze Stand als Text. Der Gegenpart ist {@link #load(String)}. */
+    public String save() {
+        List<String> used = new ArrayList<>();
+        for (Tile t : tiles) used.add(t.used ? "1" : "0");
+        String[] f = {
+            "T1", Integer.toString(pageIndex), Integer.toString(ink), Integer.toString(tablets),
+            Snap.bools(revealed), Snap.bools(done), Snap.ints(slotTile),
+            Snap.list(java.util.Arrays.asList(typed)), Snap.list(java.util.Arrays.asList(written)),
+            Snap.list(java.util.Arrays.asList(smudged)), String.join("", used)
+        };
+        return String.join(String.valueOf(Snap.FIELD), f);
+    }
+
+    /** Uebernimmt einen mit {@link #save()} gesicherten Stand. Passt er nicht zu diesem Fragment, bleibt alles wie es ist. */
+    public boolean load(String data) {
+        try {
+            String[] f = Snap.fields(data);
+            if (f.length != 11 || !f[0].equals("T1")) return false;
+            int page = Integer.parseInt(f[1]);
+            if (page < 0 || page > pages.size()) return false;
+            int newInk = Integer.parseInt(f[2]), newTablets = Integer.parseInt(f[3]);
+            int[] st = Snap.unints(f[6]);
+            List<String> ty = Snap.unlist(f[7]), wr = Snap.unlist(f[8]), sm = Snap.unlist(f[9]);
+            int n = page >= pages.size() ? 0 : pages.get(page).size();
+            if (f[4].length() != n || f[5].length() != n || st.length != n || ty.size() != n || wr.size() != n || sm.size() != n) {
+                return false;
+            }
+            int tileCount = page >= pages.size() ? 0 : tilesFor(words, pages.get(page), seed,
+                    wrongPerPage == null ? WRONG_PER_WORD : wrongPerPage[page]).size();
+            if (f[10].length() != tileCount) return false;
+            for (int id : st) if (id >= tileCount) return false;
+            pageIndex = page;
+            loadPage();
+            ink = Math.max(0, newInk);
+            tablets = Math.max(0, newTablets);
+            for (int i = 0; i < n; i++) {
+                revealed[i] = f[4].charAt(i) == '1';
+                done[i] = f[5].charAt(i) == '1';
+                slotTile[i] = st[i];
+                typed[i] = ty.get(i);
+                written[i] = wr.get(i);
+                smudged[i] = sm.get(i);
+                if (st[i] >= 0) tiles.get(st[i]).slot = i;
+            }
+            for (int i = 0; i < tileCount; i++) tiles.get(i).used = f[10].charAt(i) == '1';
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
 }
