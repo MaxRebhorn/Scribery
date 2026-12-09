@@ -262,7 +262,11 @@ public final class ModNetwork {
         if (!(player.level().getBlockEntity(p.pos()) instanceof DeskBlockEntity be)) return;
         SheetData sheet = be.sheetData();
         boolean direct = sheet == null && be.manuscriptIndex() >= 0;
-        if (!be.commit(p.ink(), p.tablets())) return;
+        if (!be.commit(p.ink(), p.tablets())) {
+            com.mojang.logging.LogUtils.getLogger().warn("[scribery] Tisch {} lehnt Meldung von {} ab: Tinte {} Taefelchen {} (Tisch hat {} und {})",
+                    p.pos(), player.getGameProfile().getName(), p.ink(), p.tablets(), be.ink(), be.tablets());
+            return;
+        }
         if (p.english().isEmpty()) return;
         if (direct) {
             // Aus dem Original uebersetzt: Der Bogen entsteht hier, seine Zeilen kommen vom Client und werden gegen das Manuskript geprueft.

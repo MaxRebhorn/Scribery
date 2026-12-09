@@ -12,5 +12,6 @@ __pycache__/
 backups/
 
 run-fabric/
+run-cooptest/
 fabric/.gradle/
 fabric/build/

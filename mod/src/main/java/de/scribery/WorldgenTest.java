@@ -25,6 +25,10 @@ public final class WorldgenTest {
 
     /** Vom Lader aufgerufen, wenn der Server gestartet ist. */
     public static void onStarted(MinecraftServer server) {
+        if ("server".equals(System.getProperty("scribery.cooptest"))) {
+            CoopServerTest.setup(server);
+            return;
+        }
         String spec = System.getProperty("scribery.worldgentest", "");
         if (spec.isBlank()) return;
         ServerLevel level = server.overworld();

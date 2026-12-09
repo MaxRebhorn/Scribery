@@ -23,5 +23,6 @@ public final class ClientEvents {
         SelfTest.tick();
         HouseWorld.tick();
         PlayTest.tick();
+        CoopTest.tick();
     }
 }

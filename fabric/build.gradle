@@ -60,6 +60,28 @@ loom {
             ideConfigGenerated false
             property 'scribery.playtest', 'true'
         }
+        // Zwei Spieler am selben Tisch (client/CoopTest): Server und zwei Clients, siehe tools/run_cooptest.py
+        cooptestServer {
+            server()
+            runDir '../run-cooptest/server'
+            ideConfigGenerated false
+            programArg '--nogui'
+            property 'scribery.cooptest', 'server'
+        }
+        cooptestA {
+            client()
+            runDir '../run-cooptest/a'
+            ideConfigGenerated false
+            programArgs '--username', 'CoopA', '--quickPlayMultiplayer', 'localhost:25599'
+            property 'scribery.cooptest', 'A'
+        }
+        cooptestB {
+            client()
+            runDir '../run-cooptest/b'
+            ideConfigGenerated false
+            programArgs '--username', 'CoopB', '--quickPlayMultiplayer', 'localhost:25599'
+            property 'scribery.cooptest', 'B'
+        }
         // Testserver fuer die Weltgenerierung: gradlew :fabric:runServer -Pwgtest=scribery:catacomb,scribery:grave
         server {
             server()

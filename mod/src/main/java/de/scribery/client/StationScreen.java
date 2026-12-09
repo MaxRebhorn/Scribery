@@ -101,6 +101,27 @@ public abstract class StationScreen extends Screen {
     private String coopMe;
     private final java.util.LinkedHashMap<String, String> coopRoster = new java.util.LinkedHashMap<>();
     private final java.util.Map<String, RemoteCursor> remotes = new java.util.HashMap<>();
+    private int debugMouseX = Integer.MIN_VALUE, debugMouseY;
+
+    /** Nur fuer Tests: setzt den Zeiger fest auf diese Leinwand-Position. */
+    public void debugMouse(int x, int y) {
+        debugMouseX = x;
+        debugMouseY = y;
+    }
+
+    /** Nur fuer Tests: wie viele Spieler sitzen am Tisch. */
+    public int debugRosterSize() { return coopRoster.size(); }
+
+    /** Nur fuer Tests: Zeigerziel eines anderen Spielers, oder null. */
+    public int[] debugRemoteCursor(String name) {
+        for (var e : coopRoster.entrySet()) {
+            if (!e.getValue().equals(name)) continue;
+            RemoteCursor c = remotes.get(e.getKey());
+            return c == null ? null : new int[] { c.tx, c.ty };
+        }
+        return null;
+    }
+
     private boolean coopJoined;
     /** Wahr, bis der erste Stand der anderen uebernommen ist: Wer einem laufenden Tisch beitritt, hat frischere Vorraete als dessen Stand. */
     protected boolean coopFreshJoin;
@@ -358,6 +379,10 @@ public abstract class StationScreen extends Screen {
         updateTransform();
         mouseCX = (int) Math.floor((mouseX - originX) / scale);
         mouseCY = (int) Math.floor((mouseY - originY) / scale);
+        if (debugMouseX != Integer.MIN_VALUE) {   // nur fuer Tests: ein festgelegter Zeiger
+            mouseCX = debugMouseX;
+            mouseCY = debugMouseY;
+        }
 
         g.pose().pushPose();
         g.pose().translate(originX, originY, 0);
