@@ -97,7 +97,11 @@ public final class ModBlocks {
     public static final Reg.Entry<Block> SHARD_PILE = BLOCKS.register("shard_pile",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE)
                     .strength(0.4F).sound(SoundType.GRAVEL)));
+    /** Talgkerze: wie eine Vanilla-Kerze, qualmt aber mehr (siehe TallowCandleBlock). */
+    public static final Reg.Entry<Block> TALLOW_CANDLE = BLOCKS.register("tallow_candle",
+            () -> new TallowCandleBlock(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.CANDLE)));
     static {
+        BLOCK_ITEMS.registerSimpleBlockItem("tallow_candle", TALLOW_CANDLE, new Item.Properties());
         BLOCK_ITEMS.registerSimpleBlockItem("amphora", AMPHORA, new Item.Properties());
         BLOCK_ITEMS.registerSimpleBlockItem("suspicious_mud", SUSPICIOUS_MUD, new Item.Properties());
         BLOCK_ITEMS.registerSimpleBlockItem("suspicious_sand", SUSPICIOUS_SAND, new Item.Properties());
@@ -106,6 +110,7 @@ public final class ModBlocks {
         BLOCK_ITEMS.registerSimpleBlockItem("shard_pile", SHARD_PILE, new Item.Properties());
         ALL.add(AMPHORA);
         ALL.add(SHARD_PILE);
+        ALL.add(TALLOW_CANDLE);
         ALL.add(SUSPICIOUS_SAND);
         ALL.add(SUSPICIOUS_MUD);
         ALL.add(SUSPICIOUS_ASHES);

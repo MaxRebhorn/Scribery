@@ -79,7 +79,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     tex = os.path.join(ROOT, "mod/src/main/resources/assets/scribery/textures/item")
     mod = os.path.join(ROOT, "mod/src/main/resources/assets/scribery/models/item")
-    for name, fn in (("diluted_ink", diluted_ink), ("tallow", tallow)):
+    # Die Textur der verduennten Tinte kommt aus art/gen_ink_options.py (Entwurf B, vom Nutzer gewaehlt), nicht von hier.
+    for name, fn in (("tallow", tallow),):
         im = fn()
         im.save(os.path.join(tex, name + ".png"))
         im.resize((128, 128), Image.NEAREST).save(os.path.join(OUT, name + ".png"))
