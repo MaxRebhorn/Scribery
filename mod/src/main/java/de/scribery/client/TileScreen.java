@@ -561,6 +561,7 @@ public class TileScreen extends StationScreen {
 
     /** Papier im Vorrat des Tisches, live vom Block. Ohne Tisch (Debug) fehlt nie etwas. */
     private int deskPaper() {
+        if (debugPaper >= 0) return debugPaper;
         if (bench.deskPos == null || minecraft == null || minecraft.level == null) return 1;
         return minecraft.level.getBlockEntity(bench.deskPos) instanceof de.scribery.DeskBlockEntity be ? be.paper() : 0;
     }
@@ -620,18 +621,34 @@ public class TileScreen extends StationScreen {
     private static final String NO_PAPER = "No paper: right-click the desk with it";
     private static final String NO_INK = "No ink: right-click the desk with it";
 
-    /** Vorraete des Tisches wie an der Presse; was fehlt, steht rot da. */
-    private void drawStock(GuiGraphics g) {
+    private static final String[] STOCK_NAMES = { "Paper", "Ink", "Word tablets" };
+
+    /** Platz des i-ten Vorratsfachs unter dem Blatt (18 x 18 wie ein Inventarfach). */
+    private int[] stockRect(int i) {
         int[] r = ui.rect("t_hint");
-        int x = r[0] + 1, y = r[1] + 13;
-        String[] text = { "Paper " + deskPaper(), "Ink " + session.ink(), "Tablets " + session.tablets() };
-        int[] have = { deskPaper(), session.ink(), session.tablets() };
-        int w = -8;
-        for (String s : text) w += font.width(s) + 8;
-        g.fill(x - 3, y - 2, x + w + 3, y + 10, 0x99000000);
-        for (int i = 0; i < text.length; i++) {
-            g.drawString(font, text[i], x, y, have[i] > 0 ? col("gui_light") : col("flame_1"), true);
-            x += font.width(text[i]) + 8;
+        return new int[] { r[0] + i * 20, r[1] + 13, 18, 18 };
+    }
+
+    private int stockCount(int i) {
+        return i == 0 ? deskPaper() : i == 1 ? session.ink() : session.tablets();
+    }
+
+    /** Die Vorraete des Tisches als Inventarfaecher mit Gegenstand und Anzahl; ein leeres Fach ist rot. */
+    private void drawStock(GuiGraphics g) {
+        net.minecraft.world.item.Item[] items = { net.minecraft.world.item.Items.PAPER, net.minecraft.world.item.Items.INK_SAC,
+                de.scribery.ModItems.WOODEN_WORD_TABLET.get() };
+        for (int i = 0; i < items.length; i++) {
+            int[] r = stockRect(i);
+            int count = stockCount(i);
+            fill(g, r[0], r[1], r[2], r[3], count > 0 ? 0xFF8B8B8B : 0xFFA85A52);
+            fill(g, r[0], r[1], r[2] - 1, 1, 0xFF373737);
+            fill(g, r[0], r[1], 1, r[3] - 1, 0xFF373737);
+            fill(g, r[0] + 1, r[1] + r[3] - 1, r[2] - 1, 1, 0xFFFFFFFF);
+            fill(g, r[0] + r[2] - 1, r[1] + 1, 1, r[3] - 1, 0xFFFFFFFF);
+            var stack = new net.minecraft.world.item.ItemStack(items[i]);
+            g.renderItem(stack, r[0] + 1, r[1] + 1);
+            g.renderItemDecorations(font, stack, r[0] + 1, r[1] + 1, (count > 0 ? "" : "§c") + count);
+            if (in(r, mouseCX, mouseCY, 0)) g.fill(net.minecraft.client.renderer.RenderType.guiOverlay(), r[0] + 1, r[1] + 1, r[0] + 17, r[1] + 17, 0x80FFFFFF);
         }
     }
 
@@ -697,6 +714,11 @@ public class TileScreen extends StationScreen {
     @Override
     protected net.minecraft.network.chat.Component tooltipAt(int cx, int cy) {
         String t = null;
+        if (bench.deskPos != null) {
+            for (int i = 0; i < STOCK_NAMES.length; i++) {
+                if (over(stockRect(i), cx, cy)) return net.minecraft.network.chat.Component.literal(STOCK_NAMES[i] + ": " + stockCount(i));
+            }
+        }
         if (over(ui.rect("t_quill"), cx, cy)) t = "Write the sheet (costs ink)";
         else if (bench.deskPos != null && over(takeRect(), cx, cy)) t = bench.direct ? "Take the manuscript back" : "Take the sheet back";
         else if (!session.isComplete()) {
@@ -853,6 +875,25 @@ public class TileScreen extends StationScreen {
         syncPage();
         int[] r = (greek ? lecternWordRects(pageWords(true)) : latinWordRects())[slot];
         clickCanvas(r[0] + r[2] / 2.0, r[1] + 4, 0);
+    }
+
+    private int debugPaper = -1;
+
+    /** Nur fuer den Selbsttest (ohne Welt): so viel Papier liegt im Vorrat. */
+    public void debugPaper(int n) {
+        debugPaper = n;
+    }
+
+    /** Zeigt auf ein Vorratsfach. */
+    public void debugHoverStock(int i) {
+        int[] r = stockRect(i);
+        debugMouse(r[0] + 9, r[1] + 9);
+    }
+
+    /** Zeigt auf ein Teil der Oberflaeche, damit dessen Tooltip erscheint. */
+    public void debugHover(String element) {
+        int[] r = ui.rect(element);
+        debugMouse(r[0] + r[2] / 2, r[1] + r[3] / 2);
     }
 
     /** Zieht ein freies Plaettchen mit diesem Wort in den Slot. */

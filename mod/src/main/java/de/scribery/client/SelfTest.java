@@ -238,6 +238,24 @@ final class SelfTest {
             t.debugRemote("other", "Ruth", 150, 110, "tile:3");
         });
         shot(mc, "15b-desk-two-cursors");
+        then(0, () -> ((TileScreen) mc.screen).bench.deskPos = null);
+        then(0, () -> mc.setScreen(new TileScreen(Workbench.forManuscript(0, net.minecraft.core.BlockPos.ZERO, 8, 99))));
+        then(0, () -> ((TileScreen) mc.screen).debugHover("t_box_0"));
+        shot(mc, "16a-desk-tooltip-tiles");
+        then(0, () -> ((TileScreen) mc.screen).debugHover("t_quill"));
+        shot(mc, "16b-desk-tooltip-quill");
+        then(0, () -> {
+            TileScreen t = (TileScreen) mc.screen;
+            t.debugMouse(0, 0);
+            t.debugPaper(0);
+        });
+        shot(mc, "16c-desk-no-paper");
+        then(0, () -> ((TileScreen) mc.screen).debugHoverStock(1));
+        shot(mc, "16e-desk-stock-tooltip");
+        then(0, () -> ((TileScreen) mc.screen).bench.deskPos = null);
+        then(0, () -> mc.setScreen(new TileScreen(Workbench.forManuscript(0, net.minecraft.core.BlockPos.ZERO, 0, 99))));
+        shot(mc, "16d-desk-no-ink");
+        then(0, () -> ((TileScreen) mc.screen).bench.deskPos = null);
         then(0, () -> ((TileScreen) mc.screen).bench.deskPos = null);   // sonst meldet das Schliessen an einen Server, den es hier nicht gibt
 
         // Die echten Manuskripte: laden, in Boegen aufteilen, Plaettchen bauen

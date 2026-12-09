@@ -382,6 +382,8 @@ public abstract class StationScreen extends Screen {
         if (debugMouseX != Integer.MIN_VALUE) {   // nur fuer Tests: ein festgelegter Zeiger
             mouseCX = debugMouseX;
             mouseCY = debugMouseY;
+            mouseX = (int) (originX + mouseCX * scale);   // der Tooltip erscheint an derselben Stelle
+            mouseY = (int) (originY + mouseCY * scale);
         }
 
         g.pose().pushPose();
@@ -391,6 +393,7 @@ public abstract class StationScreen extends Screen {
         drawBackdrop(g);
         drawCandle(g);
         drawStation(g);
+        g.pose().translate(0, 0, 200);   // das Gehaltene liegt ueber den Gegenstands-Bildern
         drawHand(g);
         drawRemoteCursors(g);
 

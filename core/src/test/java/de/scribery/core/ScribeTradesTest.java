@@ -15,7 +15,7 @@ import de.scribery.core.ScribeTrades.Offer;
 class ScribeTradesTest {
     @Test
     void everyLevelHasOffers() {
-        for (int level = 1; level <= 5; level++) assertFalse(ScribeTrades.forLevel(level).isEmpty(), "Stufe " + level);
+        for (int level = 1; level <= 3; level++) assertFalse(ScribeTrades.forLevel(level).isEmpty(), "Stufe " + level);
     }
 
     @Test
@@ -65,11 +65,11 @@ class ScribeTradesTest {
     void booksFollowTheLearningOrder() {
         assertEquals(1, level("greek_alphabet_primer"));
         assertEquals(1, level("greek_grammar_book"));                      // Grammatik gleich am Anfang
-        assertEquals(3, level("greek_lexicon_a_c"));
-        assertEquals(3, level("greek_lexicon_d_f"));                      // mittlere Stufe: A-C, D-F und Formen
-        assertEquals(3, level("greek_forms_grammar_lexicon"));
-        assertTrue(level("thematic_greek_lexicon") > level("greek_lexicon_a_c"));
-        assertEquals(5, level("complete_greek_lexicon"));
+        assertEquals(1, level("greek_lexicon_a_c"));                       // ein erstes Lexikon auch
+        assertEquals(2, level("greek_lexicon_d_f"));
+        assertEquals(2, level("greek_forms_grammar_lexicon"));
+        assertEquals(3, level("thematic_greek_lexicon"));
+        assertEquals(3, level("complete_greek_lexicon"));
     }
 
     private static int level(String book) {

@@ -100,7 +100,7 @@ Every manuscript belongs to a place in the Gospel. Each biome prefers the manusc
 Reading the books is part of learning: letters, endings and words are explained there, and the lexica list the words that occur in the manuscripts. A book can only be opened outside of the work screens, so you have to step away from the press or the desk to look something up.
 
 - You can buy the books from a **village scribe**. His work block is the **Scribe's Lectern**. If a village has no scribe, you can make one: place a **Scribe's Lectern** (not a normal lectern) next to an unemployed villager.
-- The scribe starts with the **Greek Alphabet Primer**. Better books come with his trade levels.
+- Every scribe sells the same books, level by level: as a **Novice** the **Greek Alphabet Primer**, the **Grammar Book** and the **Lexicon A-C**; as an **Apprentice** the **Lexicon D-F** and the **Forms Grammar Lexicon**; as a **Journeyman** the **Thematic** and the **Complete Lexicon**.
 - He also takes **duplicate** manuscripts you do not need and, at his highest level, sells a map to a ruin.
 
 ## 6. Tips
