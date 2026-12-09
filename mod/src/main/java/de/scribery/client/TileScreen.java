@@ -515,7 +515,7 @@ public class TileScreen extends StationScreen {
 
     private int[] specialRect(int i) {
         int[] q = ui.rect("t_quill");
-        return new int[] { q[0] - 40 + i * 16, 192, 14, 12 };
+        return new int[] { q[0] - 74 + i * 16, 195, 14, 12 };   // links neben den Vorratsfaechern
     }
 
     private void type(char c) {
@@ -623,10 +623,10 @@ public class TileScreen extends StationScreen {
 
     private static final String[] STOCK_NAMES = { "Paper", "Ink", "Word tablets" };
 
-    /** Platz des i-ten Vorratsfachs unter dem Blatt (18 x 18 wie ein Inventarfach). */
+    /** Platz des i-ten Vorratsfachs rechts unten, unter dem Federglas (18 x 18 wie ein Inventarfach). */
     private int[] stockRect(int i) {
-        int[] r = ui.rect("t_hint");
-        return new int[] { r[0] + i * 20, r[1] + 13, 18, 18 };
+        int[] box = ui.rect("t_box_2");
+        return new int[] { box[0] + box[2] - 58 + i * 20, 192, 18, 18 };   // buendig mit den Kaesten
     }
 
     private int stockCount(int i) {
