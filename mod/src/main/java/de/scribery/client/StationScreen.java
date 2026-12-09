@@ -82,7 +82,19 @@ public abstract class StationScreen extends Screen {
     // ------------------------------------------------------------------ gemeinsames Arbeiten
 
     /** Was ein anderer Spieler am selben Tisch gerade tut: Zeigerposition (Leinwand-Pixel) und Inhalt seiner Hand. */
-    private record RemoteCursor(int x, int y, String hold) {}
+    private static final class RemoteCursor {
+        final int tx, ty;
+        final String hold;
+        float dx, dy;   // gezeichnete Position: gleitet zum Ziel, damit es trotz 20 Paketen pro Sekunde nicht ruckelt
+        RemoteCursor(int x, int y, String hold, RemoteCursor old) {
+            tx = x; ty = y; this.hold = hold;
+            dx = old != null ? old.dx : x;
+            dy = old != null ? old.dy : y;
+        }
+        String hold() { return hold; }
+        int x() { return Math.round(dx); }
+        int y() { return Math.round(dy); }
+    }
 
     private static final int[] COOP_COLORS = { 0xFF55FFFF, 0xFFFFAA00, 0xFFFF55FF, 0xFF55FF55 };
 
@@ -156,7 +168,7 @@ public abstract class StationScreen extends Screen {
             coopLast = s;
             coopSend(s);
         }
-        if (ticks % 2 == 0) {
+        {
             String hold = coopHold();
             if (mouseCX != coopSentX || mouseCY != coopSentY || !hold.equals(coopSentHold)) {
                 coopSentX = mouseCX;
@@ -194,14 +206,14 @@ public abstract class StationScreen extends Screen {
     }
 
     void coopCursor(String sender, int x, int y, String hold) {
-        if (!sender.equals(coopMe)) remotes.put(sender, new RemoteCursor(x, y, hold));
+        if (!sender.equals(coopMe)) remotes.put(sender, new RemoteCursor(x, y, hold, remotes.get(sender)));
     }
 
     /** Nur fuer den Selbsttest: ein zweiter Spieler mit Zeiger und Hand, ohne Netz. */
     public void debugRemote(String id, String name, int x, int y, String hold) {
         coopRoster.putIfAbsent("self", "Me");
         coopRoster.put(id, name);
-        remotes.put(id, new RemoteCursor(x, y, hold));
+        remotes.put(id, new RemoteCursor(x, y, hold, null));
     }
 
     private void coopLeave() {
@@ -216,10 +228,14 @@ public abstract class StationScreen extends Screen {
     /** Der Zeiger eines anderen Spielers: kleiner Pfeil in seiner Farbe, sein Name und, was er in der Hand haelt. */
     private void drawRemoteCursors(GuiGraphics g) {
         int idx = 0;
+        float dt = minecraft != null ? minecraft.getTimer().getRealtimeDeltaTicks() : 1f;
+        float f = 1f - (float) Math.pow(0.35, Math.max(dt, 0.05f));   // pro Tick ein gutes Stueck naeher ans Ziel
         for (var e : coopRoster.entrySet()) {
             int color = COOP_COLORS[idx++ % COOP_COLORS.length];
             RemoteCursor c = remotes.get(e.getKey());
             if (c == null || e.getKey().equals(coopMe)) continue;
+            c.dx += (c.tx - c.dx) * f;
+            c.dy += (c.ty - c.dy) * f;
             if (!c.hold().isEmpty()) drawRemoteHold(g, c.hold(), c.x(), c.y(), color);
             for (int i = 0; i < 10; i++) fill(g, c.x() - 1, c.y() + i - 1, i / 2 + 3, 3, 0xFF000000);
             for (int i = 0; i < 10; i++) fill(g, c.x(), c.y() + i, i / 2 + 1, 1, color);
