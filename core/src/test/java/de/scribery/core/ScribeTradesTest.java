@@ -77,12 +77,20 @@ class ScribeTradesTest {
     }
 
     @Test
+    void whatCannotStackIsAskedForOneAtATime() {
+        // Fragmente stapeln nicht, Ostraka je nach Witz nicht: ein Handel mit mehreren waere nie zu erfuellen.
+        for (Offer o : ScribeTrades.everything()) {
+            if (o.give().equals(ScribeTrades.FRAGMENT) || o.give().equals("scribery:ostrakon")) assertEquals(1, o.giveCount(), o.toString());
+        }
+    }
+
+    @Test
     void oneDailyCappedPouchPerFindType() {
         for (String find : ScribeTrades.FINDS) {
             List<Offer> o = ScribeTrades.ALL.stream().filter(x -> x.get().equals(ScribeTrades.pouch(find))).toList();
             assertEquals(1, o.size(), find);
             assertEquals(2, o.get(0).maxUses(), find);
-            assertEquals(3, o.get(0).giveCount(), find);
+            assertEquals(1, o.get(0).giveCount(), find);
         }
     }
 

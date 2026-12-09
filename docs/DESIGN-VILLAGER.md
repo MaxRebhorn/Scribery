@@ -37,7 +37,7 @@ Ein Vanilla-Handel kann nicht erkennen, ob ein Fragment eine Dublette ist. Wuerd
 
 ## Fundbeutel statt "waehle dein Biom"
 Ein Vanilla-Handel hat ein festes Ergebnis, kein Zufalls- oder Auswahlergebnis.
-- 3 Dubletten -> **ein Fundbeutel** (5 Items, je Fundtyp: Sand, Schlamm, Asche, Eis, Scherben). Rechtsklick oeffnet ihn und gibt ein Fragment aus dem Pool dieses Typs, mit dem Schlechtes-Glueck-Schutz (rund 70 % noch fehlende), serverseitig ueber die Spielerdaten.
+- 1 Dublette -> **ein Fundbeutel** (5 Items, je Fundtyp: Sand, Schlamm, Asche, Eis, Scherben). Rechtsklick oeffnet ihn und gibt ein Fragment aus dem Pool dieses Typs, mit dem Schlechtes-Glueck-Schutz (rund 70 % noch fehlende), serverseitig ueber die Spielerdaten.
 - So waehlt der Spieler den Biom-Typ (Wunsch aus DESIGN-FINDS) ohne dynamische Handelsliste. Fuenf Handelsplaetze, einer pro Beutel, pro Beutel Tageslimit 2.
 - Kontrolle gegen Schleife: 3 Dubletten kosten ihn mindestens 3 Funde und bringen 1 Fund zurueck. Der Verkauf einzeln (1 bis 3 Smaragde) darf nie mehr bringen als die Karten/Buecher an Wert haben, daher Tageslimits und Preise unter dem Lexikonpreis.
 
@@ -68,7 +68,7 @@ Ein Vanilla-Handel hat ein festes Ergebnis, kein Zufalls- oder Auswahlergebnis.
 - **Papier:** je Dorfbewohner nach Zufall entweder kauft er Papier (24 gegen 1 Smaragd) oder verkauft es (6 pro Smaragd). Tinte verkauft er nicht. Der Alphabet Primer steht als erstes Angebot.
 - **Handel:** `core/ScribeTrades` (reine Daten, JUnit-getestet), Zahlen in `core/ScribePrices`, Umsetzung in `ScribeTradeEvents`. Vanilla waehlt je Stufe nur zwei zufaellige Eintraege aus der Liste; deshalb steht je Stufe ein einziger Eintrag (`LevelListing`) in der Liste, der alle Angebote der Stufe selbst an die Angebotsliste anhaengt. Tageslimit = `maxUses`.
 - **Dubletten (Entscheidung Max):** Das Archiv speichert das Fragment-Item. Rechtsklick mit einem Fragment legt es ab (Item weg, Eintrag im Archiv, ID in der Liste `stored_fragments` des Spielers); Schleichen + Rechtsklick mit leerer Hand nimmt das zuletzt abgelegte wieder heraus, der Fortschritt bleibt. Was ein Spieler lose bei sich hat, ist damit tauschbar: der Scribe nimmt jedes lose Fragment (kein Zeichen am Item, keine Komponenten). Einzelverkauf ein Preis fuer alle (`ScribePrices.FRAGMENT_SELL`). Risiko: wer ein noch nie abgelegtes Fragment verkauft, verliert es; die Meldung am Archiv weist darauf hin.
-- **Fundbeutel:** fuenf Items `find_pouch_<sand|mud|ashes|ice|shards>`. Rechtsklick gibt ein Fragment aus dem Pool der Fundart; `core/FindLuck`: 70 % der Zuege waehlen ein im Archiv fehlendes Manuskript. Handel: 3 lose Fragmente gegen einen Beutel, Tageslimit 2 je Beutel (Stufe 2).
+- **Fundbeutel:** fuenf Items `find_pouch_<sand|mud|ashes|ice|shards>`. Rechtsklick gibt ein Fragment aus dem Pool der Fundart; `core/FindLuck`: 70 % der Zuege waehlen ein im Archiv fehlendes Manuskript. Handel: 1 loses Fragment gegen einen Beutel (Fragmente und Ostraka stapeln nicht, ein Handel mit mehreren waere nie zu erfuellen), Tageslimit 2 je Beutel (Stufe 2).
 - **Fundkarte (Meister):** zeigt auf die naechste Struktur im Tag `scribery:scribe_map_targets` (Katakomben, Wuesten-Katakomben, Sand- und Schlammhaus). Findet er innerhalb von 100 Chunks keine, fehlt das Angebot. Biom-Karten bleiben offen (keine eigene Suchlogik).
 - **Offen:** Dorfstruktur mit Schreibhaus (V2), Alternativweg fuer Dubletten ohne Schreiber, Preise nach Spielsimulation, Handels-UI zeigt keine Dublettenzahl (nur Tooltip am Item).
 
