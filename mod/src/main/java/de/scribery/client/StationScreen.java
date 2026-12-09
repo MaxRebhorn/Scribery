@@ -370,6 +370,18 @@ public abstract class StationScreen extends Screen {
         drawRemoteCursors(g);
 
         g.pose().popPose();
+        if (!busy()) {
+            net.minecraft.network.chat.Component tip = tooltipAt(mouseCX, mouseCY);
+            if (tip != null) g.renderTooltip(font, tip, mouseX, mouseY);
+        }
+    }
+
+    /** Erklaert, was unter dem Zeiger (Leinwand-Pixel) ist; null, wenn nichts. Wird nur gezeigt, solange nichts laeuft. */
+    protected net.minecraft.network.chat.Component tooltipAt(int cx, int cy) { return null; }
+
+    /** Ist der Punkt (Leinwand-Pixel) in dieser Flaeche? */
+    protected static boolean over(int[] r, int cx, int cy) {
+        return cx >= r[0] && cx < r[0] + r[2] && cy >= r[1] && cy < r[1] + r[3];
     }
 
     private static int hash(int n) {
@@ -539,6 +551,9 @@ public abstract class StationScreen extends Screen {
     protected void drawHintLine(GuiGraphics g, int[] r, String left, String hint) {
         boolean flashing = flashTicks > 0 && !flash.isEmpty();
         String text = flashing ? flash : (busy() ? "" : hint);
+        // Ein dunkler Streifen hinter dem Text, damit er auf dem Holz lesbar bleibt
+        int tw = font.width(text);
+        if (tw > 0) g.fill(r[0] + r[2] - tw - 4, r[1] - 2, r[0] + r[2] + 2, r[1] + 10, 0x99000000);
         // Der Zaehler weicht, wenn der Text rechts die ganze Zeile braucht.
         if (font.width(left) + font.width(text) + 6 <= r[2]) {
             g.drawString(font, left, r[0] + 1, r[1], col("parchment_3"), true);

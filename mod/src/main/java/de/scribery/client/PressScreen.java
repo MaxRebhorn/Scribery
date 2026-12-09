@@ -297,6 +297,18 @@ public class PressScreen extends StationScreen {
         }
     }
 
+    @Override
+    protected net.minecraft.network.chat.Component tooltipAt(int cx, int cy) {
+        String t = null;
+        if (hasCabinet() && over(ui.rect("barrel"), cx, cy)) t = "Ink barrel: " + session.ink() + " left. Click to take the ink roller, then roll it over the type.";
+        else if (hasCabinet() && over(ui.rect("paper_stock"), cx, cy)) t = "Paper: " + session.paperStock() + " sheets. Click to take one, then lay it on the tray.";
+        else if (hasPress() && over(ui.rect("paper_tray"), cx, cy)) t = "Paper tray: lay a sheet here";
+        else if (hasPress() && over(ui.rect("crank"), cx, cy)) t = "Crank: turn it to roll the sheet under the press";
+        else if (hasPress() && over(ui.rect("lever"), cx, cy)) t = "Lever: pull it to press the sheet onto the inked type";
+        else if (hasPress() && over(ui.rect("forme"), cx, cy)) t = "Type form: drag letters here from the case";
+        return t == null ? null : net.minecraft.network.chat.Component.literal(t);
+    }
+
     /** Slot unter dem Cursor, grosszuegig: irgendwo in der Setzform zaehlt der naechste Slot. */
     private int slotNear(double x, double y) {
         if (!hasPress() || !in(ui.rect("forme"), x, y, 3)) return -1;
@@ -658,6 +670,10 @@ public class PressScreen extends StationScreen {
             fill(g, r[0] + r[2] - 8, r[1] + 4, 8, 2, col("wood_4"));
         }
 
+        // Menge als Zahl unten rechts im Fass, wie bei einem Stapel (rot, wenn leer)
+        String inkText = Integer.toString(ink);
+        g.drawString(font, inkText, b[0] + b[2] - font.width(inkText) - 2, b[1] + b[3] - 9, ink > 0 ? col("gui_light") : col("flame_1"), true);
+
         // Papiervorrat: ein Bogen pro Blatt im Vorrat, bis 16; ohne Papier leer
         int[] p = ui.rect("paper_stock");
         int sheets = Math.min(16, session.paperStock());
@@ -675,6 +691,10 @@ public class PressScreen extends StationScreen {
             fill(g, p[0] + 3, ty + 2, p[2] - 10, 1, col("parchment_1"));
             fill(g, p[0] + 3, ty + 5, p[2] - 12, 1, col("parchment_1"));
         }
+
+        String paperText = Integer.toString(session.paperStock());
+        g.drawString(font, paperText, p[0] + p[2] - font.width(paperText) - 1, p[1] + p[3] - 9,
+                session.paperStock() > 0 ? col("gui_light") : col("flame_1"), true);
 
         // Buchstabenbox
         int[] lc = ui.rect("letter_case");

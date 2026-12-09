@@ -41,6 +41,12 @@ final class LecternScreen extends StationScreen {
         g.pose().scale(2f, 2f, 1f);
         drawFragmentPaper(g, words, new int[] { 0, 0, f[2], f[3] }, i -> false);
         g.pose().popPose();
+        // Ein Satz, was man hier sieht und was man damit tut (sonst steht das Pergament allein auf dem Holz)
+        String hint = "The original Greek text. Lay it on a Translator's Desk to translate it.";
+        int hw = font.width(hint);
+        int hy = (ui.canvasH + 2 * f[3]) / 2 + 8;
+        g.fill((ui.canvasW - hw) / 2 - 3, hy - 2, (ui.canvasW + hw) / 2 + 3, hy + 10, 0x99000000);
+        g.drawString(font, hint, (ui.canvasW - hw) / 2, hy, col("gui_light"), true);
         if (bench.lecternPos != null) drawButton(g, takeRect(), TAKE);
     }
 

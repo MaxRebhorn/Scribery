@@ -622,6 +622,13 @@ public class TileScreen extends StationScreen {
                 g.drawString(font, s, r[0] + (r[2] - font.width(s)) / 2, r[1] + 2, 0xFFC9CCD1, false);
             }
         }
+        if (session.isComplete()) {
+            // Fertig: nicht nur ein leeres Blatt zeigen, sondern sagen, was nun ist
+            int[] sh = ui.rect("t_sheet");
+            drawCentered(g, "Translation finished", sh[0], sh[1] + sh[3] / 2 - 14, sh[2], col("rubric"));
+            drawCentered(g, "N: next sheet", sh[0], sh[1] + sh[3] / 2 - 2, sh[2], col("ink_0"));
+            drawCentered(g, "R: write it again", sh[0], sh[1] + sh[3] / 2 + 8, sh[2], col("ink_0"));
+        }
         String sheet = session.isComplete() ? "" : "Sheet " + (session.pageIndex() + 1) + "/" + session.pageCount();
         boolean waiting = !session.isComplete() && !printed();
         drawHintLine(g, ui.rect("t_hint"), sheet, waiting ? "Print this sheet at the press first" : hintText(session.hint()));
@@ -644,6 +651,22 @@ public class TileScreen extends StationScreen {
         g.pose().scale(k, k, 1f);
         g.drawString(font, text, 0, 0, color, false);
         g.pose().popPose();
+    }
+
+    @Override
+    protected net.minecraft.network.chat.Component tooltipAt(int cx, int cy) {
+        String t = null;
+        if (over(ui.rect("t_quill"), cx, cy)) t = "Quill: write the words you placed onto the sheet. Costs ink. Wrong words smudge.";
+        else if (bench.deskPos != null && over(takeRect(), cx, cy)) t = bench.direct ? "Take the manuscript back" : "Take the sheet back";
+        else if (!session.isComplete()) {
+            for (int b = 0; b < BOXES; b++) {
+                if (over(ui.rect("t_box_" + b), cx, cy)) {
+                    t = "Word tiles. Drag one into a gap (costs a wooden word tablet), or click a gap and type the word.";
+                    break;
+                }
+            }
+        }
+        return t == null ? null : net.minecraft.network.chat.Component.literal(t);
     }
 
     /** Der gedruckte lateinische Bogen unter dem Pult. Leer, solange an der Presse nichts gedruckt ist. */
