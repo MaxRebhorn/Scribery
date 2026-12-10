@@ -48,7 +48,7 @@ def main():
 
     no_entry, forms = collections.Counter(), collections.defaultdict(collections.Counter)
     for _ref, w in words:
-        key = "G" + re.fullmatch(r"GG(\d{4})\w?", w["lemma"])[1]
+        key = GL.strong_of(w)
         e = by_key.get(key)
         head = unicodedata.normalize("NFC", e[1]) if e else None
         if head not in heads:

@@ -9,7 +9,7 @@ THEMES = [
     # (kurzname, Titel, Einleitung im Ton von John Koine, Woerter nach Umschrift)
     ("divine", "God and Heaven",
      "Let's start at the top. Greek texts usually do.",
-     "theos patēr pneuma kurios Iēsous Christos Messias uhios logos doxa doxazō hagios hagiazō hagnizō ouranos epouranios "
+     "theos patēr pneuma kurios Iēsous Christos Messias huios logos doxa doxazō hagios hagiazō hagnizō ouranos epouranios "
      "angelos Satanas diabolos daimonion daimonizomai paraklētos theosebēs aiōn aiōnios amēn hōsanna monogenēs amnos arnion "
      "eucharisteō proskuneō proskunētēs eulogeō makarios sōtēr sōtēria sōzō charis latreia"),
     ("light", "Light, Darkness and Truth",
@@ -61,7 +61,7 @@ THEMES = [
     ("body", "The Body",
      "Head, shoulders, knees and, mercifully for the translator, only a few toes.",
      "sōma sarx kephalē ophthalmos ōtarion ōtion stoma cheir daktulos pous skelos pterna brachiōn stēthos kolpos koilia thrix "
-     "osteon ahima opsis ptusma ptuō psuchē pleura"),
+     "osteon haima opsis ptusma ptuō psuchē pleura"),
     ("nature", "Water, Earth and Weather",
      "Rivers, wind, stone and fire. The outdoors, for those who still go there.",
      "hudōr thalassa potamos pēgē phrear cheimarros rheō anemos pneō brontē gē chamai pēlos lithos lithinos lithazō oros "
@@ -84,7 +84,7 @@ THEMES = [
      "aposunagōgos eparatos"),
     ("time", "Numbers and Time",
      "Counting things and waiting for them. Please note that Greek numbers do not get easier past ten.",
-     "heis ehis duo treis tessares pente hex oktō dōdeka dekapente eikosi triakonta tessarakonta pentēkonta hekaton diakosioi "
+     "heis heis duo treis tessares pente hex oktō dōdeka dekapente eikosi triakonta tessarakonta pentēkonta hekaton diakosioi "
      "triakosioi pentakischilioi hebdomos dekatos hektos tetartaios tritos deuteros tris tetramēnos hēmera hōra nux etos eniautos "
      "chronos kairos arti nun ēdē tote palin pantote opsia prōi prōia orthros epaurion chthes proteros prōtos eschatos archē "
      "katabolē hōra"),

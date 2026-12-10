@@ -50,15 +50,37 @@ def pos_of(tag, gloss):
             "C": "conj.", "X": "part.", "R": "pron.", "I": "interj.", "N": "noun"}.get(t.split("-")[0], t.lower())
 
 
+# Fragefuerwoerter, unbestimmte und bezuegliche Fuerwoerter: die Wortart aus dem Woerterbuch fehlt oder ist falsch
+PRONOUNS = {"τίς", "ποῖος", "τις", "ἀλλήλων", "ἑαυτοῦ", "ὅσος", "τοσοῦτος"}
+# Formen, die man nicht unter ihrer Grundform sucht: ein Verweis an ihrer Stelle im Alphabet (Form, Umschrift, Ziel)
+SEE = [("ἡμεῖς", "hēmeis", "ἐγώ (we)"), ("ὑμεῖς", "humeis", "σύ (you)"), ("ὅ", "ho", "ὅς (which, whatever)")]
+
+
+def strong_of(word):
+    """Strong-Nummer, unter der ein Wort ins Lexikon gehoert."""
+    m = re.fullmatch(r"GG(\d{4})\w?", word["lemma"])
+    assert m, word["lemma"]
+    if m.group(1) == "3165":                                    # me, hemeis ... gehoeren zu ego
+        return "G1473"
+    if m.group(1) == "1492" and "LA" in word["morph"]:          # edein "ich wusste" ist oida, nicht "sehen"
+        return "G6063"
+    return "G" + m.group(1)
+
+
+def fix_translit(greek, translit):
+    """Das Woerterbuch schreibt den Hauch bei Doppellauten hinter den ersten Vokal ("ohutos"); richtig ist "houtos"."""
+    if "̔" not in unicodedata.normalize("NFD", greek.split(",")[0])[:4]:
+        return translit
+    return ", ".join(re.sub(r"^([aeiouēō])h", r"h\1", t) for t in translit.split(", "))
+
+
 def load_entries(with_key=False):
     """Alle Eintraege: {buchstabe: [(sortierschluessel, grundform, umschrift, wortart, bedeutung, anzahl)]}."""
     cnt = collections.Counter()
     for f in ("manuscripts.john1.json", "manuscripts.john-rest.json"):
         for p in json.load(open(os.path.join(DATA, f), encoding="utf-8"))["fragments"]:
             for w in p["words"]:
-                m = re.fullmatch(r"GG(\d{4})\w?", w["lemma"])
-                assert m, w["lemma"]
-                cnt["G" + m.group(1)] += 1
+                cnt[strong_of(w)] += 1
     rows = collections.defaultdict(list)
     for line in open(os.path.join(DATA, "src", "tbesg.txt"), encoding="utf-8"):
         c = line.rstrip("\n").split("\t")
@@ -78,9 +100,11 @@ def load_entries(with_key=False):
         # "to perceive: see; know" -> "see; know" (der Teil vor dem Doppelpunkt ist nur eine Oberkategorie)
         gloss = gloss.split(": ", 1)[-1] if ": " in gloss else gloss
         first = norm(lemma)[:1]
+        tr = fix_translit(lemma, tr)
         letter = next((k for k, _, g in LETTERS if g == first), None)
         assert letter, (lemma, first)
-        row = (norm(lemma), lemma, tr, pos_of(tag, gloss), gloss, n)
+        pos = "pron." if unicodedata.normalize("NFC", lemma) in PRONOUNS else pos_of(tag, gloss)
+        row = (norm(lemma), lemma, tr, pos, gloss, n)
         entries[letter].append(row + (key,) if with_key else row)
     assert not missing, missing
     return entries
@@ -128,8 +152,9 @@ def letter_pages(book, entries, keys):
     for k, g, _ in LETTERS:
         if k in keys and entries.get(k):
             book.page(g, k)
-            for e in sorted(entries[k]):
-                book.para(entry_line(e))
+            refs = [(norm(f), f"{f} **{t}**: see {to}") for f, t, to in SEE if norm(f)[:1] == norm(entries[k][0][1])[:1]]
+            for _key, line in sorted([(e[0], entry_line(e)) for e in entries[k]] + refs, key=lambda x: x[0]):
+                book.para(line)
 
 
 def letters_line(keys):

@@ -158,7 +158,7 @@ Carry on.
 
 ἐάν **ean** *cond.* — if
 
-ἑαυτοῦ **heautou** — themself
+ἑαυτοῦ **heautou** *pron.* — themself
 
 ἕβδομος **hebdomos** *adj.* — seventh
 
@@ -192,9 +192,9 @@ Carry on.
 
 εἰρήνη **eirēnē** *f.* — peace
 
-εἰς **eis** *prep.* — toward
+εἷς **heis** *adj.* — one
 
-εἷς **ehis** *adj.* — one
+εἰς **eis** *prep.* — toward
 
 εἰσάγω **eisagō** *v.* — to bring in
 
@@ -388,7 +388,7 @@ Carry on.
 
 εὐλογέω **eulogeō** *v.* — to praise/bless
 
-εὑρίσκω **ehuriskō** *v.* — to find/meet
+εὑρίσκω **heuriskō** *v.* — to find/meet
 
 εὐχαριστέω **eucharisteō** *v.* — to thank
 

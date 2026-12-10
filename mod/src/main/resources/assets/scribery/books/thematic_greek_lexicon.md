@@ -47,7 +47,7 @@ That's the problem.
 
 This book solves it. Instead of the alphabet, the words are sorted by what they're about. Light and darkness. Food. Family. Walking about. You know, the usual.
 
-Every one of the 1005 words in this book appears here exactly once. Not twice. I'm not made of ink.
+Every one of the 1004 words in this book appears here exactly once. Not twice. I'm not made of ink.
 
 If you can't find a word in the theme where you expect it, try another. Greek words have a habit of wandering.
 
@@ -108,6 +108,8 @@ Happy browsing.
 
 ὡσαννά **hōsanna** *interj.* — Hosanna
 
+υἱός **huios** *m.* — son
+
 Ἰησοῦς **Iēsous** *name* — Jesus
 
 κύριος **kurios** *m.* — God
@@ -147,8 +149,6 @@ Happy browsing.
 θεός **theos** *m.* — God
 
 θεοσεβής **theosebēs** *adj.* — godly
-
-υἱός **uhios** *m.* — son
 
 
 ## Page 3 — Light, Darkness and Truth {#light}
@@ -862,13 +862,13 @@ Happy browsing.
 
 *Head, shoulders, knees and, mercifully for the translator, only a few toes.*
 
-αἷμα **ahima** *n.* — blood
-
 βραχίων **brachiōn** *m.* — arm
 
 χείρ **cheir** *f.* — hand
 
 δάκτυλος **daktulos** *m.* — finger
+
+αἷμα **haima** *n.* — blood
 
 κεφαλή **kephalē** *f.* — head
 
@@ -1283,8 +1283,6 @@ Happy browsing.
 
 ἤδη **ēdē** *adv.* — already
 
-εἷς **ehis** *adj.* — one
-
 εἴκοσι **eikosi** *adj.* — twenty
 
 ἐνιαυτός **eniautos** *m.* — year
@@ -1296,6 +1294,8 @@ Happy browsing.
 ἔτος **etos** *n.* — year
 
 ἕβδομος **hebdomos** *adj.* — seventh
+
+εἷς **heis** *adj.* — one
 
 ἑκατόν **hekaton** *adj.* — hundred
 
@@ -1626,8 +1626,6 @@ Happy browsing.
 
 ἔχω **echō** *v.* — to have/be
 
-εὑρίσκω **ehuriskō** *v.* — to find/meet
-
 εἰμί **eimi** *v.* — to be
 
 εἶναι **einai** *v.* — to exist
@@ -1683,6 +1681,8 @@ Happy browsing.
 ἁρπάζω **harpazō** *v.* — to seize
 
 ἑτοιμάζω **hetoimazō** *v.* — to make ready
+
+εὑρίσκω **heuriskō** *v.* — to find/meet
 
 ὑστερέω **hustereō** *v.* — to lack
 
@@ -1942,7 +1942,7 @@ Happy browsing.
 
 ἀλλαχόθεν **allachothen** *adv.* — from elsewhere
 
-ἀλλήλων **allēlōn** *conj.* — one another
+ἀλλήλων **allēlōn** *pron.* — one another
 
 ἄν **an** *cond.* — if
 
@@ -2018,7 +2018,7 @@ Happy browsing.
 
 γάρ **gar** *conj.* — for
 
-ἑαυτοῦ **heautou** — themself
+ἑαυτοῦ **heautou** *pron.* — themself
 
 ἕως **heōs** *prep.* — until
 
@@ -2042,7 +2042,7 @@ Happy browsing.
 
 ὅς **hos, hē** *pron.* — which
 
-ὅσος **hosos** — just as/how much
+ὅσος **hosos** *pron.* — just as/how much
 
 ὥσπερ **hōsper** *conj.* — just as
 
@@ -2055,6 +2055,10 @@ Happy browsing.
 ὅτε **hote** *conj.* — when
 
 ὅτι **hoti** *conj.* — that
+
+οὕτως **houtō, houtōs** *adv.* — thus(-ly)
+
+οὗτος **houtos** *pron.* — this/he/she/it
 
 ὑπέρ **huper** *prep.* — above/for
 
@@ -2084,8 +2088,6 @@ Happy browsing.
 
 μᾶλλον **mallon** *adv.* — more
 
-μέ **me** *pron.* — me
-
 μή **mē** *part.* — not
 
 μηδέ **mēde** *part.* — nor
@@ -2101,10 +2103,6 @@ Happy browsing.
 μεταξύ **metaxu** *prep.* — between/meanwhile
 
 μήτι **mēti** *part.* — surely not
-
-οὕτως **ohutō, ohutōs** *adv.* — thus(-ly)
-
-οὗτος **ohutos** *pron.* — this/he/she/it
 
 ὄντως **ontōs** *adv.* — really
 
@@ -2132,7 +2130,7 @@ Happy browsing.
 
 πλησίον **plēsion** *adv.* — near/neighbor
 
-ποῖος **poios** *interj.* — what?
+ποῖος **poios** *pron.* — what?
 
 πολλάκις **pollakis** *adv.* — often
 
@@ -2168,13 +2166,13 @@ Happy browsing.
 
 τε **te** *conj.* — and/both
 
-τίς **tis** *interj.* — which?
+τίς **tis** *pron.* — which?
 
-τις **tis** *part.* — one
+τις **tis** *pron.* — one
 
 τοιοῦτος **toioutos** *pron.* — such as this
 
-τοσοῦτος **tosoutos** — so great
+τοσοῦτος **tosoutos** *pron.* — so great
 
 
 ## Page 23 — What to Read Next

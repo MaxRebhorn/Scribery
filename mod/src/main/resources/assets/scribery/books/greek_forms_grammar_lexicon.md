@@ -31,7 +31,7 @@ That's because it's wearing a disguise. Greek words change their endings, and so
 
 This book tells you which word is hiding under which ending, and what that ending is doing.
 
-497 words turn up in more than one form in this collection. Together they come to 2376 different forms. I've listed every single one. Yes, I counted.
+496 words turn up in more than one form in this collection. Together they come to 2376 different forms. I've listed every single one. Yes, I counted.
 
 For each word you get the dictionary form, its sounds in Latin letters, what kind of word it is and what it means. After that come all its forms, each with a little label.
 
@@ -104,7 +104,7 @@ Mostly.
 
 ἀδελφός **adelphos** *m.* — brother: ἀδελφοὶ nom pl m · ἀδελφός nom sg m · ἀδελφὸς nom sg m · ἀδελφοῦ gen sg m · ἀδελφούς acc pl m · ἀδελφοὺς acc pl m · ἀδελφὸν acc sg m
 
-αἷμα **ahima** *n.* — blood: αἷμά nom sg n · αἷμα nom sg n / acc sg n · αἱμάτων gen pl n
+αἷμα **haima** *n.* — blood: αἷμά nom sg n · αἷμα nom sg n / acc sg n · αἱμάτων gen pl n
 
 αἴρω **airō** *v.* — to take up: αἴρεις pres act ind 2sg · αἴρει pres act ind 3sg · αἴρων pres act ptc nom sg m · ἀρῶ fut act ind 1sg · ἀροῦσιν fut act ind 3pl · ἦραν aor act ind 3pl · ἦρεν aor act ind 3sg · ἄρῃς aor act subj 2sg · ἀρθῶσιν aor pass subj 3pl · ἄρῃ aor act subj 3sg · ἄρατε aor act imp 2pl · ἆρον aor act imp 2sg · ἆραι aor act inf · ἠρμένον perf pass ptc acc sg m
 
@@ -128,7 +128,7 @@ Mostly.
 
 ἀλλά **alla** *conj.* — but: ἀλλὰ · ἀλλ᾽
 
-ἀλλήλων **allēlōn** *conj.* — one another: ἀλλήλων gen pl m · ἀλλήλοις dat pl m · ἀλλήλους acc pl m
+ἀλλήλων **allēlōn** *pron.* — one another: ἀλλήλων gen pl m · ἀλλήλοις dat pl m · ἀλλήλους acc pl m
 
 ἄλλος **allos** *adj.* — another: ἄλλοι nom pl m · ἄλλα nom pl n / acc pl n · ἄλλος nom sg m · ἄλλο nom sg n · ἄλλου gen sg m · ἄλλους acc pl m · ἄλλον acc sg m
 
@@ -344,19 +344,19 @@ Mostly.
 
 ἐάν **ean** *cond.* — if: ἐάν · ἐὰν · Ἐὰν
 
-ἑαυτοῦ **heautou** — themself: ἑαυτῶν 2 gen pl m · ἑαυτοῦ 3 gen sg m / 3 gen sg n · ἑαυτοῖς 2 dat pl m / 3 dat pl m · ἑαυτῷ 3 dat sg m · ἑαυτούς 3 acc pl m · ἑαυτόν 3 acc sg m · ἑαυτὸν 3 acc sg m
+ἑαυτοῦ **heautou** *pron.* — themself: ἑαυτῶν 2 gen pl m · ἑαυτοῦ 3 gen sg m / 3 gen sg n · ἑαυτοῖς 2 dat pl m / 3 dat pl m · ἑαυτῷ 3 dat sg m · ἑαυτούς 3 acc pl m · ἑαυτόν 3 acc sg m · ἑαυτὸν 3 acc sg m
 
 Ἑβραϊστί **Hebraisti** *adv.* — Hebrew: Ἑβραϊστί · Ἑβραϊστὶ
 
 ἐγείρω **egeirō** *v.* — to arise: ἐγείρει pres act ind 3sg · ἐγείρεται pres pass ind 3sg · ἐγείρεσθε pres m/p imp 2pl · ἔγειρε pres act imp 2sg · ἐγερῶ fut act ind 1sg · ἐγερεῖς fut act ind 2sg · ἠγέρθη aor pass ind 3sg · ἤγειρεν aor act ind 3sg · ἐγερθεὶς aor pass ptc nom sg m
 
-ἐγώ **egō** *pron.* — I/we: ἐμά · ἐμή · ἐμοὶ 1 dat sg · ἐμοῖς · ἐμοῦ · ἐμόν · ἐμὰ · ἐμὰς · ἐμὴ · ἐμὴν · ἐμὸν · ἐμὸς · ἐμῇ · ἐμῶν · ἐμῷ · κἀγὼ 1 nom sg · ἐγώ 1 nom sg · ἐγὼ 1 nom sg · Ἐγώ 1 nom sg · Ἐγὼ 1 nom sg · ἐμαυτοῦ 1 gen sg m · κἀμοὶ 1 dat sg · ἐμοί 1 dat sg · κἀμὲ 1 acc sg · ἐμέ 1 acc sg · ἐμὲ 1 acc sg · ἐμαυτόν 1 acc sg m
+ἐγώ **egō** *pron.* — I/we: ἐμά · ἐμή · ἐμοὶ 1 dat sg · ἐμοῖς · ἐμοῦ · ἐμόν · ἐμὰ · ἐμὰς · ἐμὴ · ἐμὴν · ἐμὸν · ἐμὸς · ἐμῇ · ἐμῶν · ἐμῷ · ἡμεῖς 1 nom pl · κἀγὼ 1 nom sg · ἐγώ 1 nom sg · ἐγὼ 1 nom sg · Ἐγώ 1 nom sg · Ἐγὼ 1 nom sg · ἡμῶν 1 gen pl · μου 1 gen sg · μού 1 gen sg · ἐμαυτοῦ 1 gen sg m · ἡμῖν 1 dat pl · κἀμοὶ 1 dat sg · μοι 1 dat sg · ἐμοί 1 dat sg · ἡμᾶς 1 acc pl · κἀμὲ 1 acc sg · μέ 1 acc sg · με 1 acc sg · ἐμέ 1 acc sg · ἐμὲ 1 acc sg · ἐμαυτόν 1 acc sg m
 
 ἔθνος **ethnos** *n.* — Gentiles: ἔθνος nom sg n / acc sg n · ἔθνους gen sg n
 
 εἰ **ei** *cond.* — if: Εἰ · εἰ
 
-εἴδω **eidō** *v.* — see: εἶδον 2aor act ind 1sg / 2aor act ind 3pl · εἶδόν 2aor act ind 1sg · εἴδετε 2aor act ind 2pl · εἶδαν 2aor act ind 3pl · Εἶδεν 2aor act ind 3sg · εἶδεν 2aor act ind 3sg · ἴδωμεν 2aor act subj 1pl · ἴδω 2aor act subj 1sg · ἴδητε 2aor act subj 2pl · ἴδῃς 2aor act subj 2sg · ἴδωσιν 2aor act subj 3pl · ἴδῃ 2aor act subj 3sg · ἴδετε 2aor act imp 2pl · ἴδε 2aor act imp 2sg · ἰδόντες 2aor act ptc nom pl m · ἰδοῦσα 2aor act ptc nom sg f · ἰδὼν 2aor act ptc nom sg m · ἰδεῖν 2aor act inf · ᾔδειν 2plup act ind 1sg · ᾔδειτε 2plup act ind 2pl · ᾔδεις 2plup act ind 2sg · ᾔδεισαν 2plup act ind 3pl · ἤιδει 2plup act ind 3sg · ᾔδει 2plup act ind 3sg
+εἴδω **eidō** *v.* — see: εἶδον 2aor act ind 1sg / 2aor act ind 3pl · εἶδόν 2aor act ind 1sg · εἴδετε 2aor act ind 2pl · εἶδαν 2aor act ind 3pl · Εἶδεν 2aor act ind 3sg · εἶδεν 2aor act ind 3sg · ἴδωμεν 2aor act subj 1pl · ἴδω 2aor act subj 1sg · ἴδητε 2aor act subj 2pl · ἴδῃς 2aor act subj 2sg · ἴδωσιν 2aor act subj 3pl · ἴδῃ 2aor act subj 3sg · ἴδετε 2aor act imp 2pl · ἴδε 2aor act imp 2sg · ἰδόντες 2aor act ptc nom pl m · ἰδοῦσα 2aor act ptc nom sg f · ἰδὼν 2aor act ptc nom sg m · ἰδεῖν 2aor act inf
 
 εἰμί **eimi** *v.* — to be: ἐσμεν pres act ind 1pl · ἐσμὲν pres act ind 1pl · εἰμί pres act ind 1sg · εἰμι pres act ind 1sg · εἰμὶ pres act ind 1sg · ἐστέ pres act ind 2pl · ἐστε pres act ind 2pl · ἐστὲ pres act ind 2pl · εἶ pres act ind 2sg · εἰσίν pres act ind 3pl · εἰσιν pres act ind 3pl · εἰσὶν pres act ind 3pl · ἐστίν pres act ind 3sg · ἐστιν pres act ind 3sg · ἐστὶν pres act ind 3sg · ἔστιν pres act ind 3sg · Ἔστιν pres act ind 3sg · ὦ pres act subj 1sg · ἦτε pres act subj 2pl / impf act ind 2pl · ὦσιν pres act subj 3pl · ᾖ pres act subj 3sg · εἴη pres act opt 3sg · ὄντα pres act ptc acc sg m · ὄντων pres act ptc gen pl m · Οὔσης pres act ptc gen sg f · οὔσης pres act ptc gen sg f · ὄντος pres act ptc gen sg m · ὄντες pres act ptc nom pl m · οὖσα pres act ptc nom sg f · ὢν pres act ptc nom sg m · ὤν pres act ptc nom sg m · ἤμην impf mid ind 1sg · ἦς impf act ind 2sg · ἦσαν impf act ind 3pl · Ἦσαν impf act ind 3pl · ἦν impf act ind 3sg · Ἦν impf act ind 3sg · ἔσομαι fut dep ind 1sg · ἔσεσθε fut dep ind 2pl · ἔσονται fut dep ind 3pl · ἔσται fut dep ind 3sg
 
@@ -364,7 +364,7 @@ Mostly.
 
 εἰρήνη **eirēnē** *f.* — peace: εἰρήνη nom sg f · Εἰρήνην acc sg f · εἰρήνην acc sg f
 
-εἷς **ehis** *adj.* — one: μία nom sg f · Εἷς nom sg m · εἷς nom sg m · ἓν nom sg n / acc sg n · ἕν nom sg n / acc sg n · μιᾷ dat sg f · ἕνα acc sg m
+εἷς **heis** *adj.* — one: μία nom sg f · Εἷς nom sg m · εἷς nom sg m · ἓν nom sg n / acc sg n · ἕν nom sg n / acc sg n · μιᾷ dat sg f · ἕνα acc sg m
 
 εἰσέρχομαι **eiserchomai** *v.* — to enter: εἰσερχόμενος pres dep ptc nom sg m · εἰσελεύσεται fut dep ind 3sg · εἰσῆλθον 2aor act ind 3pl · Εἰσῆλθεν 2aor act ind 3sg · εἰσῆλθεν 2aor act ind 3sg · εἰσέλθῃ 2aor act subj 3sg · εἰσελθεῖν 2aor act inf · εἰσεληλύθατε 2perf act ind 2pl
 
@@ -446,7 +446,7 @@ Mostly.
 
 εὐθέως **eutheōs** *adv.* — immediately: εὐθέως · εὐθύς · εὐθὺς
 
-εὑρίσκω **ehuriskō** *v.* — to find/meet: εὑρίσκω pres act ind 1sg · Εὑρίσκει pres act ind 3sg · εὑρίσκει pres act ind 3sg · εὑρήσομεν fut act ind 1pl · εὑρήσετέ fut act ind 2pl · εὑρήσετε fut act ind 2pl · εὑρήσει fut act ind 3sg · εὗρεν 2aor act ind 3sg · εὑρόντες 2aor act ptc nom pl m · Εὑρὼν 2aor act ptc nom sg m · εὑρὼν 2aor act ptc nom sg m · εὑρήκαμεν perf act ind 1pl
+εὑρίσκω **heuriskō** *v.* — to find/meet: εὑρίσκω pres act ind 1sg · Εὑρίσκει pres act ind 3sg · εὑρίσκει pres act ind 3sg · εὑρήσομεν fut act ind 1pl · εὑρήσετέ fut act ind 2pl · εὑρήσετε fut act ind 2pl · εὑρήσει fut act ind 3sg · εὗρεν 2aor act ind 3sg · εὑρόντες 2aor act ptc nom pl m · Εὑρὼν 2aor act ptc nom sg m · εὑρὼν 2aor act ptc nom sg m · εὑρήκαμεν perf act ind 1pl
 
 εὐχαριστέω **eucharisteō** *v.* — to thank: εὐχαριστῶ pres act ind 1sg · εὐχαριστήσαντος aor act ptc gen sg m · εὐχαριστήσας aor act ptc nom sg m
 
@@ -695,8 +695,6 @@ Mostly.
 
 μαρτυρία **marturia** *f.* — testimony: μαρτυρία nom sg f · μαρτυρίαν acc sg f
 
-μέ **me** *pron.* — me: ἡμεῖς 1 nom pl · ἡμῶν 1 gen pl · μου 1 gen sg · μού 1 gen sg · ἡμῖν 1 dat pl · μοι 1 dat sg · ἡμᾶς 1 acc pl · μέ 1 acc sg · με 1 acc sg
-
 μέγας **megas** *adj.* — great: μεγάλη nom sg f · μείζων nom sg m · μεῖζόν nom sg n · μεγάλων gen pl m · μεγάλου gen sg m · μεγάλῃ dat sg f · μείζονα acc pl n / acc sg f · μείζω acc pl n / acc sg f
 
 μέλλω **mellō** *v.* — to ensue: μέλλεις pres act ind 2sg · μέλλουσιν pres act ind 3pl · μέλλει pres act ind 3sg · μέλλων pres act ptc nom sg m · ἔμελλον impf act ind 3pl · ἔμελλεν impf act ind 3sg · ἤμελλεν impf act ind 3sg
@@ -775,7 +773,7 @@ Mostly.
 
 ὀθόνιον **othonion** *n.* — bandages: ὀθονίων gen pl n · ὀθονίοις dat pl n · ὀθόνια acc pl n
 
-οἶδα **oida** *v.* — to know: οἴδαμεν pres act ind 1pl / perf act ind 1pl · οἶδα pres act ind 1sg / perf act ind 1sg · οἴδατε pres act ind 2pl / perf act ind 2pl · οἶδας pres act ind 2sg / perf act ind 2sg · εἰδέναι pres act inf · οἴδασιν perf act ind 3pl · οἶδεν perf act ind 3sg · εἰδότες perf act ptc nom pl m · Εἰδὼς perf act ptc nom sg m · εἰδὼς perf act ptc nom sg m
+οἶδα **oida** *v.* — to know: οἴδαμεν pres act ind 1pl / perf act ind 1pl · οἶδα pres act ind 1sg / perf act ind 1sg · οἴδατε pres act ind 2pl / perf act ind 2pl · οἶδας pres act ind 2sg / perf act ind 2sg · εἰδέναι pres act inf · οἴδασιν perf act ind 3pl · οἶδεν perf act ind 3sg · εἰδότες perf act ptc nom pl m · Εἰδὼς perf act ptc nom sg m · εἰδὼς perf act ptc nom sg m · ᾔδειν 2plup act ind 1sg · ᾔδειτε 2plup act ind 2pl · ᾔδεις 2plup act ind 2sg · ᾔδεισαν 2plup act ind 3pl · ἤιδει 2plup act ind 3sg · ᾔδει 2plup act ind 3sg
 
 οἰκία **oikia** *f.* — home: οἰκία nom sg f · οἰκίᾳ dat sg f
 
@@ -799,7 +797,7 @@ Mostly.
 
 ὅς **hos, hē** *pron.* — which: οἳ nom pl m · ἃ nom pl n / acc pl n · ὃς nom sg m · ὃ nom sg n / acc sg n · ὅ nom sg n / acc sg n · ὧν gen pl m / gen pl n · ἧς gen sg f · οὗ gen sg m / gen sg n · ᾗ dat sg f · ᾧ dat sg m / dat sg n · οὓς acc pl m · ἣν acc sg f · ὃν acc sg m
 
-ὅσος **hosos** — just as/how much: ὅσοι nom pl m · ὅσα acc pl n · ὅσον acc sg n
+ὅσος **hosos** *pron.* — just as/how much: ὅσοι nom pl m · ὅσα acc pl n · ὅσον acc sg n
 
 ὅστις **hostis, hētis** *pron.* — who/which: ἅτινα nom pl n · ὅστις nom sg m · ὅτου gen sg n
 
@@ -815,7 +813,7 @@ Mostly.
 
 οὐρανός **ouranos** *m.* — heaven: οὐρανοῦ gen sg m · οὐρανὸν acc sg m
 
-οὗτος **ohutos** *pron.* — this/he/she/it: οὗτοι nom pl m · ταῦτα nom pl n / acc pl n · αὕτη nom sg f · οὗτος nom sg m · οὗτός nom sg m · τοῦτο nom sg n / acc sg n · τοῦτό nom sg n / acc sg n · τούτων gen pl m / gen pl n · ταύτης gen sg f · τούτου gen sg m / gen sg n · ταύταις dat pl f · τούτῳ dat sg m / dat sg n · τούτους acc pl m · Ταῦτα acc pl n · Ταύτην acc sg f · ταύτην acc sg f · τοῦτον acc sg m · Τοῦτο acc sg n
+οὗτος **houtos** *pron.* — this/he/she/it: οὗτοι nom pl m · ταῦτα nom pl n / acc pl n · αὕτη nom sg f · οὗτος nom sg m · οὗτός nom sg m · τοῦτο nom sg n / acc sg n · τοῦτό nom sg n / acc sg n · τούτων gen pl m / gen pl n · ταύτης gen sg f · τούτου gen sg m / gen sg n · ταύταις dat pl f · τούτῳ dat sg m / dat sg n · τούτους acc pl m · Ταῦτα acc pl n · Ταύτην acc sg f · ταύτην acc sg f · τοῦτον acc sg m · Τοῦτο acc sg n
 
 οὐχί **ouchi** *part.* — not!: οὐχί nom · οὐχὶ nom
 
@@ -912,7 +910,7 @@ Mostly.
 
 ποιμήν **poimēn** *m.* — shepherd: ποιμήν nom sg m · ποιμὴν nom sg m
 
-ποῖος **poios** *interj.* — what?: ποίῳ dat sg m · ποῖον acc sg n
+ποῖος **poios** *pron.* — what?: ποίῳ dat sg m · ποῖον acc sg n
 
 πόλις **polis** *f.* — city: πόλεως gen sg f · πόλιν acc sg f
 
@@ -1029,15 +1027,15 @@ Mostly.
 
 τιμάω **timaō** *v.* — to honor: τιμῶ pres act ind 1sg · τιμῶσιν pres act ind 3pl / pres act subj 3pl · τιμᾷ pres act ind 3sg · τιμῶν pres act ptc nom sg m · τιμήσει fut act ind 3sg
 
-τίς **tis** *interj.* — which?: τίνες nom pl m · τίνα nom pl n / acc sg f / acc sg m · τίς nom sg m · τί nom sg n / acc sg n · τίνος gen sg m · τίνι dat sg m · τίνας acc pl m
+τίς **tis** *pron.* — which?: τίνες nom pl m · τίνα nom pl n / acc sg f / acc sg m · τίς nom sg m · τί nom sg n / acc sg n · τίνος gen sg m · τίνι dat sg m · τίνας acc pl m
 
-τις **tis** *part.* — one: τινές nom pl m · τινες nom pl m · τινὲς nom pl m · τίς nom sg m · τις nom sg m · τι nom sg n / acc sg n · τινων gen pl m · τινα acc sg m
+τις **tis** *pron.* — one: τινές nom pl m · τινες nom pl m · τινὲς nom pl m · τίς nom sg m · τις nom sg m · τι nom sg n / acc sg n · τινων gen pl m · τινα acc sg m
 
 τοιοῦτος **toioutos** *pron.* — such as this: τοιαύτας acc pl f · τοιούτους acc pl m · τοιαῦτα acc pl n
 
 τόπος **topos** *m.* — place: τόπος nom sg m · τόπου gen sg m · τόπῳ dat sg m · τόπον acc sg m
 
-τοσοῦτος **tosoutos** — so great: τοσούτων gen pl m · τοσούτῳ dat sg m · τοσούτους acc pl m · Τοσαῦτα acc pl n
+τοσοῦτος **tosoutos** *pron.* — so great: τοσούτων gen pl m · τοσούτῳ dat sg m · τοσούτους acc pl m · Τοσαῦτα acc pl n
 
 τότε **tote** *adv.* — then: Τότε · τότε
 
@@ -1058,7 +1056,7 @@ Mostly.
 
 ὕδωρ **hudōr, hudatos** *n.* — water: ὕδατα nom pl n · ὕδωρ nom sg n / acc sg n · ὕδατος gen sg n · ὕδατι dat sg n
 
-υἱός **uhios** *m.* — son: υἱοὶ nom pl m · υἱός nom sg m · υἱὸς nom sg m · υἱοῦ gen sg m · υἱῷ dat sg m · υἱόν acc sg m · υἱὸν acc sg m
+υἱός **huios** *m.* — son: υἱοὶ nom pl m · υἱός nom sg m · υἱὸς nom sg m · υἱοῦ gen sg m · υἱῷ dat sg m · υἱόν acc sg m · υἱὸν acc sg m
 
 ὑπάγω **hupagō** *v.* — to go: ὑπάγω pres act ind 1sg · ὑπάγεις pres act ind 2sg · ὑπάγει pres act ind 3sg · ὑπάγητε pres act subj 2pl · ὕπαγε pres act imp 2sg · ὑπάγειν pres act inf · ὑπῆγον impf act ind 3pl
 

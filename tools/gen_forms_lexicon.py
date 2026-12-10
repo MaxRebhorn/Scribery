@@ -84,8 +84,7 @@ def collect():
         for p in json.load(open(os.path.join(DATA, f), encoding="utf-8"))["fragments"]:
             for w in p["words"]:
                 g = re.sub(r"[·;.,?!·;]+$", "", w["greek"]).strip()
-                m = re.fullmatch(r"GG(\d{4})\w?", w["lemma"])
-                out["G" + m.group(1)][(g, w["morph"])] += 1
+                out[GL.strong_of(w)][(g, w["morph"])] += 1
     return out
 
 

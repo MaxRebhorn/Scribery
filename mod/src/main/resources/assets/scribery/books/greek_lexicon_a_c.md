@@ -81,7 +81,7 @@ Right. Off you go.
 
 αἰγιαλός **aigialos** *m.* — shore
 
-αἷμα **ahima** *n.* — blood
+αἷμα **haima** *n.* — blood
 
 Αἰνών **Ainōn** *noun* — Aenon
 
@@ -123,7 +123,7 @@ Right. Off you go.
 
 ἀλλαχόθεν **allachothen** *adv.* — from elsewhere
 
-ἀλλήλων **allēlōn** *conj.* — one another
+ἀλλήλων **allēlōn** *pron.* — one another
 
 ἅλλομαι **hallomai** *v.* — to spring
 
