@@ -12,8 +12,7 @@ public final class ScribeLines {
             "Ah, a student! One emerald, please.",
             "Hrmm. Ink is not cheap, you know.",
             "Another word? Let's hear it.",
-            "My eyes are tired, but go on.",
-            "Show me the emerald first.");
+            "My eyes are tired, but go on.");
 
     /** Anfang der Antwort; dahinter folgen die Bedeutungen. */
     public static final List<String> OPENERS = List.of(
@@ -24,12 +23,12 @@ public final class ScribeLines {
             "Hrmm, %s... yes! It means ",
             "%s! A fine word. It means ");
 
-    /** Er kennt das Wort nicht (der Smaragd bleibt liegen). */
+    /** Er kennt das Wort nicht. */
     public static final List<String> UNKNOWN = List.of(
             "Hrmm. I never heard that one.",
             "That is not in any of my scrolls.",
             "Hmm. Are you making words up?",
-            "No idea. Keep your emerald.",
+            "No idea, I am afraid.",
             "I have copied many pages, but never that.",
             "Hrmm? That is not Greek to me.");
 
@@ -39,7 +38,7 @@ public final class ScribeLines {
             "Your spelling... did you mean %s?",
             "Close! Is it %s you want?",
             "A slip of the pen? Try %s.",
-            "I think you mean %s. Ask me again.");
+            "I think you mean %s.");
 
     private ScribeLines() {}
 }

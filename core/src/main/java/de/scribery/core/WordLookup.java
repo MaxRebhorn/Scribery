@@ -29,6 +29,8 @@ public final class WordLookup {
         final Map<String, String> shown = new LinkedHashMap<>();
         final Map<String, Integer> count = new LinkedHashMap<>();
         int total;
+        /** Kam die Form auch klein vor? Sonst ist es ein Name und bleibt gross. */
+        boolean lower;
 
         Form(String greek) {
             this.greek = greek;
@@ -59,6 +61,8 @@ public final class WordLookup {
         if (latin.isEmpty() || meanings.isEmpty()) return null;
         Form f = byKey.computeIfAbsent(plain(latin), k -> new LinkedHashMap<>()).computeIfAbsent(form, Form::new);
         f.total++;
+        int first = greek.codePoints().filter(Character::isLetter).findFirst().orElse(0);
+        f.lower |= Character.isLowerCase(first);
         for (String m : meanings) {
             String k = m.strip().toLowerCase(Locale.ROOT);
             if (k.isEmpty()) continue;
@@ -99,14 +103,25 @@ public final class WordLookup {
             String name = NAMES.get(k);
             if (name != null && !out.contains(name)) out.add(name);
         }
-        return new Entry(f.greek, List.copyOf(out));
+        return new Entry(f.lower ? f.greek : capital(f.greek), List.copyOf(out));
     }
 
-    /** Ohne Satzzeichen, klein, Gravis wie Akut: so zaehlt dieselbe Form nur einmal. */
+    private static String capital(String s) {
+        return s.substring(0, 1).toUpperCase(Locale.ROOT) + s.substring(1);
+    }
+
+    /** Ohne Satzzeichen, klein, ohne den zweiten Akzent vor angehaengten Woertchen (pneuma mou), Gravis wie Akut: so zaehlt dieselbe Form nur einmal. */
     static String clean(String greek) {
-        String nfd = Normalizer.normalize(greek, Normalizer.Form.NFD).replace('̀', '́');
-        String s = Normalizer.normalize(nfd, Normalizer.Form.NFC).toLowerCase(Locale.ROOT);
-        return s.replaceAll("[^\\p{L}\\p{M}]", "");
+        String nfd = Normalizer.normalize(greek, Normalizer.Form.NFD).replace('̀', '́').toLowerCase(Locale.ROOT);
+        StringBuilder sb = new StringBuilder();
+        boolean accented = false;
+        for (int i = 0; i < nfd.length(); i++) {
+            char c = nfd.charAt(i);
+            if (c == '́' && accented) continue;
+            accented |= c == '́' || c == '͂';
+            sb.append(c);
+        }
+        return Normalizer.normalize(sb, Normalizer.Form.NFC).replaceAll("[^\\p{L}\\p{M}]", "");
     }
 
     /** Suchschluessel: klein, ohne Zeichen; y wie u; Nasal vor Kehllaut (gg) wie ng. */

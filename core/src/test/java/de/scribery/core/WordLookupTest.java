@@ -66,4 +66,13 @@ class WordLookupTest {
         assertNull(w.suggest("pxtxen"));
         assertNull(w.suggest("po"));
     }
+
+    @Test
+    void namesStayCapitalAndASecondAccentDoesNotMakeANewWord() {
+        WordLookup w = lookup();
+        w.addText("πνεῦμα", List.of("spirit"));
+        w.addText("πνεῦμά", List.of("spirit"));
+        assertEquals(1, w.find("pneuma").size());
+        assertEquals("Πέτρος", w.find("petros").get(0).greek());
+    }
 }
