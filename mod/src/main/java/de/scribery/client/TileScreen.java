@@ -499,6 +499,7 @@ public class TileScreen extends StationScreen {
         if (slot >= 0 && session.isRevealed(slot) && !session.isDone(slot)
                 && y >= cellY(slot) + ui.slotDy && y < cellY(slot) + ui.slotDy + ui.tileH + 2) {
             typingSlot = slot;
+            if (session.smudged(slot) != null) session.setTyped(slot, ""); // Klick wischt das Verschmierte weg
         }
     }
 

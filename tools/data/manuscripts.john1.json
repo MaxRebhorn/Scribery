@@ -30,7 +30,9 @@
      "gloss": {
       "ok": [
        "in",
-       "in the"
+       "in the",
+       "on",
+       "among"
       ],
       "wrong": [
        "of",
@@ -187,7 +189,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "with"
+       "with",
+       "to"
       ],
       "wrong": [
        "to",
@@ -398,7 +401,9 @@
      "gloss": {
       "ok": [
        "in",
-       "in the"
+       "in the",
+       "on",
+       "among"
       ],
       "wrong": [
        "with",
@@ -432,7 +437,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "with"
+       "with",
+       "to"
       ],
       "wrong": [
        "without",
@@ -518,7 +524,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "through"
+       "through",
+       "because of"
       ],
       "wrong": [
        "in",
@@ -643,7 +650,8 @@
      "morph": "CONJ-N",
      "gloss": {
       "ok": [
-       "not even"
+       "not even",
+       "nor"
       ],
       "wrong": [
        "because",
@@ -731,7 +739,9 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "in"
+       "in",
+       "on",
+       "among"
       ],
       "wrong": [
        "through",
@@ -1008,7 +1018,9 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "in"
+       "in",
+       "on",
+       "among"
       ],
       "wrong": [
        "after",
@@ -1144,7 +1156,8 @@
      "morph": "PRT-N",
      "gloss": {
       "ok": [
-       "not"
+       "not",
+       "no"
       ],
       "wrong": [
        "as",
@@ -1217,7 +1230,8 @@
      "morph": "N-NSM",
      "gloss": {
       "ok": [
-       "a man"
+       "a man",
+       "a human"
       ],
       "wrong": [
        "of man",
@@ -1251,7 +1265,9 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "from"
+       "from",
+       "with",
+       "beside"
       ],
       "wrong": [
        "through",
@@ -1390,7 +1406,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "as"
+       "as",
+       "toward"
       ],
       "wrong": [
        "from",
@@ -1407,7 +1424,8 @@
      "morph": "N-ASF",
      "gloss": {
       "ok": [
-       "a witness"
+       "a witness",
+       "testimony"
       ],
       "wrong": [
        "witness",
@@ -1424,7 +1442,9 @@
      "morph": "CONJ",
      "gloss": {
       "ok": [
-       "that"
+       "that",
+       "in order that",
+       "to"
       ],
       "wrong": [
        "but",
@@ -1459,7 +1479,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "concerning"
+       "concerning",
+       "about"
       ],
       "wrong": [
        "for",
@@ -1510,7 +1531,9 @@
      "morph": "CONJ",
      "gloss": {
       "ok": [
-       "that"
+       "that",
+       "in order that",
+       "to"
       ],
       "wrong": [
        "then",
@@ -1561,7 +1584,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "through"
+       "through",
+       "because of"
       ],
       "wrong": [
        "with",
@@ -1613,7 +1637,8 @@
      "morph": "PRT-N",
      "gloss": {
       "ok": [
-       "not"
+       "not",
+       "no"
       ],
       "wrong": [
        "as",
@@ -1717,7 +1742,9 @@
      "morph": "CONJ",
      "gloss": {
       "ok": [
-       "that"
+       "that",
+       "in order that",
+       "to"
       ],
       "wrong": [
        "nor",
@@ -1752,7 +1779,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "concerning"
+       "concerning",
+       "about"
       ],
       "wrong": [
        "of",
@@ -1942,7 +1970,8 @@
      "morph": "A-ASM",
      "gloss": {
       "ok": [
-       "every"
+       "every",
+       "all"
       ],
       "wrong": [
        "one thing",
@@ -1959,7 +1988,8 @@
      "morph": "N-ASM",
      "gloss": {
       "ok": [
-       "man"
+       "man",
+       "a human"
       ],
       "wrong": [
        "of man",
@@ -1993,7 +2023,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "into"
+       "into",
+       "toward"
       ],
       "wrong": [
        "concerning",
@@ -2062,7 +2093,9 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "in"
+       "in",
+       "on",
+       "among"
       ],
       "wrong": [
        "from",
@@ -2183,7 +2216,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "through"
+       "through",
+       "because of"
       ],
       "wrong": [
        "in",
@@ -2305,7 +2339,8 @@
      "morph": "PRT-N",
      "gloss": {
       "ok": [
-       "not"
+       "not",
+       "no"
       ],
       "wrong": [
        "as",
@@ -2357,7 +2392,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "to"
+       "to",
+       "toward"
       ],
       "wrong": [
        "with",
@@ -2496,7 +2532,8 @@
      "morph": "PRT-N",
      "gloss": {
       "ok": [
-       "not"
+       "not",
+       "no"
       ],
       "wrong": [
        "as",
@@ -2565,7 +2602,8 @@
      "morph": "CONJ",
      "gloss": {
       "ok": [
-       "however"
+       "however",
+       "then"
       ],
       "wrong": [
        "nor",
@@ -2752,7 +2790,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "in"
+       "in",
+       "toward"
       ],
       "wrong": [
        "precedence",
@@ -2856,7 +2895,8 @@
      "gloss": {
       "ok": [
        "not",
-       "not born"
+       "not born",
+       "no"
       ],
       "wrong": [
        "as",
@@ -2873,7 +2913,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "of"
+       "of",
+       "out from"
       ],
       "wrong": [
        "to",
@@ -2925,7 +2966,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "of"
+       "of",
+       "out from"
       ],
       "wrong": [
        "concerning",
@@ -2994,7 +3036,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "of"
+       "of",
+       "out from"
       ],
       "wrong": [
        "into",
@@ -3062,7 +3105,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "of"
+       "of",
+       "out from"
       ],
       "wrong": [
        "among",
@@ -3253,7 +3297,9 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "among"
+       "among",
+       "in",
+       "on"
       ],
       "wrong": [
        "concerning",
@@ -3390,7 +3436,8 @@
      "morph": "N-ASF",
      "gloss": {
       "ok": [
-       "a glory"
+       "a glory",
+       "glory"
       ],
       "wrong": [
        "of glory",
@@ -3407,7 +3454,8 @@
      "morph": "PRT",
      "gloss": {
       "ok": [
-       "as"
+       "as",
+       "when"
       ],
       "wrong": [
        "not",
@@ -3441,7 +3489,9 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "from"
+       "from",
+       "with",
+       "beside"
       ],
       "wrong": [
        "among",
@@ -3596,7 +3646,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "concerning"
+       "concerning",
+       "about"
       ],
       "wrong": [
        "into",
@@ -3838,7 +3889,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "precedence"
+       "precedence",
+       "before"
       ],
       "wrong": [
        "after",
@@ -3890,7 +3942,8 @@
      "morph": "CONJ",
      "gloss": {
       "ok": [
-       "because"
+       "because",
+       "that"
       ],
       "wrong": [
        "nor",
@@ -3907,7 +3960,8 @@
      "morph": "A-NSM",
      "gloss": {
       "ok": [
-       "before"
+       "before",
+       "first"
       ],
       "wrong": [
        "only begotten",
@@ -3978,7 +4032,8 @@
      "morph": "CONJ",
      "gloss": {
       "ok": [
-       "for"
+       "for",
+       "that"
       ],
       "wrong": [
        "that",
@@ -3995,7 +4050,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "from"
+       "from",
+       "out from"
       ],
       "wrong": [
        "through",
@@ -4114,7 +4170,8 @@
      "morph": "CONJ",
      "gloss": {
       "ok": [
-       "then"
+       "then",
+       "and"
       ],
       "wrong": [
        "not even",
@@ -4200,7 +4257,8 @@
      "morph": "CONJ",
      "gloss": {
       "ok": [
-       "for"
+       "for",
+       "that"
       ],
       "wrong": [
        "and",
@@ -4251,7 +4309,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "through"
+       "through",
+       "because of"
       ],
       "wrong": [
        "among",
@@ -4387,7 +4446,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "through"
+       "through",
+       "because of"
       ],
       "wrong": [
        "for",
@@ -4494,7 +4554,8 @@
      "gloss": {
       "ok": [
        "no one",
-       "no"
+       "no",
+       "none"
       ],
       "wrong": [
        "only begotten",
@@ -4528,7 +4589,8 @@
      "morph": "ADV",
      "gloss": {
       "ok": [
-       "ever yet"
+       "ever yet",
+       "ever"
       ],
       "wrong": [
        "never",
@@ -4562,7 +4624,8 @@
      "morph": "A-NSM",
      "gloss": {
       "ok": [
-       "only begotten"
+       "only begotten",
+       "unique"
       ],
       "wrong": [
        "full",
@@ -4630,7 +4693,8 @@
      "morph": "PREP",
      "gloss": {
       "ok": [
-       "in"
+       "in",
+       "toward"
       ],
       "wrong": [
        "among",
