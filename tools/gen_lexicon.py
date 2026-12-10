@@ -28,6 +28,9 @@ LETTERS = [("alpha", "Α α", "α"), ("beta", "Β β", "β"), ("gamma", "Γ γ",
            ("pi", "Π π", "π"), ("rho", "Ρ ρ", "ρ"), ("sigma", "Σ σ", "σ"), ("tau", "Τ τ", "τ"), ("upsilon", "Υ υ", "υ"),
            ("phi", "Φ φ", "φ"), ("chi", "Χ χ", "χ"), ("psi", "Ψ ψ", "ψ"), ("omega", "Ω ω", "ω")]
 LETTER_NAMES = {k: k.capitalize() for k, _, _ in LETTERS}
+# Im Buch steht der lateinische Buchstabe vorn: niemand soll zum Nachschlagen erst das griechische Alphabet koennen muessen
+LATIN = dict(zip((k for k, _, _ in LETTERS), "A B G D E Z Ē TH I K L M N X O P R S T U PH CH PS Ō".split()))
+LETTERS = [(k, f"{LATIN[k]}  ({g})", ch) for k, g, ch in LETTERS]
 
 
 def norm(s):
@@ -153,11 +156,11 @@ def h_hint(anchor):
     def go(key, label):
         return f"[{label}](#{anchor(key)})"
     return ["**Looking for an H?**",
-            "This is not it. Η is eta, a long *e* in disguise.",
+            "This is not it. This chapter is Η, a long *e* in disguise.",
             "Greek has no letter for *h*, only a tiny hook on the first vowel, as in ὁ. So look under that vowel:",
-            f"**ha** → {go('alpha', 'Α')}   **he** → {go('epsilon', 'Ε')}   **hē** → Η (you're here)",
-            f"**hi** → {go('iota', 'Ι')}   **ho** → {go('omicron', 'Ο')}   **hu** → {go('upsilon', 'Υ')}   **hō** → {go('omega', 'Ω')}",
-            f"Your *humin*? Under {go('upsilon', 'Υ')}. You're welcome."]
+            f"**ha** → {go('alpha', 'A')}   **he** → {go('epsilon', 'E')}   **hē** → Ē (you're here)",
+            f"**hi** → {go('iota', 'I')}   **ho** → {go('omicron', 'O')}   **hu** → {go('upsilon', 'U')}   **hō** → {go('omega', 'Ō')}",
+            f"Your *humin*? Under {go('upsilon', 'U')}. You're welcome."]
 
 
 def letter_pages(book, entries, keys):
@@ -174,7 +177,7 @@ def letter_pages(book, entries, keys):
 
 
 def letters_line(keys):
-    return "   ".join(f"[{g.replace(' ', chr(0xa0))}](#{k})" for k, g, _ in LETTERS if k in keys)
+    return "   ".join(f"[{LATIN[k]}](#{k})" for k, _g, _ in LETTERS if k in keys)
 
 
 def front(book, T, title_key, contents_items, extra_contents=""):

@@ -11,7 +11,7 @@
 
 - [A few words before the words](#preface)
 
-[Α α](#alpha)   [Β β](#beta)   [Γ γ](#gamma)
+[A](#alpha)   [B](#beta)   [G](#gamma)
 
 - [Greek Lexicon D–F](book:greek_lexicon_d_f#contents)
 - [Thematic Greek Lexicon](book:thematic_greek_lexicon#contents)
@@ -43,7 +43,7 @@ Right. Off you go.
 — John Koine
 
 
-## Page 2 — Α α {#alpha}
+## Page 2 — A  (Α α) {#alpha}
 
 Ἀβραάμ **Abraam** *name* — Abraham
 
@@ -296,7 +296,7 @@ Right. Off you go.
 ἀφίημι **aphiēmi** *v.* — leave
 
 
-## Page 3 — Β β {#beta}
+## Page 3 — B  (Β β) {#beta}
 
 βαθύς **bathus** *adj.* — deep
 
@@ -359,7 +359,7 @@ Right. Off you go.
 βρῶσις **brōsis** *f.* — eating
 
 
-## Page 4 — Γ γ {#gamma}
+## Page 4 — G  (Γ γ) {#gamma}
 
 γαββαθά **gabbatha** *noun* — Gabbatha
 

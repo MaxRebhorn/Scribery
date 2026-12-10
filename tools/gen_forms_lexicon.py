@@ -267,11 +267,11 @@ def GL_letters_line(rows):
         have.add(next(k for k, _g, ch in GL.LETTERS if ch == _n[:1]))
     first = True
     items = []
-    for k, g, _ in GL.LETTERS:
+    for k, _g, _ in GL.LETTERS:
         if k in have:
             anchor = "forms-alpha" if first else "forms-" + k
             first = False
-            items.append(f"[{g.replace(' ', chr(0xa0))}](#{anchor})")
+            items.append(f"[{GL.LATIN[k]}](#{anchor})")
     return "   ".join(items)
 
 

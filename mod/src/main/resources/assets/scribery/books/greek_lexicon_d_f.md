@@ -11,7 +11,7 @@
 
 - [A few words before the words](#preface)
 
-[Δ δ](#delta)   [Ε ε](#epsilon)   [Ζ ζ](#zeta)
+[D](#delta)   [E](#epsilon)   [Z](#zeta)
 
 - [Greek Lexicon A–C](book:greek_lexicon_a_c#contents)
 - [Thematic Greek Lexicon](book:thematic_greek_lexicon#contents)
@@ -41,7 +41,7 @@ Carry on.
 — John Koine
 
 
-## Page 2 — Δ δ {#delta}
+## Page 2 — D  (Δ δ) {#delta}
 
 δαιμονίζομαι **daimonizomai** *v.* — be demonised
 
@@ -154,7 +154,7 @@ Carry on.
 δωρεάν **dōrean** *adv.* — freely
 
 
-## Page 3 — Ε ε {#epsilon}
+## Page 3 — E  (Ε ε) {#epsilon}
 
 ἐάν **ean** *cond.* — if
 
@@ -399,7 +399,7 @@ Carry on.
 ἕως **heōs** *prep.* — until
 
 
-## Page 4 — Ζ ζ {#zeta}
+## Page 4 — Z  (Ζ ζ) {#zeta}
 
 ζάω **zaō** *v.* — to live
 

@@ -222,7 +222,7 @@ final class BookText {
         int headStart = -1;
         /** Das Wort, dessen Formen gerade gesetzt werden; steht auf der Folgeseite noch einmal oben. */
         String word = "";
-        /** Ob zuletzt eine Form gesetzt wurde: das naechste Wort bekommt dann etwas Abstand. */
+        /** Ob zuletzt eine Form oder ein Listenpunkt gesetzt wurde: der naechste Absatz bekommt dann etwas Abstand. */
         boolean afterForm;
         /** Wenn wahr, bleiben Absaetze nicht zwingend auf einer Seite. */
         boolean allowSplit;
@@ -464,6 +464,7 @@ final class BookText {
                 b.line(8, lines.get(i), BLACK, 1f, LINE, hover != null && i < hover.size() ? hover.get(i) : null, null);
             }
             b.y += 1;
+            b.afterForm = true;
         } else if (block instanceof Group g) {
             // Wortkopf und Gruppenname bleiben bei der ersten Form
             int head = b.headStart >= 0 ? b.headStart : b.cur.size();

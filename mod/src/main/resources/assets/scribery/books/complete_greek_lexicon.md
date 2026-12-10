@@ -15,7 +15,7 @@
 - [Part Two: The words by theme](#theme-divine)
 - [Part Three: All the forms](#part-three)
 
-[Α α](#alpha)   [Β β](#beta)   [Γ γ](#gamma)   [Δ δ](#delta)   [Ε ε](#epsilon)   [Ζ ζ](#zeta)   [Η η](#eta)   [Θ θ](#theta)   [Ι ι](#iota)   [Κ κ](#kappa)   [Λ λ](#lambda)   [Μ μ](#mu)   [Ν ν](#nu)   [Ξ ξ](#xi)   [Ο ο](#omicron)   [Π π](#pi)   [Ρ ρ](#rho)   [Σ σ](#sigma)   [Τ τ](#tau)   [Υ υ](#upsilon)   [Φ φ](#phi)   [Χ χ](#chi)   [Ψ ψ](#psi)   [Ω ω](#omega)
+[A](#alpha)   [B](#beta)   [G](#gamma)   [D](#delta)   [E](#epsilon)   [Z](#zeta)   [Ē](#eta)   [TH](#theta)   [I](#iota)   [K](#kappa)   [L](#lambda)   [M](#mu)   [N](#nu)   [X](#xi)   [O](#omicron)   [P](#pi)   [R](#rho)   [S](#sigma)   [T](#tau)   [U](#upsilon)   [PH](#phi)   [CH](#chi)   [PS](#psi)   [Ō](#omega)
 
 ---
 
@@ -68,7 +68,7 @@ Part One lists every word in the order of the Greek alphabet. Each letter begins
 Alpha is huge. Omega is tiny. Life isn't fair, and neither is the Greek alphabet.
 
 
-## Page 4 — Α α {#alpha}
+## Page 4 — A  (Α α) {#alpha}
 
 Ἀβραάμ **Abraam** *name* — Abraham
 
@@ -321,7 +321,7 @@ Alpha is huge. Omega is tiny. Life isn't fair, and neither is the Greek alphabet
 ἀφίημι **aphiēmi** *v.* — leave
 
 
-## Page 5 — Β β {#beta}
+## Page 5 — B  (Β β) {#beta}
 
 βαθύς **bathus** *adj.* — deep
 
@@ -384,7 +384,7 @@ Alpha is huge. Omega is tiny. Life isn't fair, and neither is the Greek alphabet
 βρῶσις **brōsis** *f.* — eating
 
 
-## Page 6 — Γ γ {#gamma}
+## Page 6 — G  (Γ γ) {#gamma}
 
 γαββαθά **gabbatha** *noun* — Gabbatha
 
@@ -447,7 +447,7 @@ Alpha is huge. Omega is tiny. Life isn't fair, and neither is the Greek alphabet
 γυνή **gunē** *f.* — woman
 
 
-## Page 7 — Δ δ {#delta}
+## Page 7 — D  (Δ δ) {#delta}
 
 δαιμονίζομαι **daimonizomai** *v.* — be demonised
 
@@ -560,7 +560,7 @@ Alpha is huge. Omega is tiny. Life isn't fair, and neither is the Greek alphabet
 δωρεάν **dōrean** *adv.* — freely
 
 
-## Page 8 — Ε ε {#epsilon}
+## Page 8 — E  (Ε ε) {#epsilon}
 
 ἐάν **ean** *cond.* — if
 
@@ -805,7 +805,7 @@ Alpha is huge. Omega is tiny. Life isn't fair, and neither is the Greek alphabet
 ἕως **heōs** *prep.* — until
 
 
-## Page 9 — Ζ ζ {#zeta}
+## Page 9 — Z  (Ζ ζ) {#zeta}
 
 ζάω **zaō** *v.* — to live
 
@@ -824,22 +824,22 @@ Alpha is huge. Omega is tiny. Life isn't fair, and neither is the Greek alphabet
 ζωοποιέω **zōopoieō** *v.* — to make alive
 
 
-## Page 10 — Η η {#eta}
+## Page 10 — Ē  (Η η) {#eta}
 
 **Looking for an H?**
 
-This is not it. Η is eta, a long *e* in disguise.
+This is not it. This chapter is Η, a long *e* in disguise.
 
 Greek has no letter for *h*, only a tiny hook on the first vowel, as in ὁ. So look under that vowel:
 
-**ha** → [Α](#alpha)   **he** → [Ε](#epsilon)   **hē** → Η (you're here)
+**ha** → [A](#alpha)   **he** → [E](#epsilon)   **hē** → Ē (you're here)
 
-**hi** → [Ι](#iota)   **ho** → [Ο](#omicron)   **hu** → [Υ](#upsilon)   **hō** → [Ω](#omega)
+**hi** → [I](#iota)   **ho** → [O](#omicron)   **hu** → [U](#upsilon)   **hō** → [Ō](#omega)
 
-Your *humin*? Under [Υ](#upsilon). You're welcome.
+Your *humin*? Under [U](#upsilon). You're welcome.
 
 
-## Page 11 — Η η
+## Page 11 — Ē  (Η η)
 
 ἤ **ē** *conj.* — or
 
@@ -862,7 +862,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 Ἡσαΐας **Hēsaias** *name* — Isaiah
 
 
-## Page 12 — Θ θ {#theta}
+## Page 12 — TH  (Θ θ) {#theta}
 
 θάλασσα **thalassa** *f.* — sea
 
@@ -917,7 +917,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 Θωμᾶς **Thōmas** *name* — Thomas
 
 
-## Page 13 — Ι ι {#iota}
+## Page 13 — I  (Ι ι) {#iota}
 
 Ἰακώβ **Iakōb** *name* — Jacob
 
@@ -974,7 +974,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 Ἰωσήφ **Iōsēph** *name* — Joseph
 
 
-## Page 14 — Κ κ {#kappa}
+## Page 14 — K  (Κ κ) {#kappa}
 
 καθαίρω **kathairō** *v.* — to prune
 
@@ -1137,7 +1137,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 κώμη **kōmē** *f.* — village
 
 
-## Page 15 — Λ λ {#lambda}
+## Page 15 — L  (Λ λ) {#lambda}
 
 λαγχάνω **lagchanō** *v.* — to choose by lot
 
@@ -1198,7 +1198,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 λύω **luō** *v.* — to loose
 
 
-## Page 16 — Μ μ {#mu}
+## Page 16 — M  (Μ μ) {#mu}
 
 Μαγδαληνή **Magdalēnē** *f.* — Magdalene
 
@@ -1313,7 +1313,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 Μωϋσῆς, Μωσῆς **Mōusēs, Mōsēs** *name* — Moses
 
 
-## Page 17 — Ν ν {#nu}
+## Page 17 — N  (Ν ν) {#nu}
 
 Ναζαρέθ, Ναζαρά **Nazareth, Nazara** *noun* — Nazareth
 
@@ -1358,14 +1358,14 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 νύσσω **nussō** *v.* — to pierce
 
 
-## Page 18 — Ξ ξ {#xi}
+## Page 18 — X  (Ξ ξ) {#xi}
 
 ξηραίνω **xērainō** *v.* — to dry
 
 ξηρός **xēros** *adj.* — dried up/withered
 
 
-## Page 19 — Ο ο {#omicron}
+## Page 19 — O  (Ο ο) {#omicron}
 
 ὁ **ho** *art.* — the/this/who
 
@@ -1494,7 +1494,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 ὄψις **opsis** *f.* — face
 
 
-## Page 20 — Π π {#pi}
+## Page 20 — P  (Π π) {#pi}
 
 παιδάριον **paidarion** *n.* — boy
 
@@ -1749,7 +1749,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 πῶς **pōs** *part.* — how?!
 
 
-## Page 21 — Ρ ρ {#rho}
+## Page 21 — R  (Ρ ρ) {#rho}
 
 ῥαββί **rhabbi** *noun* — Rabbi
 
@@ -1766,7 +1766,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 Ῥωμαϊστί **Rhōmaisti** *adv.* — in Latin
 
 
-## Page 22 — Σ σ {#sigma}
+## Page 22 — S  (Σ σ) {#sigma}
 
 σάββατον **sabbaton** *n.* — Sabbath
 
@@ -1903,7 +1903,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 σωτηρία **sōtēria** *f.* — salvation
 
 
-## Page 23 — Τ τ {#tau}
+## Page 23 — T  (Τ τ) {#tau}
 
 ταράσσω **tarassō** *v.* — to trouble
 
@@ -1990,7 +1990,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 τυφλόω **tuphloō** *v.* — to blind
 
 
-## Page 24 — Υ υ {#upsilon}
+## Page 24 — U  (Υ υ) {#upsilon}
 
 ὑγιής **hugiēs** *adj.* — healthy
 
@@ -2035,7 +2035,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 ὑψόω **hupsoō** *v.* — to lift up
 
 
-## Page 25 — Φ φ {#phi}
+## Page 25 — PH  (Φ φ) {#phi}
 
 φαγεῖν **phagein** *v.* — to eat
 
@@ -2088,7 +2088,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 φωτίζω **phōtizō** *v.* — to illuminate
 
 
-## Page 26 — Χ χ {#chi}
+## Page 26 — CH  (Χ χ) {#chi}
 
 χαίρω **chairō** *v.* — to rejoice
 
@@ -2135,7 +2135,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 χωρίς **chōris** *prep.* — without
 
 
-## Page 27 — Ψ ψ {#psi}
+## Page 27 — PS  (Ψ ψ) {#psi}
 
 ψεῦδος **pseudos** *n.* — lie
 
@@ -2148,7 +2148,7 @@ Your *humin*? Under [Υ](#upsilon). You're welcome.
 ψωμίον **psōmion** *n.* — piece
 
 
-## Page 28 — Ω ω {#omega}
+## Page 28 — Ō  (Ω ω) {#omega}
 
 ὧδε **hōde** *adv.* — here
 
@@ -4300,7 +4300,7 @@ Use it when you find a word and the lexicon says it doesn't exist. It does. It's
 The labels work as in the Entry Key, plus a few more. A word that only ever appears in one form isn't listed here. It doesn't need help.
 
 
-## Page 52 — Forms: Α α {#cforms-alpha}
+## Page 52 — Forms: A  (Α α) {#cforms-alpha}
 
 Ἀβραάμ **Abraam** *name* — Abraham
 > Ἀβραάμ | nom sg m / gen sg m / acc sg m
@@ -4912,7 +4912,7 @@ The labels work as in the Entry Key, plus a few more. A word that only ever appe
 > ἄφετε | you (pl)
 
 
-## Page 53 — Forms: Β β {#cforms-beta}
+## Page 53 — Forms: B  (Β β) {#cforms-beta}
 
 βάλλω **ballō** *v.* — throw
 >> Present
@@ -5017,7 +5017,7 @@ The labels work as in the Entry Key, plus a few more. A word that only ever appe
 > βρῶσιν | acc sg f
 
 
-## Page 54 — Forms: Γ γ {#cforms-gamma}
+## Page 54 — Forms: G  (Γ γ) {#cforms-gamma}
 
 Γαλιλαία **Galilaia** *f.* — Galilee
 > Γαλιλαίας | gen sg f
@@ -5190,7 +5190,7 @@ The labels work as in the Entry Key, plus a few more. A word that only ever appe
 > γύναι | voc sg f
 
 
-## Page 55 — Forms: Δ δ {#cforms-delta}
+## Page 55 — Forms: D  (Δ δ) {#cforms-delta}
 
 δάκτυλος **daktulos** *m.* — finger
 > δακτύλῳ | dat sg m
@@ -5414,7 +5414,7 @@ The labels work as in the Entry Key, plus a few more. A word that only ever appe
 > ἠδύναντο | they
 
 
-## Page 56 — Forms: Ε ε {#cforms-epsilon}
+## Page 56 — Forms: E  (Ε ε) {#cforms-epsilon}
 
 ἐάν **ean** *cond.* — if
 > ἐάν
@@ -5948,7 +5948,7 @@ The labels work as in the Entry Key, plus a few more. A word that only ever appe
 > ἔχων | nom sg m
 
 
-## Page 57 — Forms: Ζ ζ {#cforms-zeta}
+## Page 57 — Forms: Z  (Ζ ζ) {#cforms-zeta}
 
 ζάω **zaō** *v.* — to live
 >> Present
@@ -5997,22 +5997,22 @@ The labels work as in the Entry Key, plus a few more. A word that only ever appe
 > ζῳοποιοῦν | nom sg n
 
 
-## Page 58 — Forms: Η η {#cforms-eta}
+## Page 58 — Forms: Ē  (Η η) {#cforms-eta}
 
 **Looking for an H?**
 
-This is not it. Η is eta, a long *e* in disguise.
+This is not it. This chapter is Η, a long *e* in disguise.
 
 Greek has no letter for *h*, only a tiny hook on the first vowel, as in ὁ. So look under that vowel:
 
-**ha** → [Α](#cforms-alpha)   **he** → [Ε](#cforms-epsilon)   **hē** → Η (you're here)
+**ha** → [A](#cforms-alpha)   **he** → [E](#cforms-epsilon)   **hē** → Ē (you're here)
 
-**hi** → [Ι](#cforms-iota)   **ho** → [Ο](#cforms-omicron)   **hu** → [Υ](#cforms-upsilon)   **hō** → [Ω](#cforms-omega)
+**hi** → [I](#cforms-iota)   **ho** → [O](#cforms-omicron)   **hu** → [U](#cforms-upsilon)   **hō** → [Ō](#cforms-omega)
 
-Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
+Your *humin*? Under [U](#cforms-upsilon). You're welcome.
 
 
-## Page 59 — Forms: Η η
+## Page 59 — Forms: Ē  (Η η)
 
 ἤδη **ēdē** *adv.* — already
 > ἤδη
@@ -6037,7 +6037,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > Ἠσαΐου | gen sg m
 
 
-## Page 60 — Forms: Θ θ {#cforms-theta}
+## Page 60 — Forms: TH  (Θ θ) {#cforms-theta}
 
 θάλασσα **thalassa** *f.* — sea
 > θάλασσα | nom sg f
@@ -6162,7 +6162,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > Θωμᾷ | dat sg m
 
 
-## Page 61 — Forms: Ι ι {#cforms-iota}
+## Page 61 — Forms: I  (Ι ι) {#cforms-iota}
 
 Ἰακώβ **Iakōb** *name* — Jacob
 > Ἰακώβ | nom sg m / gen sg m
@@ -6256,7 +6256,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > Ἰωσήφ | nom sg m / gen sg m / dat sg m
 
 
-## Page 62 — Forms: Κ κ {#cforms-kappa}
+## Page 62 — Forms: K  (Κ κ) {#cforms-kappa}
 
 καθαρισμός **katharismos** *m.* — cleansing
 > καθαρισμοῦ | gen sg m
@@ -6554,7 +6554,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > κώμην | acc sg f
 
 
-## Page 63 — Forms: Λ λ {#cforms-lambda}
+## Page 63 — Forms: L  (Λ λ) {#cforms-lambda}
 
 Λάζαρος **Lazaros** *name* — Lazarus
 > Λάζαρος | nom sg m
@@ -6714,7 +6714,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > λυθῆναι
 
 
-## Page 64 — Forms: Μ μ {#cforms-mu}
+## Page 64 — Forms: M  (Μ μ) {#cforms-mu}
 
 Μαγδαληνή **Magdalēnē** *f.* — Magdalene
 > Μαγδαληνή | nom sg f
@@ -6938,7 +6938,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > Μωϋσεῖ | dat sg m
 
 
-## Page 65 — Forms: Ν ν {#cforms-nu}
+## Page 65 — Forms: N  (Ν ν) {#cforms-nu}
 
 Ναζαρέθ, Ναζαρά **Nazareth, Nazara** *noun* — Nazareth
 > Ναζαρέτ | gen sg f
@@ -7001,7 +7001,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > νυκτί | dat sg f
 
 
-## Page 66 — Forms: Ο ο {#cforms-omicron}
+## Page 66 — Forms: O  (Ο ο) {#cforms-omicron}
 
 ὁ **ho** *art.* — the/this/who
 > αἱ | nom pl f
@@ -7219,7 +7219,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > ὄψιν | acc sg f
 
 
-## Page 67 — Forms: Π π {#cforms-pi}
+## Page 67 — Forms: P  (Π π) {#cforms-pi}
 
 παιδίον **paidion** *n.* — child
 > παιδίον | acc sg n
@@ -7683,7 +7683,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > πῶς
 
 
-## Page 68 — Forms: Ρ ρ {#cforms-rho}
+## Page 68 — Forms: R  (Ρ ρ) {#cforms-rho}
 
 ῥάπισμα **rhapisma** *n.* — slap
 > ῥαπίσματα | acc pl n
@@ -7695,7 +7695,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > ῥήμασιν | dat pl n
 
 
-## Page 69 — Forms: Σ σ {#cforms-sigma}
+## Page 69 — Forms: S  (Σ σ) {#cforms-sigma}
 
 σάββατον **sabbaton** *n.* — Sabbath
 > σάββατον | nom sg n / acc sg n
@@ -7875,7 +7875,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > σώματος | gen sg n
 
 
-## Page 70 — Forms: Τ τ {#cforms-tau}
+## Page 70 — Forms: T  (Τ τ) {#cforms-tau}
 
 ταράσσω **tarassō** *v.* — to trouble
 >> Aorist (past)
@@ -8023,7 +8023,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > τυφλόν | acc sg m
 
 
-## Page 71 — Forms: Υ υ {#cforms-upsilon}
+## Page 71 — Forms: U  (Υ υ) {#cforms-upsilon}
 
 ὑγιής **hugiēs** *adj.* — healthy
 > ὑγιὴς | nom sg m
@@ -8082,7 +8082,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > ὑψωθῆναι
 
 
-## Page 72 — Forms: Φ φ {#cforms-phi}
+## Page 72 — Forms: PH  (Φ φ) {#cforms-phi}
 
 φαγεῖν **phagein** *v.* — to eat
 >> Aorist (past)
@@ -8222,7 +8222,7 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > φωτὶ | dat sg n
 
 
-## Page 73 — Forms: Χ χ {#cforms-chi}
+## Page 73 — Forms: CH  (Χ χ) {#cforms-chi}
 
 χαίρω **chairō** *v.* — to rejoice
 >> Present
@@ -8285,14 +8285,14 @@ Your *humin*? Under [Υ](#cforms-upsilon). You're welcome.
 > χωροῦσαι | nom pl f
 
 
-## Page 74 — Forms: Ψ ψ {#cforms-psi}
+## Page 74 — Forms: PS  (Ψ ψ) {#cforms-psi}
 
 ψυχή **psuchē** *f.* — soul
 > ψυχή | nom sg f
 > ψυχήν | acc sg f
 
 
-## Page 75 — Forms: Ω ω {#cforms-omega}
+## Page 75 — Forms: Ō  (Ω ω) {#cforms-omega}
 
 ὥρα **hōra** *f.* — hour
 > ὧραί | nom pl f
