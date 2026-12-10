@@ -17,9 +17,14 @@ public final class AskButton {
 
     /** Der Knopf fuer dieses Fenster, oder null. */
     public static Button forScreen(Screen screen) {
-        if (!(screen instanceof MerchantScreen) || !isScribe(screen)) return null;
+        if (!(screen instanceof MerchantScreen)) return null;
+        MouseKeeper.restore();                       // zurueck aus dem Fragefenster
+        if (!isScribe(screen)) return null;
         int left = (screen.width - 276) / 2, top = (screen.height - 166) / 2;
-        return Button.builder(Component.literal("Ask"), b -> ModNetwork.sendToServer(new ModNetwork.OpenAsk()))
+        return Button.builder(Component.literal("Ask"), b -> {
+                    MouseKeeper.remember();
+                    ModNetwork.sendToServer(new ModNetwork.OpenAsk());
+                })
                 .bounds(left + 73, top + 3, 26, 13)
                 .tooltip(Tooltip.create(Component.literal("Ask the Scribe what a word means")))
                 .build();

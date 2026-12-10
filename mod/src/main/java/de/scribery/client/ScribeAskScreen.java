@@ -38,6 +38,7 @@ public final class ScribeAskScreen extends AbstractContainerScreen<ScribeAskMenu
     @Override
     protected void init() {
         super.init();
+        MouseKeeper.restore();
         leftPos = (width - MERCHANT_WIDTH) / 2 + MERCHANT_WIDTH - imageWidth;
         String typed = input == null ? "" : input.getValue();
         input = new EditBox(font, leftPos + 29, topPos + 30, 102, 18, Component.literal("Word"));
@@ -47,8 +48,10 @@ public final class ScribeAskScreen extends AbstractContainerScreen<ScribeAskMenu
         addRenderableWidget(input);
         setInitialFocus(input);
         ask = addRenderableWidget(Button.builder(Component.literal("Ask"), b -> send()).bounds(leftPos + 135, topPos + 30, 34, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("Trades"), b ->
-                        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ScribeAskMenu.BUTTON_TRADES))
+        addRenderableWidget(Button.builder(Component.literal("Trades"), b -> {
+                    MouseKeeper.remember();
+                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ScribeAskMenu.BUTTON_TRADES);
+                })
                 .bounds(leftPos + 125, topPos + 4, 44, 14).build());
         if (!greeted) {
             greeted = true;
