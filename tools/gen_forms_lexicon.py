@@ -171,9 +171,10 @@ def entry_block(e, fm):
     for (g, m), _cnt in fm.items():
         order, name, desc, key = describe(m)
         forms = groups.setdefault((order, name), {})
-        item = forms.setdefault(merge_key(g), {"forms": set(), "descs": set()})
+        item = forms.setdefault(merge_key(g), {"forms": set(), "descs": set(), "means": []})
         item["forms"].add(g)
         item["descs"].add((str(key), desc))
+        item["means"] += [x for x in GL.desk_glosses()[1][(_s, g, m)] if x not in item["means"]]
     pp = f" *{pos}*" if pos else ""
     lines = [f"{lemma} **{tr}**{pp} — {gloss}"]
     for (_order, name), forms in sorted(groups.items()):
@@ -185,7 +186,8 @@ def entry_block(e, fm):
                 if d and d not in descs:
                     descs.append(d)
             right = " / ".join(descs)
-            lines.append(f"> {preferred(forms[k]['forms'])}" + (f" | {right}" if right else ""))
+            means = ", ".join(forms[k]["means"])
+            lines.append(f"> {preferred(forms[k]['forms'])} | {right} | {means}")
     return "\n".join(lines)
 
 

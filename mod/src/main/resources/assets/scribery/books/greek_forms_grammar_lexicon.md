@@ -75,1698 +75,1698 @@ Mostly.
 ## Page 3 — A  (Α α) {#forms-alpha}
 
 Ἀβραάμ **Abraam** *name* — Abraham
-> Ἀβραάμ | nom sg m / gen sg m / acc sg m
+> Ἀβραάμ | nom sg m / gen sg m / acc sg m | of Abraham, Abraham
 
 ἀγαθός **agathos** *adj.* — good
-> ἀγαθός | nom sg m
-> ἀγαθὸν | nom sg n
-> ἀγαθὰ | acc pl n
+> ἀγαθός | nom sg m | good
+> ἀγαθὸν | nom sg n | good thing
+> ἀγαθὰ | acc pl n | good
 
 ἀγαλλιάω **agalliaō** *v.* — to rejoice
 >> Aorist (past)
-> ἠγαλλιάσατο | he/she/it
+> ἠγαλλιάσατο | he/she/it | rejoiced
 >> Aorist (past) infinitive (to …)
-> ἀγαλλιαθῆναι
+> ἀγαλλιαθῆναι |  | to rejoice
 
 ἀγαπάω **agapaō** *v.* — to love
 >> Present
-> ἀγαπῶ | I
-> ἀγαπᾷς | you
-> ἀγαπᾷ | he/she/it
+> ἀγαπῶ | I | i love
+> ἀγαπᾷς | you | love you
+> ἀγαπᾷ | he/she/it | loves
 >> Past (imperfect)
-> ἠγάπα | he/she/it
-> ἠγαπᾶτε | you (pl)
+> ἠγάπα | he/she/it | was loving, he was loving
+> ἠγαπᾶτε | you (pl) | you were loving
 >> Future
-> ἀγαπήσω | I
-> ἀγαπήσει | he/she/it
+> ἀγαπήσω | I | will love
+> ἀγαπήσει | he/she/it | will love
 >> Future, passive
-> ἀγαπηθήσεται | he/she/it
+> ἀγαπηθήσεται | he/she/it | he will be loved
 >> Aorist (past)
-> ἠγάπησα | I
-> ἠγάπησας | you
-> ἠγάπησεν | he/she/it
-> ἠγάπησαν | they
+> ἠγάπησα | I | i have loved, loved, i loved
+> ἠγάπησας | you | you loved
+> ἠγάπησεν | he/she/it | loved, he loved, has loved
+> ἠγάπησαν | they | loved, they loved
 >> Present subjunctive (may …)
-> ἀγαπᾷ | he/she/it
-> ἀγαπᾶτε | you (pl)
+> ἀγαπᾷ | he/she/it | shall love
+> ἀγαπᾶτε | you (pl) | you may love, may love, you shall love
 >> Present participle (-ing)
-> ἀγαπῶν | nom sg m
+> ἀγαπῶν | nom sg m | loving
 >> Aorist (past) participle (-ing)
-> ἀγαπήσας | nom sg m
+> ἀγαπήσας | nom sg m | having loved
 
 ἀγάπη **agapē** *f.* — love
-> ἀγάπη | nom sg f
-> ἀγάπῃ | dat sg f
-> ἀγάπην | acc sg f
+> ἀγάπη | nom sg f | love
+> ἀγάπῃ | dat sg f | love
+> ἀγάπην | acc sg f | love
 
 ἄγγελος **angelos** *m.* — angel
-> ἄγγελος | nom sg m
-> ἀγγέλους | acc pl m
+> ἄγγελος | nom sg m | an angel
+> ἀγγέλους | acc pl m | angels
 
 ἁγιάζω **hagiazō** *v.* — to sanctify
 >> Present
-> ἁγιάζω | I
+> ἁγιάζω | I | sanctify
 >> Aorist (past)
-> ἡγίασεν | he/she/it
+> ἡγίασεν | he/she/it | sanctified
 >> Aorist (past) command
-> ἁγίασον | you
+> ἁγίασον | you | do sanctify
 >> Perfect (has …) participle (-ing), passive
-> ἡγιασμένοι | nom pl m
+> ἡγιασμένοι | nom pl m | sanctified
 
 ἅγιος **hagios** *adj.* — holy
-> ἅγιος | nom sg m
-> ἅγιον | nom sg n / acc sg n
-> ἁγίῳ | dat sg n
-> ἅγιε | voc sg m
+> ἅγιος | nom sg m | holy one
+> ἅγιον | nom sg n / acc sg n | holy
+> ἁγίῳ | dat sg n | holy
+> ἅγιε | voc sg m | holy
 
 ἀγοράζω **agorazō** *v.* — to buy
 >> Aorist (past) subjunctive (may …)
-> ἀγοράσωμεν | we
-> ἀγοράσωσιν | they
+> ἀγοράσωμεν | we | we may buy
+> ἀγοράσωσιν | they | they may buy
 >> Aorist (past) command
-> ἀγόρασον | you
+> ἀγόρασον | you | do buy
 
 ἄγω **agō** *v.* — to bring
 >> Present
-> ἄγω | I
-> ἄγουσιν | they
+> ἄγω | I | i bring
+> ἄγουσιν | they | bring, they bring, they are leading
 >> Aorist (past)
-> ἤγαγεν | he/she/it
-> ἠγάγετε | you (pl)
-> ἤγαγον | they
+> ἤγαγεν | he/she/it | he led, brought
+> ἠγάγετε | you (pl) | did you bring
+> ἤγαγον | they | they brought away
 >> Present subjunctive (may …)
-> ἄγωμεν | we
+> ἄγωμεν | we | let us go
 >> Aorist (past) infinitive (to …)
-> ἀγαγεῖν
+> ἀγαγεῖν |  | to bring
 
 ἀδελφή **adelphē** *f.* — sister
-> ἀδελφαὶ | nom pl f
-> ἀδελφὴ | nom sg f
-> ἀδελφῆς | gen sg f
-> ἀδελφὴν | acc sg f
+> ἀδελφαὶ | nom pl f | sisters
+> ἀδελφὴ | nom sg f | sister
+> ἀδελφῆς | gen sg f | sister
+> ἀδελφὴν | acc sg f | sister
 
 ἀδελφός **adelphos** *m.* — brother
-> ἀδελφοὶ | nom pl m
-> ἀδελφός | nom sg m
-> ἀδελφοῦ | gen sg m
-> ἀδελφούς | acc pl m
-> ἀδελφὸν | acc sg m
+> ἀδελφοὶ | nom pl m | brothers
+> ἀδελφός | nom sg m | brother
+> ἀδελφοῦ | gen sg m | brother
+> ἀδελφούς | acc pl m | brothers
+> ἀδελφὸν | acc sg m | brother
 
 αἷμα **haima** *n.* — blood
-> αἷμα | nom sg n / acc sg n
-> αἱμάτων | gen pl n
+> αἷμα | nom sg n / acc sg n | blood
+> αἱμάτων | gen pl n | blood
 
 αἴρω **airō** *v.* — to take up
 >> Present
-> αἴρεις | you
-> αἴρει | he/she/it
+> αἴρεις | you | hold you in suspense
+> αἴρει | he/she/it | takes away, he takes away, do take
 >> Future
-> ἀρῶ | I
-> ἀροῦσιν | they
+> ἀρῶ | I | will take away
+> ἀροῦσιν | they | will take away
 >> Aorist (past)
-> ἦρεν | he/she/it
-> ἦραν | they
+> ἦρεν | he/she/it | he took up, lifted, he took away
+> ἦραν | they | they took up, they took away, they have taken away
 >> Aorist (past) subjunctive (may …)
-> ἄρῃς | you
-> ἄρῃ | he/she/it
+> ἄρῃς | you | you may take
+> ἄρῃ | he/she/it | he may take away
 >> Aorist (past) subjunctive (may …), passive
-> ἀρθῶσιν | they
+> ἀρθῶσιν | they | they may be taken away
 >> Aorist (past) command
-> ἆρον | you
-> ἄρατε | you (pl)
+> ἆρον | you | do take up, away
+> ἄρατε | you (pl) | do take, do take away
 >> Aorist (past) infinitive (to …)
-> ἆραι
+> ἆραι |  | to take up
 >> Present participle (-ing)
-> αἴρων | nom sg m
+> αἴρων | nom sg m | is taking away
 >> Perfect (has …) participle (-ing), passive
-> ἠρμένον | acc sg m
+> ἠρμένον | acc sg m | removed
 
 αἰτέω **aiteō** *v.* — to ask
 >> Present
-> αἰτεῖς | you
+> αἰτεῖς | you | you do ask
 >> Future, middle
-> αἰτήσεσθε | you (pl)
+> αἰτήσεσθε | you (pl) | you will ask
 >> Aorist (past)
-> ᾔτησας | you
-> ᾐτήσατε | you (pl)
+> ᾔτησας | you | you have asked
+> ᾐτήσατε | you (pl) | you have asked
 >> Aorist (past) subjunctive (may …)
-> αἰτήσητε | you (pl)
+> αἰτήσητε | you (pl) | you may ask, you shall ask
 >> Aorist (past) subjunctive (may …), middle
-> αἰτήσῃ | you
+> αἰτήσῃ | you | you may ask
 >> Present command
-> αἰτεῖτε | you (pl)
+> αἰτεῖτε | you (pl) | do ask
 >> Aorist (past) command, middle
-> αἰτήσασθε | you (pl)
+> αἰτήσασθε | you (pl) | do yourself ask
 
 αἰών **aiōn** *m.* — age
-> αἰῶνος | gen sg m
-> αἰῶνα | acc sg m
+> αἰῶνος | gen sg m | age
+> αἰῶνα | acc sg m | age
 
 αἰώνιος **aiōnios** *adj.* — eternal
-> αἰώνιος | nom sg f
-> αἰωνίου | gen sg f
-> αἰώνιον | acc sg f
+> αἰώνιος | nom sg f | eternal
+> αἰωνίου | gen sg f | eternal
+> αἰώνιον | acc sg f | eternal
 
 ἀκολουθέω **akoloutheō** *v.* — to follow
 >> Present
-> ἀκολουθεῖ | he/she/it
-> ἀκολουθοῦσίν | they
+> ἀκολουθεῖ | he/she/it | follow
+> ἀκολουθοῦσίν | they | they follow
 >> Past (imperfect)
-> ἠκολούθει | he/she/it
+> ἠκολούθει | he/she/it | was following, were following
 >> Future
-> ἀκολουθήσεις | you
-> ἀκολουθήσουσιν | they
+> ἀκολουθήσεις | you | you will follow
+> ἀκολουθήσουσιν | they | they will follow
 >> Aorist (past)
-> ἠκολούθησαν | they
+> ἠκολούθησαν | they | they followed, followed
 >> Present command
-> ἀκολουθείτω | let him/her
-> ἀκολούθει | you
+> ἀκολουθείτω | let him/her | he should follow
+> ἀκολούθει | you | do follow
 >> Aorist (past) infinitive (to …)
-> ἀκολουθῆσαι
+> ἀκολουθῆσαι |  | to follow
 >> Present participle (-ing)
-> ἀκολουθοῦντας | acc pl m
-> ἀκολουθοῦντα | acc sg m
-> ἀκολουθῶν | nom sg m
+> ἀκολουθοῦντας | acc pl m | following
+> ἀκολουθοῦντα | acc sg m | following
+> ἀκολουθῶν | nom sg m | following
 >> Aorist (past) participle (-ing)
-> ἀκολουθησάντων | gen pl m
+> ἀκολουθησάντων | gen pl m | having followed
 
 ἀκούω **akouō** *v.* — to hear
 >> Present
-> ἀκούω | I
-> ἀκούεις | you
-> ἀκούει | he/she/it
-> ἀκούετε | you (pl)
-> ἀκούουσιν | they
+> ἀκούω | I | i hear
+> ἀκούεις | you | you hear
+> ἀκούει | he/she/it | hears, does listen, he listens, listen
+> ἀκούετε | you (pl) | hear, do you listen, you hear
+> ἀκούουσιν | they | they listen
 >> Future
-> ἀκούσει | he/she/it
-> ἀκούσουσιν | they
+> ἀκούσει | he/she/it | he will hear
+> ἀκούσουσιν | they | will hear, they will listen
 >> Aorist (past)
-> ἤκουσα | I
-> ἤκουσάς | you
-> ἤκουσεν | he/she/it
-> ἠκούσαμεν | we
-> ἠκούσατε | you (pl)
-> ἤκουσαν | they
+> ἤκουσα | I | i have heard, i heard
+> ἤκουσάς | you | you have heard
+> ἤκουσεν | he/she/it | heard, he heard, she heard
+> ἠκούσαμεν | we | heard
+> ἠκούσατε | you (pl) | you have heard, you did listen, you heard
+> ἤκουσαν | they | heard, did listen, they heard
 >> Aorist (past), passive
-> ἠκούσθη | he/she/it
+> ἠκούσθη | he/she/it | it has been heard
 >> Perfect (has …)
-> ἀκηκόαμεν | we
-> ἀκηκόατε | you (pl)
+> ἀκηκόαμεν | we | have heard
+> ἀκηκόατε | you (pl) | have you heard
 >> Aorist (past) subjunctive (may …)
-> ἀκούσῃ | he/she/it
+> ἀκούσῃ | he/she/it | it shall hear, shall hear
 >> Present infinitive (to …)
-> ἀκούειν
+> ἀκούειν |  | to hear
 >> Present participle (-ing)
-> ἀκούων | nom sg m
+> ἀκούων | nom sg m | listening, hearing
 >> Aorist (past) participle (-ing)
-> ἀκουσάντων | gen pl m
-> ἀκούσαντες | nom pl m
-> ἀκούσας | nom sg m
+> ἀκουσάντων | gen pl m | having heard
+> ἀκούσαντες | nom pl m | having heard
+> ἀκούσας | nom sg m | having heard, having heard it
 >> Perfect (has …) participle (-ing)
-> ἀκηκοότας | acc pl m
+> ἀκηκοότας | acc pl m | having heard
 
 ἀλείφω **aleiphō** *v.* — to anoint
 >> Aorist (past)
-> ἤλειψεν | he/she/it
+> ἤλειψεν | he/she/it | anointed
 >> Aorist (past) participle (-ing)
-> ἀλείψασα | nom sg f
+> ἀλείψασα | nom sg f | having anointed
 
 ἀλήθεια **alētheia** *f.* — truth
-> ἀλήθεια | nom sg f
-> ἀληθείας | gen sg f
-> ἀληθείᾳ | dat sg f
-> ἀλήθειαν | acc sg f
+> ἀλήθεια | nom sg f | truth
+> ἀληθείας | gen sg f | truth, of truth
+> ἀληθείᾳ | dat sg f | truth
+> ἀλήθειαν | acc sg f | truth, the truth
 
 ἀληθής **alēthēs** *adj.* — true
-> ἀληθῆ | nom pl n / acc pl n
-> ἀληθής | nom sg f / nom sg m
-> ἀληθὲς | acc sg n
+> ἀληθῆ | nom pl n / acc pl n | true, truth
+> ἀληθής | nom sg f / nom sg m | true
+> ἀληθὲς | acc sg n | truly
 
 ἀληθινός **alēthinos** *adj.* — true
-> ἀληθινοὶ | nom pl m
-> ἀληθινή | nom sg f
-> ἀληθινός | nom sg m
-> ἀληθινόν | nom sg n / acc sg m
+> ἀληθινοὶ | nom pl m | true
+> ἀληθινή | nom sg f | true
+> ἀληθινός | nom sg m | true
+> ἀληθινόν | nom sg n / acc sg m | true
 
 ἀλλά **alla** *conj.* — but
-> ἀλλὰ
-> ἀλλ᾽
+> ἀλλὰ |  | instead, but, nevertheless
+> ἀλλ᾽ |  | but
 
 ἀλλήλων **allēlōn** *pron.* — one another
-> ἀλλήλων | gen pl m
-> ἀλλήλοις | dat pl m
-> ἀλλήλους | acc pl m
+> ἀλλήλων | gen pl m | one another, of one another
+> ἀλλήλοις | dat pl m | one another
+> ἀλλήλους | acc pl m | one another
 
 ἄλλος **allos** *adj.* — another
-> ἄλλοι | nom pl m
-> ἄλλα | nom pl n / acc pl n
-> ἄλλος | nom sg m
-> ἄλλο | nom sg n
-> ἄλλου | gen sg m
-> ἄλλους | acc pl m
-> ἄλλον | acc sg m
+> ἄλλοι | nom pl m | others, some, but others, other, the other
+> ἄλλα | nom pl n / acc pl n | another, other things, other
+> ἄλλος | nom sg m | one, another, other
+> ἄλλο | nom sg n | other
+> ἄλλου | gen sg m | other
+> ἄλλους | acc pl m | others
+> ἄλλον | acc sg m | another, other
 
 ἀλλότριος **allotrios** *adj.* — another’s
-> ἀλλοτρίων | gen pl m
-> ἀλλοτρίῳ | dat sg m
+> ἀλλοτρίων | gen pl m | of strangers
+> ἀλλοτρίῳ | dat sg m | after a stranger
 
 ἁμαρτάνω **hamartanō** *v.* — to sin
 >> Aorist (past)
-> ἥμαρτεν | he/she/it
+> ἥμαρτεν | he/she/it | sinned
 >> Present command
-> ἁμάρτανε | you
+> ἁμάρτανε | you | do sin
 
 ἁμαρτία **hamartia** *f.* — sin
-> ἁμαρτία | nom sg f
-> ἁμαρτίας | gen sg f / acc pl f
-> ἁμαρτίαις | dat pl f
-> ἁμαρτίᾳ | dat sg f
-> ἁμαρτίαν | acc sg f
+> ἁμαρτία | nom sg f | sin
+> ἁμαρτίας | gen sg f / acc pl f | sin, sins
+> ἁμαρτίαις | dat pl f | sins
+> ἁμαρτίᾳ | dat sg f | sin
+> ἁμαρτίαν | acc sg f | sin
 
 ἁμαρτωλός **hamartōlos** *adj.* — sinful
-> ἁμαρτωλός | nom sg m
-> ἁμαρτωλῶν | gen pl m
+> ἁμαρτωλός | nom sg m | sinful, a sinner
+> ἁμαρτωλῶν | gen pl m | to sinners
 
 ἀμήν **amēn** *interj.* — amen
-> ἀμὴν
+> ἀμὴν |  | amen
 
 ἄμπελος **ampelos** *f.* — vine
-> ἄμπελος | nom sg f
-> ἀμπέλῳ | dat sg f
+> ἄμπελος | nom sg f | vine
+> ἀμπέλῳ | dat sg f | vine
 
 ἄν **an** *cond.* — if
-> ἄν
+> ἄν |  | maybe, then would, would, if
 
 ἀναβαίνω **anabainō** *v.* — to ascend
 >> Present
-> ἀναβαίνω | I
+> ἀναβαίνω | I | am going up, i am ascending
 >> Aorist (past)
-> ἀνέβη | he/she/it
-> ἀνέβησαν | they
+> ἀνέβη | he/she/it | went up
+> ἀνέβησαν | they | had gone up, went up
 >> Perfect (has …)
-> ἀναβέβηκα | I
-> ἀναβέβηκεν | he/she/it
+> ἀναβέβηκα | I | have i ascended
+> ἀναβέβηκεν | he/she/it | has gone up
 >> Aorist (past) command
-> ἀνάβητε | you (pl)
+> ἀνάβητε | you (pl) | do go up
 >> Present participle (-ing)
-> ἀναβαίνοντας | acc pl m
-> ἀναβαίνοντα | acc sg m
-> ἀναβαινόντων | gen pl m
-> ἀναβαίνων | nom sg m
+> ἀναβαίνοντας | acc pl m | ascending
+> ἀναβαίνοντα | acc sg m | ascending
+> ἀναβαινόντων | gen pl m | coming up
+> ἀναβαίνων | nom sg m | climbing up
 
 ἀναβλέπω **anablepō** *v.* — to look up/again
 >> Aorist (past)
-> ἀνέβλεψα | I
-> ἀνέβλεψεν | he/she/it
+> ἀνέβλεψα | I | i received sight
+> ἀνέβλεψεν | he/she/it | he had received sight, received sight
 >> Aorist (past) participle (-ing)
-> ἀναβλέψαντος | gen sg m
+> ἀναβλέψαντος | gen sg m | having received sight
 
 ἀναγγέλλω **anangellō** *v.* — to report
 >> Future
-> ἀναγγελεῖ | he/she/it
+> ἀναγγελεῖ | he/she/it | he will tell, he will declare, will disclose
 >> Aorist (past)
-> ἀνήγγειλεν | he/she/it
+> ἀνήγγειλεν | he/she/it | told
 
 ἀνάκειμαι **anakeimai** *v.* — to recline
 >> Present participle (-ing)
-> ἀνακειμένοις | dat pl m
-> ἀνακειμένων | gen pl m
-> ἀνακείμενος | nom sg m
+> ἀνακειμένοις | dat pl m | reclining
+> ἀνακειμένων | gen pl m | reclining
+> ἀνακείμενος | nom sg m | reclining
 
 ἀνακύπτω **anakuptō** *v.* — to straighten up
 >> Aorist (past)
-> ἀνέκυψεν | he/she/it
+> ἀνέκυψεν | he/she/it | he stood up
 >> Aorist (past) participle (-ing)
-> ἀνακύψας | nom sg m
+> ἀνακύψας | nom sg m | having lifted up
 
 ἀναπίπτω **anapiptō** *v.* — to recline
 >> Aorist (past)
-> ἀνέπεσεν | he/she/it
-> ἀνέπεσαν | they
+> ἀνέπεσεν | he/she/it | he reclined, had reclined
+> ἀνέπεσαν | they | reclined
 >> Aorist (past) infinitive (to …)
-> ἀναπεσεῖν
+> ἀναπεσεῖν |  | to recline
 >> Aorist (past) participle (-ing)
-> ἀναπεσὼν | nom sg m
+> ἀναπεσὼν | nom sg m | having leaned
 
 ἀνάστασις **anastasis** *f.* — resurrection
-> ἀνάστασις | nom sg f
-> ἀναστάσει | dat sg f
-> ἀνάστασιν | acc sg f
+> ἀνάστασις | nom sg f | resurrection
+> ἀναστάσει | dat sg f | resurrection
+> ἀνάστασιν | acc sg f | resurrection, the resurrection
 
 Ἀνδρέας **Andreas** *name* — Andrew
-> Ἀνδρέας | nom sg m
-> Ἀνδρέου | gen sg m
-> Ἀνδρέᾳ | dat sg m
+> Ἀνδρέας | nom sg m | Andrew
+> Ἀνδρέου | gen sg m | of Andrew
+> Ἀνδρέᾳ | dat sg m | Andrew
 
 ἀνήρ **anēr** *m.* — man
-> ἄνδρες | nom pl m
-> ἀνήρ | nom sg m
-> ἀνδρὸς | gen sg m
-> ἄνδρας | acc pl m
-> ἄνδρα | acc sg m
+> ἄνδρες | nom pl m | men
+> ἀνήρ | nom sg m | a man, husband
+> ἀνδρὸς | gen sg m | of man
+> ἄνδρας | acc pl m | husbands
+> ἄνδρα | acc sg m | husband, a husband
 
 ἄνθρωπος **anthrōpos** *m.* — a human
-> ἄνθρωποι | nom pl m
-> ἄνθρωπος | nom sg m
-> ἀνθρώπων | gen pl m
-> ἀνθρώπου | gen sg m
-> ἀνθρώποις | dat pl m
-> ἀνθρώπῳ | dat sg m
-> ἀνθρώπους | acc pl m
-> ἄνθρωπον | acc sg m
+> ἄνθρωποι | nom pl m | men, people
+> ἄνθρωπος | nom sg m | a man, man
+> ἀνθρώπων | gen pl m | of men, men
+> ἀνθρώπου | gen sg m | of Man, man
+> ἀνθρώποις | dat pl m | men
+> ἀνθρώπῳ | dat sg m | man
+> ἀνθρώπους | acc pl m | men
+> ἄνθρωπον | acc sg m | man, a man
 
 ἀνίστημι **anistēmi** *v.* — to arise
 >> Future
-> ἀναστήσω | I
+> ἀναστήσω | I | will raise up
 >> Future, middle
-> ἀναστήσεται | he/she/it
+> ἀναστήσεται | he/she/it | will rise again, he will rise again
 >> Aorist (past)
-> ἀνέστη | he/she/it
+> ἀνέστη | he/she/it | she rose up
 >> Aorist (past) subjunctive (may …)
-> ἀναστήσω | I
+> ἀναστήσω | I | may raise up
 >> Aorist (past) infinitive (to …)
-> ἀναστῆναι
+> ἀναστῆναι |  | to rise
 
 Ἄννας **Annas** *name* — Annas
-> Ἅννας | nom sg m
-> Ἅνναν | acc sg m
+> Ἅννας | nom sg m | Annas
+> Ἅνναν | acc sg m | Annas
 
 ἀνοίγω **anoigō** *v.* — to open
 >> Present
-> ἀνοίγει | he/she/it
+> ἀνοίγει | he/she/it | opens
 >> Aorist (past)
-> ἀνέῳξεν | he/she/it
-> ἤνοιξεν | he/she/it
-> ἠνέῳξέν | he/she/it
+> ἀνέῳξεν | he/she/it | opened, he opened
+> ἤνοιξεν | he/she/it | opened, opened he, he opened
+> ἠνέῳξέν | he/she/it | he opened, opened
 >> Aorist (past), passive
-> ἠνεῴχθησάν | they
+> ἠνεῴχθησάν | they | were opened
 >> Aorist (past) infinitive (to …)
-> ἀνοῖξαι
+> ἀνοῖξαι |  | to open
 >> Aorist (past) participle (-ing)
-> ἀνοίξας | nom sg m
+> ἀνοίξας | nom sg m | having opened
 >> Perfect (has …) participle (-ing)
-> ἀνεῳγότα | acc sg m
+> ἀνεῳγότα | acc sg m | having opened
 
 ἀντλέω **antleō** *v.* — to draw
 >> Aorist (past) command
-> ἀντλήσατε | you (pl)
+> ἀντλήσατε | you (pl) | do draw out
 >> Present infinitive (to …)
-> ἀντλεῖν
+> ἀντλεῖν |  | to draw
 >> Aorist (past) infinitive (to …)
-> ἀντλῆσαι
+> ἀντλῆσαι |  | to draw
 >> Perfect (has …) participle (-ing)
-> ἠντληκότες | nom pl m
+> ἠντληκότες | nom pl m | having drawn
 
 ἀπέρχομαι **aperchomai** *v.* — to go away
 >> Future
-> ἀπελευσόμεθα | we
+> ἀπελευσόμεθα | we | will we go
 >> Aorist (past)
-> ἀπῆλθεν | he/she/it
-> ἀπῆλθον | they
+> ἀπῆλθεν | he/she/it | went away, went, he went, he departed, she went away, has gone
+> ἀπῆλθον | they | went away, went, they drew
 >> Pluperfect (had …)
-> ἀπεληλύθεισαν | they
+> ἀπεληλύθεισαν | they | had gone away
 >> Aorist (past) subjunctive (may …)
-> ἀπέλθω | I
+> ἀπέλθω | I | may go away, i shall go away
 >> Aorist (past) participle (-ing)
-> ἀπελθὼν | nom sg m
+> ἀπελθὼν | nom sg m | having gone, having gone away
 
 ἀπό **apo** *prep.* — away from
-> ἀπὸ
-> ἀπ᾽
-> ἀφ᾽
+> ἀπὸ |  | from, of, away
+> ἀπ᾽ |  | of, from, by
+> ἀφ᾽ |  | of, from
 
 ἀποθνήσκω **apothnēskō** *v.* — to die
 >> Present
-> ἀποθνῄσκει | he/she/it
+> ἀποθνῄσκει | he/she/it | dies, he dies
 >> Future
-> ἀποθανεῖσθε | you (pl)
+> ἀποθανεῖσθε | you (pl) | you will die
 >> Aorist (past)
-> ἀπέθανεν | he/she/it
-> ἀπέθανον | they
+> ἀπέθανεν | he/she/it | died, has died, be dead, have died
+> ἀπέθανον | they | died
 >> Aorist (past) subjunctive (may …)
-> ἀποθάνῃ | he/she/it
-> ἀποθάνωμεν | we
+> ἀποθάνῃ | he/she/it | may die, he shall die, may have died, shall die, it shall die
+> ἀποθάνωμεν | we | we may die
 >> Present infinitive (to …)
-> ἀποθνῄσκειν
+> ἀποθνῄσκειν |  | to die
 >> Aorist (past) infinitive (to …)
-> ἀποθανεῖν
+> ἀποθανεῖν |  | to die
 
 ἀποκρίνω **apokrinō** *v.* — to answer
 >> Present
-> ἀποκρίνῃ | you
-> ἀποκρίνεται | he/she/it
+> ἀποκρίνῃ | you | answer you
+> ἀποκρίνεται | he/she/it | answered, answers
 >> Aorist (past)
-> ἀπεκρίθη | he/she/it
-> ἀπεκρίνατο | he/she/it
-> ἀπεκρίθησαν | they
+> ἀπεκρίθη | he/she/it | he answered, answered
+> ἀπεκρίνατο | he/she/it | answered, he answered
+> ἀπεκρίθησαν | they | answered, they answered
 
 ἀποκτείνω **apokteinō** *v.* — to kill
 >> Future
-> ἀποκτενεῖ | he/she/it
+> ἀποκτενεῖ | he/she/it | will he kill
 >> Aorist (past) subjunctive (may …)
-> ἀποκτείνωσιν | they
+> ἀποκτείνωσιν | they | they may kill
 >> Aorist (past) infinitive (to …)
-> ἀποκτεῖναι
+> ἀποκτεῖναι |  | to kill, to put to death
 >> Aorist (past) participle (-ing)
-> ἀποκτείνας | nom sg m
+> ἀποκτείνας | nom sg m | having killed
 
 ἀπολλύω **apolluō** *v.* — to destroy
 >> Present
-> ἀπολλύει | he/she/it
+> ἀπολλύει | he/she/it | loses
 >> Aorist (past)
-> ἀπώλεσα | I
+> ἀπώλεσα | I | i lost
 >> Aorist (past), middle
-> ἀπώλετο | he/she/it
+> ἀπώλετο | he/she/it | has perished
 >> Aorist (past) subjunctive (may …)
-> ἀπολέσω | I
-> ἀπολέσῃ | he/she/it
+> ἀπολέσω | I | i may lose
+> ἀπολέσῃ | he/she/it | shall destroy
 >> Aorist (past) subjunctive (may …), middle
-> ἀπόληται | he/she/it
-> ἀπόλωνται | they
+> ἀπόληται | he/she/it | may perish, may be lost
+> ἀπόλωνται | they | shall they perish
 >> Present participle (-ing), middle
-> ἀπολλυμένην | acc sg f
+> ἀπολλυμένην | acc sg f | is perishing
 
 ἀπολύω **apoluō** *v.* — release
 >> Aorist (past) subjunctive (may …)
-> ἀπολύσω | I
-> ἀπολύσῃς | you
+> ἀπολύσω | I | i may release
+> ἀπολύσῃς | you | you shall release
 >> Aorist (past) infinitive (to …)
-> ἀπολῦσαι
+> ἀπολῦσαι |  | to release
 
 ἀποστέλλω **apostellō** *v.* — to send
 >> Aorist (past)
-> ἀπέστειλα | I
-> ἀπέστειλας | you
-> ἀπέστειλεν | he/she/it
-> ἀπέστειλαν | they
+> ἀπέστειλα | I | sent
+> ἀπέστειλας | you | sent, you have sent, you sent
+> ἀπέστειλεν | he/she/it | sent, has sent, he sent
+> ἀπέστειλαν | they | sent
 >> Perfect (has …)
-> ἀπέσταλκεν | he/she/it
-> ἀπεστάλκατε | you (pl)
+> ἀπέσταλκεν | he/she/it | has sent, has has sent forth
+> ἀπεστάλκατε | you (pl) | have sent
 >> Perfect (has …) participle (-ing), passive
-> ἀπεσταλμένοι | nom pl m
-> ἀπεσταλμένος | nom sg m
+> ἀπεσταλμένοι | nom pl m | sent
+> ἀπεσταλμένος | nom sg m | sent
 
 ἀποσυνάγωγος **aposunagōgos** *adj.* — excommunicated
-> ἀποσυνάγωγοι | nom pl m
-> ἀποσυνάγωγος | nom sg m
-> ἀποσυναγώγους | acc pl m
+> ἀποσυνάγωγοι | nom pl m | put out of the synagogue
+> ἀποσυνάγωγος | nom sg m | expelled from the synagogue
+> ἀποσυναγώγους | acc pl m | out of the synagogues
 
 ἀριστάω **aristaō** *v.* — to eat early meal
 >> Aorist (past)
-> ἠρίστησαν | they
+> ἠρίστησαν | they | they had dined
 >> Aorist (past) command
-> ἀριστήσατε | you (pl)
+> ἀριστήσατε | you (pl) | do have breakfast
 
 ἀρκέω **arkeō** *v.* — be sufficient
 >> Present
-> ἀρκεῖ | he/she/it
-> ἀρκοῦσιν | they
+> ἀρκεῖ | he/she/it | it is enough
+> ἀρκοῦσιν | they | are sufficient
 
 ἀρνέομαι **arneomai** *v.* — to deny
 >> Future
-> ἀρνήσῃ | you
+> ἀρνήσῃ | you | you will deny
 >> Aorist (past)
-> ἠρνήσατο | he/she/it
+> ἠρνήσατο | he/she/it | denied
 
 ἁρπάζω **harpazō** *v.* — to seize
 >> Present
-> ἁρπάζει | he/she/it
+> ἁρπάζει | he/she/it | snatches
 >> Future
-> ἁρπάσει | he/she/it
+> ἁρπάσει | he/she/it | will seize
 >> Present infinitive (to …)
-> ἁρπάζειν
+> ἁρπάζειν |  | to seize
 
 ἄρτος **artos** *m.* — bread
-> ἄρτοι | nom pl m
-> ἄρτος | nom sg m
-> ἄρτων | gen pl m
-> ἄρτου | gen sg m
-> ἄρτους | acc pl m
-> ἄρτον | acc sg m
+> ἄρτοι | nom pl m | of loaves
+> ἄρτος | nom sg m | bread
+> ἄρτων | gen pl m | loaves
+> ἄρτου | gen sg m | bread
+> ἄρτους | acc pl m | bread, loaves
+> ἄρτον | acc sg m | bread
 
 ἀρχή **archē** *f.* — beginning
-> ἀρχῆς | gen sg f
-> ἀρχῇ | dat sg f
-> ἀρχὴν | acc sg f
+> ἀρχῆς | gen sg f | beginning, the beginning
+> ἀρχῇ | dat sg f | beginning
+> ἀρχὴν | acc sg f | beginning
 
 ἀρχιερεύς **archiereus** *m.* — high-priest
-> ἀρχιερεῖς | nom pl m / acc pl m
-> ἀρχιερεὺς | nom sg m
-> ἀρχιερέων | gen pl m
-> ἀρχιερέως | gen sg m
-> ἀρχιερεῖ | dat sg m
-> ἀρχιερέα | acc sg m
+> ἀρχιερεῖς | nom pl m / acc pl m | chief priests
+> ἀρχιερεὺς | nom sg m | high priest, the high priest
+> ἀρχιερέων | gen pl m | chief priests
+> ἀρχιερέως | gen sg m | high priest
+> ἀρχιερεῖ | dat sg m | high priest
+> ἀρχιερέα | acc sg m | high priest
 
 ἀρχιτρίκλινος **architriklinos** *m.* — head waiter
-> ἀρχιτρίκλινος | nom sg m
-> ἀρχιτρικλίνῳ | dat sg m
+> ἀρχιτρίκλινος | nom sg m | master of the feast
+> ἀρχιτρικλίνῳ | dat sg m | master of the feast
 
 ἄρχω **archō** *v.* — be first
 >> Aorist (past)
-> ἤρξατο | he/she/it
+> ἤρξατο | he/she/it | he began
 >> Aorist (past) participle (-ing), middle
-> ἀρξάμενοι | nom pl m
+> ἀρξάμενοι | nom pl m | having begun
 
 ἄρχων **archōn** *m.* — ruler
-> ἄρχοντες | nom pl m
-> ἄρχων | nom sg m
-> ἀρχόντων | gen pl m
+> ἄρχοντες | nom pl m | rulers
+> ἄρχων | nom sg m | a ruler, prince, ruler
+> ἀρχόντων | gen pl m | rulers
 
 ἀσθένεια **astheneia** *f.* — weak
-> ἀσθένεια | nom sg f
-> ἀσθενείᾳ | dat sg f
+> ἀσθένεια | nom sg f | sickness
+> ἀσθενείᾳ | dat sg f | infirmity
 
 ἀσθενέω **astheneō** *v.* — weak
 >> Present
-> ἀσθενεῖ | he/she/it
+> ἀσθενεῖ | he/she/it | was being sick, he is sick
 >> Past (imperfect)
-> ἠσθένει | he/she/it
+> ἠσθένει | he/she/it | was sick
 >> Present participle (-ing)
-> ἀσθενούντων | gen pl m
-> ἀσθενῶν | nom sg m
+> ἀσθενούντων | gen pl m | ailing, being sick
+> ἀσθενῶν | nom sg m | ailing
 
 αὐλή **aulē** *f.* — palace/courtyard
-> αὐλῆς | gen sg f
-> αὐλὴν | acc sg f
+> αὐλῆς | gen sg f | fold
+> αὐλὴν | acc sg f | fold, court
 
 αὐτός **autos** *pron.* — it/s/he
-> αὐτοὶ | nom pl m
-> αὐτά | nom pl n / acc pl n
-> αὐτός | nom sg m
-> αὐτῶν | gen pl m / gen pl n
-> αὐτῆς | gen sg f
-> αὐτοῦ | gen sg m / gen sg n
-> αὐταῖς | dat pl f
-> αὐτοῖς | dat pl m / dat pl n
-> αὐτῇ | dat sg f
-> αὐτῷ | dat sg m / dat sg n
-> αὐτάς | acc pl f
-> αὐτούς | acc pl m
-> αὐτήν | acc sg f
-> αὐτόν | acc sg m
-> αὐτό | acc sg n
+> αὐτοὶ | nom pl m | yourselves, we ourselves, themselves, they themselves
+> αὐτά | nom pl n / acc pl n | them, same, themselves
+> αὐτός | nom sg m | he himself, on his part, himself, it
+> αὐτῶν | gen pl m / gen pl n | of them, them, to them, their, of these, those
+> αὐτῆς | gen sg f | her, of her, it
+> αὐτοῦ | gen sg m / gen sg n | him, of him, his, for him, when he, himself, it, of it, on him, to him, of his
+> αὐταῖς | dat pl f | them
+> αὐτοῖς | dat pl m / dat pl n | to them, them, for them
+> αὐτῇ | dat sg f | to her, after her, her
+> αὐτῷ | dat sg m / dat sg n | him, to him, with him, after him, in him, as him, for him, it
+> αὐτάς | acc pl f | them
+> αὐτούς | acc pl m | them, their
+> αὐτήν | acc sg f | her, it
+> αὐτόν | acc sg m | him, his, of his, itself, it
+> αὐτό | acc sg n | it, him
 
 ἀφίημι **aphiēmi** *v.* — leave
 >> Present
-> ἀφίημι | I
-> ἀφίησιν | he/she/it
+> ἀφίημι | I | i leave
+> ἀφίησιν | he/she/it | he leaves
 >> Future
-> ἀφήσω | I
+> ἀφήσω | I | i will leave
 >> Aorist (past)
-> ἀφῆκεν | he/she/it
+> ἀφῆκεν | he/she/it | he left, left, he has left
 >> Perfect (has …), passive
-> ἀφέωνται | they
+> ἀφέωνται | they | they have been forgiven
 >> Aorist (past) subjunctive (may …)
-> ἀφῶμεν | we
-> ἀφῆτε | you (pl)
+> ἀφῶμεν | we | we shall let him alone
+> ἀφῆτε | you (pl) | you may leave, you may forgive
 >> Aorist (past) command
-> ἄφες | you
-> ἄφετε | you (pl)
+> ἄφες | you | do leave alone
+> ἄφετε | you (pl) | do allow
 
 
 ## Page 4 — B  (Β β) {#forms-beta}
 
 βάλλω **ballō** *v.* — throw
 >> Present
-> βάλλει | he/she/it
-> βάλλουσιν | they
+> βάλλει | he/she/it | he pours
+> βάλλουσιν | they | cast
 >> Aorist (past)
-> ἔβαλεν | he/she/it
-> ἔβαλον | they
+> ἔβαλεν | he/she/it | he cast
+> ἔβαλον | they | they cast
 >> Aorist (past), passive
-> ἐβλήθη | he/she/it
+> ἐβλήθη | he/she/it | he is thrown
 >> Aorist (past) subjunctive (may …)
-> βάλω | I
-> βάλῃ | he/she/it
-> βάλωσιν | they
+> βάλω | I | shall put
+> βάλῃ | he/she/it | he may put
+> βάλωσιν | they | they might cast
 >> Aorist (past) command
-> βαλέτω | let him/her
-> βάλε | you
-> βάλετε | you (pl)
+> βαλέτω | let him/her | he should cast
+> βάλε | you | do put, do put it
+> βάλετε | you (pl) | do cast
 >> Present participle (-ing), passive
-> βαλλόμενα | acc pl n
+> βαλλόμενα | acc pl n | being put into, being put into it
 >> Perfect (has …) participle (-ing)
-> βεβληκότος | gen sg m
+> βεβληκότος | gen sg m | having put
 >> Perfect (has …) participle (-ing), passive
-> βεβλημένος | nom sg m
+> βεβλημένος | nom sg m | cast
 
 βαπτίζω **baptizō** *v.* — to baptize
 >> Present
-> βαπτίζω | I
-> βαπτίζεις | you
-> βαπτίζει | he/she/it
+> βαπτίζω | I | baptize
+> βαπτίζεις | you | baptize you
+> βαπτίζει | he/she/it | baptizes
 >> Past (imperfect)
-> ἐβάπτιζεν | he/she/it
+> ἐβάπτιζεν | he/she/it | was baptizing
 >> Past (imperfect), passive
-> ἐβαπτίζοντο | they
+> ἐβαπτίζοντο | they | were being baptized
 >> Present infinitive (to …)
-> βαπτίζειν
+> βαπτίζειν |  | to baptize
 >> Present participle (-ing)
-> βαπτίζων | nom sg m
+> βαπτίζων | nom sg m | baptizing
 
 βάπτω **baptō** *v.* — to dip
 >> Future
-> βάψω | I
+> βάψω | I | will dip
 >> Aorist (past) participle (-ing)
-> βάψας | nom sg m
+> βάψας | nom sg m | having dipped
 
 Βαραββᾶς **Barabbas** *name* — Barabbas
-> Βαραββᾶς | nom sg m
-> Βαραββᾶν | acc sg m
+> Βαραββᾶς | nom sg m | Barabbas
+> Βαραββᾶν | acc sg m | Barabbas
 
 βασιλεία **basileia** *f.* — kingdom
-> βασιλεία | nom sg f
-> βασιλείαν | acc sg f
+> βασιλεία | nom sg f | kingdom
+> βασιλείαν | acc sg f | kingdom
 
 βασιλεύς **basileus** *m.* — king
-> βασιλεύς | nom sg m / voc sg m
-> βασιλέα | acc sg m
+> βασιλεύς | nom sg m / voc sg m | King, a king, king
+> βασιλέα | acc sg m | king, a king, King
 
 βασιλικός **basilikos** *adj.* — royal
-> βασιλικός | nom sg m
+> βασιλικός | nom sg m | royal official
 
 βαστάζω **bastazō** *v.* — to carry
 >> Past (imperfect)
-> ἐβάσταζεν | he/she/it
+> ἐβάσταζεν | he/she/it | he was pilfering
 >> Aorist (past)
-> ἐβάστασας | you
-> Ἐβάστασαν | they
+> ἐβάστασας | you | carried off
+> Ἐβάστασαν | they | took up
 >> Present infinitive (to …)
-> βαστάζειν
+> βαστάζειν |  | to bear them
 >> Present participle (-ing)
-> βαστάζων | nom sg m
+> βαστάζων | nom sg m | bearing
 
 Βηθανία **Bēthania** *f.* — Bethany
-> Βηθανία | nom sg f
-> Βηθανίας | gen sg f
-> Βηθανίᾳ | dat sg f
-> Βηθανίαν | acc sg f
+> Βηθανία | nom sg f | bethany
+> Βηθανίας | gen sg f | bethany
+> Βηθανίᾳ | dat sg f | bethany
+> Βηθανίαν | acc sg f | bethany
 
 Βηθσαϊδά **Bēthsaida** *noun* — Bethsaida
-> Βηθσαϊδά | gen sg f
+> Βηθσαϊδά | gen sg f | bethsaida
 
 βιβλίον **biblion** *n.* — scroll
-> βιβλίῳ | dat sg n
-> βιβλία | acc pl n
+> βιβλίῳ | dat sg n | book
+> βιβλία | acc pl n | books
 
 βλέπω **blepō** *v.* — to see
 >> Present
-> βλέπω | I
-> βλέπει | he/she/it
-> βλέπομεν | we
-> βλέπουσιν | they
+> βλέπω | I | i see
+> βλέπει | he/she/it | he sees, does he see, she sees, sees
+> βλέπομεν | we | we see
+> βλέπουσιν | they | they see
 >> Past (imperfect)
-> ἔβλεπον | they
+> ἔβλεπον | they | were looking
 >> Present subjunctive (may …)
-> βλέπῃ | he/she/it
-> βλέπωσιν | they
+> βλέπῃ | he/she/it | he shall see
+> βλέπωσιν | they | may see
 >> Present participle (-ing)
-> βλέποντες | nom pl m
-> βλέπων | nom sg m
+> βλέποντες | nom pl m | seeing
+> βλέπων | nom sg m | seeing
 
 βρῶσις **brōsis** *f.* — eating
-> βρῶσις | nom sg f
-> βρῶσιν | acc sg f
+> βρῶσις | nom sg f | food
+> βρῶσιν | acc sg f | food
 
 
 ## Page 5 — G  (Γ γ) {#forms-gamma}
 
 Γαλιλαία **Galilaia** *f.* — Galilee
-> Γαλιλαίας | gen sg f
-> Γαλιλαίᾳ | dat sg f
-> Γαλιλαίαν | acc sg f
+> Γαλιλαίας | gen sg f | of galilee, galilee
+> Γαλιλαίᾳ | dat sg f | galilee
+> Γαλιλαίαν | acc sg f | galilee
 
 γάμος **gamos** *m.* — wedding
-> γάμος | nom sg m
-> γάμον | acc sg m
+> γάμος | nom sg m | a wedding
+> γάμον | acc sg m | wedding
 
 γάρ **gar** *conj.* — for
-> γάρ
+> γάρ |  | for
 
 γεμίζω **gemizō** *v.* — to fill
 >> Aorist (past)
-> ἐγέμισαν | they
+> ἐγέμισαν | they | they filled, filled
 >> Aorist (past) command
-> γεμίσατε | you (pl)
+> γεμίσατε | you (pl) | do fill
 
 γεννάω **gennaō** *v.* — to beget
 >> Aorist (past), passive
-> ἐγεννήθης | you
-> ἐγεννήθη | he/she/it
-> ἐγεννήθησαν | they
+> ἐγεννήθης | you | were born
+> ἐγεννήθη | he/she/it | he was born, has been born
+> ἐγεννήθησαν | they | were born
 >> Perfect (has …), passive
-> γεγέννημαι | I
-> γεγεννήμεθα | we
+> γεγέννημαι | I | have been born
+> γεγεννήμεθα | we | have been born
 >> Aorist (past) subjunctive (may …)
-> γεννήσῃ | he/she/it
+> γεννήσῃ | he/she/it | she may bring forth
 >> Aorist (past) subjunctive (may …), passive
-> γεννηθῇ | he/she/it
+> γεννηθῇ | he/she/it | shall be born, he may be born
 >> Aorist (past) infinitive (to …), passive
-> γεννηθῆναι
+> γεννηθῆναι |  | to be born
 >> Perfect (has …) participle (-ing), passive
-> γεγεννημένου | gen sg m
-> γεγεννημένος | nom sg m
-> γεγεννημένον | nom sg n
+> γεγεννημένου | gen sg m | born
+> γεγεννημένος | nom sg m | born
+> γεγεννημένον | nom sg n | born
 
 γεύω **geuō** *v.* — to taste
 >> Aorist (past)
-> ἐγεύσατο | he/she/it
+> ἐγεύσατο | he/she/it | tasted
 >> Aorist (past) subjunctive (may …)
-> γεύσηται | he/she/it
+> γεύσηται | he/she/it | shall he taste
 
 γῆ **gē** *f.* — soil
-> γῆς | gen sg f
-> γῆν | acc sg f
+> γῆς | gen sg f | earth, land
+> γῆν | acc sg f | land, ground
 
 γίνομαι **ginomai** *v.* — to be
 >> Future
-> γενήσεται | he/she/it
-> γενήσεσθε | you (pl)
-> γενήσονται | they
+> γενήσεται | he/she/it | it will become, it will happen, will turn
+> γενήσεσθε | you (pl) | you will become
+> γενήσονται | they | they will become
 >> Aorist (past)
-> ἐγένετο | he/she/it
+> ἐγένετο | he/she/it | came into being, there came, became, came, took place, arose, it became, was, occurred, there was
 >> Perfect (has …)
-> γέγονας | you
-> γέγονεν | he/she/it
+> γέγονας | you | you have become, have you come
+> γέγονεν | he/she/it | has come into being, has, has come, has occurred
 >> Pluperfect (had …)
-> ἐγεγόνει | he/she/it
+> ἐγεγόνει | he/she/it | it had become
 >> Aorist (past) subjunctive (may …)
-> γένηται | he/she/it
-> γένησθε | you (pl)
-> γένωνται | they
+> γένηται | he/she/it | may happen, he shall be, it may happen
+> γένησθε | you (pl) | you may become
+> γένωνται | they | may become, they may be
 >> Present command
-> γίνου | you
+> γίνου | you | do be
 >> Aorist (past) infinitive (to …)
-> γενέσθαι
+> γενέσθαι |  | to be, to become, being, it comes to pass
 >> Perfect (has …) infinitive (to …)
-> γεγονέναι
+> γεγονέναι |  | to have been
 >> Present participle (-ing)
-> γινόμενον | acc sg m
-> γινομένου | gen sg n
+> γινόμενον | acc sg m | coming
+> γινομένου | gen sg n | taking place
 >> Aorist (past) participle (-ing)
-> γενομένης | gen sg f
+> γενομένης | gen sg f | having become
 >> Perfect (has …) participle (-ing), passive
-> γεγενημένον | acc sg n
+> γεγενημένον | acc sg n | became
 
 γινώσκω **ginōskō** *v.* — to know
 >> Present
-> γινώσκω | I
-> γινώσκεις | you
-> γινώσκει | he/she/it
-> γινώσκετε | you (pl)
-> γινώσκουσίν | they
+> γινώσκω | I | i know, know
+> γινώσκεις | you | know you, know
+> γινώσκει | he/she/it | knows, know
+> γινώσκετε | you (pl) | do you understand, do you know, you know, know
+> γινώσκουσίν | they | they know
 >> Past (imperfect)
-> ἐγίνωσκεν | he/she/it
+> ἐγίνωσκεν | he/she/it | was knowing
 >> Future
-> γνώσῃ | you
-> γνώσεται | he/she/it
-> γνώσεσθε | you (pl)
-> γνώσονται | they
+> γνώσῃ | you | you will know
+> γνώσεται | he/she/it | he will know
+> γνώσεσθε | you (pl) | you will know, will know
+> γνώσονται | they | will know
 >> Aorist (past)
-> ἔγνων | I
-> ἔγνω | he/she/it
-> ἔγνωσαν | they
+> ἔγνων | I | have known
+> ἔγνω | he/she/it | knew, has known
+> ἔγνωσαν | they | have recognized, they understood, knew, they know, they knew, have known
 >> Perfect (has …)
-> ἔγνωκα | I
-> ἔγνωκάς | you
-> ἐγνώκαμεν | we
-> ἐγνώκατε | you (pl)
-> ἔγνωκαν | they
+> ἔγνωκα | I | i have known
+> ἔγνωκάς | you | you have known
+> ἐγνώκαμεν | we | have known, we have known
+> ἐγνώκατε | you (pl) | you have known
+> ἔγνωκαν | they | they have known
 >> Present subjunctive (may …)
-> γινώσκῃ | he/she/it
-> γινώσκητε | you (pl)
-> γινώσκωσιν | they
+> γινώσκῃ | he/she/it | may know
+> γινώσκητε | you (pl) | may understand
+> γινώσκωσιν | they | they may know
 >> Aorist (past) subjunctive (may …)
-> γνῷ | he/she/it
-> γνῶτε | you (pl)
+> γνῷ | he/she/it | may know, shall know
+> γνῶτε | you (pl) | you may know
 >> Present infinitive (to …)
-> γινώσκειν
+> γινώσκειν |  | knowing
 >> Present participle (-ing)
-> γινώσκων | nom sg m
+> γινώσκων | nom sg m | knowing
 >> Aorist (past) participle (-ing)
-> γνοὺς | nom sg m
+> γνοὺς | nom sg m | having known
 
 γνωρίζω **gnōrizō** *v.* — to make known
 >> Future
-> γνωρίσω | I
+> γνωρίσω | I | will make known, will make it known
 >> Aorist (past)
-> ἐγνώρισα | I
+> ἐγνώρισα | I | i have made known, i made known
 
 γογγύζω **gonguzō** *v.* — to murmur
 >> Present
-> γογγύζουσιν | they
+> γογγύζουσιν | they | are grumbling
 >> Past (imperfect)
-> Ἐγόγγυζον | they
+> Ἐγόγγυζον | they | were grumbling
 >> Present command
-> γογγύζετε | you (pl)
+> γογγύζετε | you (pl) | do grumble
 >> Present participle (-ing)
-> γογγύζοντος | gen sg m
+> γογγύζοντος | gen sg m | murmuring
 
 γράμμα **gramma** *n.* — something written
-> γράμμασιν | dat pl n
-> γράμματα | acc pl n
+> γράμμασιν | dat pl n | writings
+> γράμματα | acc pl n | writings
 
 γραφή **graphē** *f.* — a writing
-> γραφή | nom sg f
-> γραφῇ | dat sg f
-> γραφάς | acc pl f
-> γραφὴν | acc sg f
+> γραφή | nom sg f | scripture
+> γραφῇ | dat sg f | scripture
+> γραφάς | acc pl f | scriptures
+> γραφὴν | acc sg f | scripture
 
 γράφω **graphō** *v.* — to write
 >> Past (imperfect)
-> ἔγραφεν | he/she/it
+> ἔγραφεν | he/she/it | he was writing
 >> Aorist (past)
-> ἔγραψεν | he/she/it
+> ἔγραψεν | he/she/it | wrote of, wrote
 >> Perfect (has …)
-> γέγραφα | I
+> γέγραφα | I | i have written
 >> Perfect (has …), passive
-> γέγραπται | he/she/it
+> γέγραπται | he/she/it | it has been written, have been written
 >> Present subjunctive (may …), passive
-> γράφηται | he/she/it
+> γράφηται | he/she/it | they shall be written
 >> Present command
-> γράφε | you
+> γράφε | you | do write
 >> Present participle (-ing), passive
-> γραφόμενα | acc pl n
+> γραφόμενα | acc pl n | to be written
 >> Aorist (past) participle (-ing)
-> γράψας | nom sg m
+> γράψας | nom sg m | having written
 >> Perfect (has …) participle (-ing), passive
-> γεγραμμένα | nom pl n
-> γεγραμμένος | nom sg m
-> γεγραμμένον | nom sg n
+> γεγραμμένα | nom pl n | written
+> γεγραμμένος | nom sg m | written
+> γεγραμμένον | nom sg n | written
 
 γυνή **gunē** *f.* — woman
-> γυνή | nom sg f
-> γυναικὸς | gen sg f
-> γυναικὶ | dat sg f
-> γυναῖκα | acc sg f
-> γύναι | voc sg f
+> γυνή | nom sg f | a woman, woman
+> γυναικὸς | gen sg f | a woman, woman
+> γυναικὶ | dat sg f | to the woman
+> γυναῖκα | acc sg f | a woman
+> γύναι | voc sg f | woman, o woman
 
 
 ## Page 6 — D  (Δ δ) {#forms-delta}
 
 δάκτυλος **daktulos** *m.* — finger
-> δακτύλῳ | dat sg m
-> δάκτυλόν | acc sg m
+> δακτύλῳ | dat sg m | with finger, with his finger
+> δάκτυλόν | acc sg m | finger
 
 δέ **de** *conj.* — then
-> δέ
-> δ᾽
+> δέ |  | however, then, and, now, but, also
+> δ᾽ |  | however
 
 δεῖ **dei** *v.* — be necessary
 >> Present
-> δεῖ | he/she/it
+> δεῖ | he/she/it | it is necessary for, it behooves, it is necessary
 >> Past (imperfect)
-> ἔδει | he/she/it
+> ἔδει | he/she/it | it was necessary for
 
 δεικνύω **deiknuō** *v.* — to show
 >> Present
-> δεικνύεις | you
-> δείκνυσιν | he/she/it
+> δεικνύεις | you | show you
+> δείκνυσιν | he/she/it | shows
 >> Future
-> δείξει | he/she/it
+> δείξει | he/she/it | he will show
 >> Aorist (past)
-> ἔδειξα | I
-> ἔδειξεν | he/she/it
+> ἔδειξα | I | i have shown
+> ἔδειξεν | he/she/it | he showed
 >> Aorist (past) command
-> δεῖξον | you
+> δεῖξον | you | do show
 
 δεῖπνον **deipnon** *n.* — dinner
-> δείπνου | gen sg n
-> δείπνῳ | dat sg n
-> δεῖπνον | acc sg n
+> δείπνου | gen sg n | supper
+> δείπνῳ | dat sg n | supper
+> δεῖπνον | acc sg n | a supper
 
 δεξιός **dexios** *adj.* — right
-> δεξιὰ | acc pl n
-> δεξιόν | acc sg n
+> δεξιὰ | acc pl n | right
+> δεξιόν | acc sg n | right
 
 δεύτερος **deuteros** *adj.* — secondly
-> δευτέρου | gen sg n
-> δεύτερον | acc sg n
+> δευτέρου | gen sg n | a second time
+> δεύτερον | acc sg n | a second time, second, the second
 
 δέω **deō** *v.* — to bind
 >> Aorist (past)
-> ἔδησαν | they
+> ἔδησαν | they | bound
 >> Perfect (has …) participle (-ing), passive
-> δεδεμένον | acc sg m
-> δεδεμένος | nom sg m
+> δεδεμένον | acc sg m | bound
+> δεδεμένος | nom sg m | bound
 
 διά **dia** *prep.* — through/because of
-> διὰ
-> δι᾽
+> διὰ |  | through, because of, on account of
+> δι᾽ |  | through, because of, for sake of, on account of, throughout
 
 διάβολος **diabolos** *adj.* — devilish/the Devil
-> διάβολός | nom sg m
-> διαβόλου | gen sg m
+> διάβολός | nom sg m | a devil
+> διαβόλου | gen sg m | devil
 
 διαζώννυμι **diazōnnumi** *v.* — to tie around
 >> Aorist (past)
-> διέζωσεν | he/she/it
+> διέζωσεν | he/she/it | he girded
 >> Aorist (past), middle
-> διεζώσατο | he/she/it
+> διεζώσατο | he/she/it | put on
 >> Perfect (has …) participle (-ing), middle
-> διεζωσμένος | nom sg m
+> διεζωσμένος | nom sg m | having girded himself
 
 διακονέω **diakoneō** *v.* — to serve
 >> Past (imperfect)
-> διηκόνει | he/she/it
+> διηκόνει | he/she/it | was serving
 >> Present subjunctive (may …)
-> διακονῇ | he/she/it
+> διακονῇ | he/she/it | shall serve
 
 διάκονος **diakonos** *m.* — servant
-> διάκονοι | nom pl m
-> διάκονος | nom sg m
-> διακόνοις | dat pl m
+> διάκονοι | nom pl m | servants
+> διάκονος | nom sg m | servant
+> διακόνοις | dat pl m | servants
 
 διδάσκαλος **didaskalos** *m.* — teacher
-> διδάσκαλος | nom sg m
-> διδάσκαλε | voc sg m
+> διδάσκαλος | nom sg m | a teacher, teacher, Teacher
+> διδάσκαλε | voc sg m | Teacher
 
 διδάσκω **didaskō** *v.* — to teach
 >> Present
-> διδάσκεις | you
+> διδάσκεις | you | teach
 >> Past (imperfect)
-> ἐδίδασκεν | he/she/it
+> ἐδίδασκεν | he/she/it | was teaching, he was teaching
 >> Future
-> διδάξει | he/she/it
+> διδάξει | he/she/it | will teach
 >> Aorist (past)
-> ἐδίδαξα | I
-> ἐδίδαξέν | he/she/it
+> ἐδίδαξα | I | taught
+> ἐδίδαξέν | he/she/it | taught
 >> Present infinitive (to …)
-> διδάσκειν
+> διδάσκειν |  | to teach
 >> Present participle (-ing)
-> διδάσκων | nom sg m
+> διδάσκων | nom sg m | teaching
 
 διδαχή **didachē** *f.* — teaching
-> διδαχὴ | nom sg f
-> διδαχῆς | gen sg f
+> διδαχὴ | nom sg f | teaching
+> διδαχῆς | gen sg f | teaching
 
 δίδωμι **didōmi** *v.* — to give
 >> Present
-> δίδωμι | I
-> δίδωσιν | he/she/it
+> δίδωμι | I | give, i give
+> δίδωσιν | he/she/it | he gives, gives, gives it
 >> Past (imperfect)
-> ἐδίδοσαν | they
+> ἐδίδοσαν | they | they were giving
 >> Future
-> δώσω | I
-> δώσει | he/she/it
+> δώσω | I | will give, i will give
+> δώσει | he/she/it | will give, he will give
 >> Aorist (past)
-> ἔδωκα | I
-> ἔδωκας | you
-> ἔδωκεν | he/she/it
+> ἔδωκα | I | i gave
+> ἔδωκας | you | you gave
+> ἔδωκεν | he/she/it | he gave, gave, has given, did give
 >> Aorist (past), passive
-> ἐδόθη | he/she/it
+> ἐδόθη | he/she/it | was given, given
 >> Perfect (has …)
-> δέδωκα | I
-> δέδωκας | you
-> δέδωκεν | he/she/it
+> δέδωκα | I | i have given, have given
+> δέδωκας | you | you have given
+> δέδωκεν | he/she/it | has given, he has given
 >> Pluperfect (had …)
-> δεδώκεισαν | they
+> δεδώκεισαν | they | had given
 >> Aorist (past) subjunctive (may …)
-> δώσῃ | he/she/it
-> δῷ | he/she/it
-> δῶμεν | we
+> δώσῃ | he/she/it | he may give
+> δῷ | he/she/it | he may give
+> δῶμεν | we | we may give
 >> Aorist (past) command
-> δός | you
+> δός | you | do give
 >> Aorist (past) infinitive (to …)
-> δοῦναι
+> δοῦναι |  | to give
 >> Present participle (-ing)
-> διδοὺς | nom sg m
+> διδοὺς | nom sg m | giving
 >> Perfect (has …) participle (-ing), passive
-> δεδομένον | nom sg n
+> δεδομένον | nom sg n | given, granted
 
 διέρχομαι **dierchomai** *v.* — to pass through
 >> Present subjunctive (may …)
-> διέρχωμαι | I
+> διέρχωμαι | I | i may come
 >> Present infinitive (to …)
-> διέρχεσθαι
+> διέρχεσθαι |  | to pass
 
 δίκαιος **dikaios** *adj.* — just
-> δικαία | nom sg f
-> δικαίαν | acc sg f
-> δίκαιε | voc sg m
+> δικαία | nom sg f | just
+> δικαίαν | acc sg f | righteous
+> δίκαιε | voc sg m | righteous
 
 διψάω **dipsaō** *v.* — to thirst
 >> Present
-> διψῶ | I
+> διψῶ | I | i thirst
 >> Future
-> διψήσει | he/she/it
+> διψήσει | he/she/it | will thirst
 >> Present subjunctive (may …)
-> διψῶ | I
-> διψᾷ | he/she/it
+> διψῶ | I | i may thirst
+> διψᾷ | he/she/it | shall thirst
 
 διώκω **diōkō** *v.* — to pursue
 >> Past (imperfect)
-> ἐδίωκον | they
+> ἐδίωκον | they | were persecuting
 >> Future
-> διώξουσιν | they
+> διώξουσιν | they | they will persecute
 >> Aorist (past)
-> ἐδίωξαν | they
+> ἐδίωξαν | they | they persecuted
 
 δοκέω **dokeō** *v.* — to think
 >> Present
-> δοκεῖ | he/she/it
-> δοκεῖτε | you (pl)
+> δοκεῖ | he/she/it | does it seem
+> δοκεῖτε | you (pl) | think
 >> Past (imperfect)
-> ἐδόκουν | they
+> ἐδόκουν | they | were thinking
 >> Aorist (past)
-> ἔδοξαν | they
+> ἔδοξαν | they | thought
 >> Aorist (past) subjunctive (may …)
-> δόξῃ | he/she/it
+> δόξῃ | he/she/it | may think
 >> Present command
-> δοκεῖτε | you (pl)
+> δοκεῖτε | you (pl) | do think
 >> Present participle (-ing)
-> δοκοῦσα | nom sg f
+> δοκοῦσα | nom sg f | thinking
 >> Aorist (past) participle (-ing)
-> δόξαντες | nom pl m
+> δόξαντες | nom pl m | having supposed
 
 δόξα **doxa** *f.* — glory
-> δόξα | nom sg f
-> δόξης | gen sg f
-> δόξῃ | dat sg f
-> δόξαν | acc sg f
+> δόξα | nom sg f | glory
+> δόξης | gen sg f | glory
+> δόξῃ | dat sg f | glory
+> δόξαν | acc sg f | glory, a glory
 
 δοξάζω **doxazō** *v.* — to glorify
 >> Future
-> δοξάσω | I
-> δοξάσει | he/she/it
+> δοξάσω | I | i will glorify, i will glorify it
+> δοξάσει | he/she/it | will glorify, he will glorify
 >> Aorist (past)
-> ἐδόξασα | I
+> ἐδόξασα | I | i have glorified, i have glorified it, glorified
 >> Aorist (past), passive
-> ἐδοξάσθη | he/she/it
+> ἐδοξάσθη | he/she/it | was glorified, has been glorified, is glorified
 >> Perfect (has …), passive
-> δεδόξασμαι | I
+> δεδόξασμαι | I | i have been glorified
 >> Aorist (past) subjunctive (may …)
-> δοξάσω | I
-> δοξάσῃ | he/she/it
+> δοξάσω | I | shall glorify
+> δοξάσῃ | he/she/it | may glorify
 >> Aorist (past) subjunctive (may …), passive
-> δοξασθῇ | he/she/it
+> δοξασθῇ | he/she/it | may be glorified
 >> Aorist (past) command
-> δόξασόν | you
+> δόξασόν | you | do glorify
 >> Present participle (-ing)
-> δοξάζων | nom sg m
+> δοξάζων | nom sg m | is glorifying
 
 δοῦλος **doulos** *noun* — slave
-> δοῦλοι | nom pl m
-> δοῦλος | nom sg m
-> δούλων | gen pl m
-> δούλῳ | dat sg m
-> δούλους | acc pl m
-> δοῦλον | acc sg m
+> δοῦλοι | nom pl m | servants
+> δοῦλος | nom sg m | a slave, the slave, a servant, servant
+> δούλων | gen pl m | servants
+> δούλῳ | dat sg m | servant
+> δούλους | acc pl m | servants
+> δοῦλον | acc sg m | servant
 
 δύναμαι **dunamai** *v.* — be able
 >> Present
-> δύναμαι | I
-> δύνασαί | you
-> δύναται | he/she/it
-> δυνάμεθα | we
-> δύνασθε | you (pl)
+> δύναμαι | I | am able, am i able
+> δύνασαί | you | you are able
+> δύναται | he/she/it | is able, he is able, is he able, are able
+> δυνάμεθα | we | can we
+> δύνασθε | you (pl) | are able, you are able
 >> Past (imperfect)
-> ἐδύνατο | he/she/it
-> ἠδύνατο | he/she/it
-> ἠδύναντο | they
+> ἐδύνατο | he/she/it | was able, he was able
+> ἠδύνατο | he/she/it | he was able, was able
+> ἠδύναντο | they | they were able
 
 
 ## Page 7 — E  (Ε ε) {#forms-epsilon}
 
 ἐάν **ean** *cond.* — if
-> ἐάν
+> ἐάν |  | only, if, what if
 
 ἑαυτοῦ **heautou** *pron.* — themself
-> ἑαυτῶν | 2 gen pl m
-> ἑαυτοῦ | 3 gen sg m / 3 gen sg n
-> ἑαυτοῖς | 2 dat pl m / 3 dat pl m
-> ἑαυτῷ | 3 dat sg m
-> ἑαυτούς | 3 acc pl m
-> ἑαυτόν | 3 acc sg m
+> ἑαυτῶν | 2 gen pl m | yourselves
+> ἑαυτοῦ | 3 gen sg m / 3 gen sg n | himself, itself
+> ἑαυτοῖς | 2 dat pl m / 3 dat pl m | yourselves, themselves, among themselves
+> ἑαυτῷ | 3 dat sg m | himself, his own
+> ἑαυτούς | 3 acc pl m | themselves
+> ἑαυτόν | 3 acc sg m | himself
 
 Ἑβραϊστί **Hebraisti** *adv.* — Hebrew
-> Ἑβραϊστί
+> Ἑβραϊστί |  | in Hebrew
 
 ἐγείρω **egeirō** *v.* — to arise
 >> Present
-> ἐγείρει | he/she/it
+> ἐγείρει | he/she/it | raises up
 >> Present, passive
-> ἐγείρεται | he/she/it
+> ἐγείρεται | he/she/it | is raised, he rises
 >> Future
-> ἐγερῶ | I
-> ἐγερεῖς | you
+> ἐγερῶ | I | i will raise up
+> ἐγερεῖς | you | will raise up
 >> Aorist (past)
-> ἤγειρεν | he/she/it
+> ἤγειρεν | he/she/it | raised, he had raised
 >> Aorist (past), passive
-> ἠγέρθη | he/she/it
+> ἠγέρθη | he/she/it | he was raised up, rose up
 >> Present command
-> ἔγειρε | you
+> ἔγειρε | you | do arise
 >> Present command, middle/passive
-> ἐγείρεσθε | you (pl)
+> ἐγείρεσθε | you (pl) | do rise up
 >> Aorist (past) participle (-ing), passive
-> ἐγερθεὶς | nom sg m
+> ἐγερθεὶς | nom sg m | having been raised
 
 ἐγώ **egō** *pron.* — I/we
-> ἐμά
-> ἐμὰς
-> ἐμή
-> ἐμὴν
-> ἐμῇ
-> ἐμόν
-> ἐμὸς
-> ἐμοί | 1 dat sg
-> ἐμοῖς
-> ἐμοῦ
-> ἐμῷ
-> ἐμῶν
-> ἡμεῖς | 1 nom pl
-> ἐγώ | 1 nom sg
-> κἀγὼ | 1 nom sg
-> ἡμῶν | 1 gen pl
-> μου | 1 gen sg
-> μού | 1 gen sg
-> ἐμαυτοῦ | 1 gen sg m
-> ἡμῖν | 1 dat pl
-> κἀμοὶ | 1 dat sg
-> μοι | 1 dat sg
-> ἡμᾶς | 1 acc pl
-> ἐμέ | 1 acc sg
-> κἀμὲ | 1 acc sg
-> με | 1 acc sg
-> μέ | 1 acc sg
-> ἐμαυτόν | 1 acc sg m
+> ἐμά |  | my own, mine, of mine
+> ἐμὰς |  | of mine
+> ἐμή |  | of mine, my, of myself
+> ἐμὴν |  | of mine
+> ἐμῇ |  | of mine
+> ἐμόν |  | my own, of me, of mine, my
+> ἐμὸς |  | for me, my, of mine, mine
+> ἐμοί | 1 dat sg | to me myself, me myself, with me myself, in me myself, to me, of mine
+> ἐμοῖς |  | in my
+> ἐμοῦ |  | me, mine
+> ἐμῷ |  | of mine
+> ἐμῶν |  | of mine
+> ἡμεῖς | 1 nom pl | we ourselves, us
+> ἐγώ | 1 nom sg | i myself
+> κἀγὼ | 1 nom sg | and i myself, i myself also
+> ἡμῶν | 1 gen pl | of us
+> μου | 1 gen sg | me, over me, for me, of mine, mine, of my, of me, my
+> μού | 1 gen sg | of me, of mine, i
+> ἐμαυτοῦ | 1 gen sg m | myself
+> ἡμῖν | 1 dat pl | us, to us, for us
+> κἀμοὶ | 1 dat sg | and to me
+> μοι | 1 dat sg | to me, me
+> ἡμᾶς | 1 acc pl | us
+> ἐμέ | 1 acc sg | me myself, of me myself
+> κἀμὲ | 1 acc sg | me, and i
+> με | 1 acc sg | me
+> μέ | 1 acc sg | me
+> ἐμαυτόν | 1 acc sg m | myself
 
 ἔθνος **ethnos** *n.* — Gentiles
-> ἔθνος | nom sg n / acc sg n
-> ἔθνους | gen sg n
+> ἔθνος | nom sg n / acc sg n | nation
+> ἔθνους | gen sg n | nation
 
 εἰ **ei** *cond.* — if
-> εἰ
+> εἰ |  | if, only, whether, lest
 
 εἴδω **eidō** *v.* — see
 >> Aorist (past)
-> εἶδον | I / they
-> εἶδεν | he/she/it
-> εἴδετε | you (pl)
-> εἶδαν | they
+> εἶδον | I / they | i saw, saw, having seen, they saw
+> εἶδεν | he/she/it | saw, he saw
+> εἴδετε | you (pl) | you saw
+> εἶδαν | they | saw, having seen, they saw
 >> Aorist (past) subjunctive (may …)
-> ἴδω | I
-> ἴδῃς | you
-> ἴδῃ | he/she/it
-> ἴδωμεν | we
-> ἴδητε | you (pl)
-> ἴδωσιν | they
+> ἴδω | I | i shall see
+> ἴδῃς | you | you may see
+> ἴδῃ | he/she/it | he may see
+> ἴδωμεν | we | we may see
+> ἴδητε | you (pl) | you may see
+> ἴδωσιν | they | they may see
 >> Aorist (past) command
-> ἴδε | you
-> ἴδετε | you (pl)
+> ἴδε | you | do see
+> ἴδετε | you (pl) | do see
 >> Aorist (past) infinitive (to …)
-> ἰδεῖν
+> ἰδεῖν |  | to see
 >> Aorist (past) participle (-ing)
-> ἰδόντες | nom pl m
-> ἰδοῦσα | nom sg f
-> ἰδὼν | nom sg m
+> ἰδόντες | nom pl m | having seen
+> ἰδοῦσα | nom sg f | having seen
+> ἰδὼν | nom sg m | having seen
 
 εἰμί **eimi** *v.* — to be
 >> Present
-> εἰμι | I
-> εἰμί | I
-> εἶ | you
-> ἔστιν | he/she/it
-> ἐστίν | he/she/it
-> ἐστιν | he/she/it
-> ἐσμὲν | we
-> ἐσμεν | we
-> ἐστε | you (pl)
-> ἐστέ | you (pl)
-> εἰσίν | they
-> εἰσιν | they
+> εἰμι | I | am, i am, am i
+> εἰμί | I | am, i am, am i
+> εἶ | you | are, are you, you are
+> ἔστιν | he/she/it | there is, is, it is, have been, he is, are, they are, is he, is it, there are
+> ἐστίν | he/she/it | is, it is, there is, have been, he is, are, they are, is he, is it, there are
+> ἐστιν | he/she/it | it is, is, there is, have been, he is, are, they are, is he, is it, there are
+> ἐσμὲν | we | are, we are
+> ἐσμεν | we | we are, are
+> ἐστε | you (pl) | you are, are, are you
+> ἐστέ | you (pl) | are, you are, are you
+> εἰσίν | they | they are, are they, are, are there, there are
+> εἰσιν | they | they are, are they, are, are there, there are
 >> Past (imperfect)
-> ἦς | you
-> ἦν | he/she/it
-> ἦτε | you (pl)
-> ἦσαν | they
+> ἦς | you | you had been, you were
+> ἦν | he/she/it | was, he was, was he, there was, were, it was, he was being, it were
+> ἦτε | you (pl) | you were
+> ἦσαν | they | were, there were, they were, were they
 >> Past (imperfect), middle
-> ἤμην | I
+> ἤμην | I | i was
 >> Future
-> ἔσομαι | I
-> ἔσται | he/she/it
-> ἔσεσθε | you (pl)
-> ἔσονται | they
+> ἔσομαι | I | i will be
+> ἔσται | he/she/it | will be, he will be, it will be
+> ἔσεσθε | you (pl) | you will be
+> ἔσονται | they | they will be
 >> Present subjunctive (may …)
-> ὦ | I
-> ᾖ | he/she/it
-> ἦτε | you (pl)
-> ὦσιν | they
+> ὦ | I | i may be
+> ᾖ | he/she/it | shall be, it shall be, it shall, he may be, may be
+> ἦτε | you (pl) | may be
+> ὦσιν | they | they may be, may be
 >> Present participle (-ing)
-> ὄντα | acc sg m
-> ὄντων | gen pl m
-> οὔσης | gen sg f
-> ὄντος | gen sg m
-> ὄντες | nom pl m
-> οὖσα | nom sg f
-> ὤν | nom sg m
+> ὄντα | acc sg m | being
+> ὄντων | gen pl m | there are
+> οὔσης | gen sg f | being, it being, when is being
+> ὄντος | gen sg m | being
+> ὄντες | nom pl m | being, are being
+> οὖσα | nom sg f | being
+> ὤν | nom sg m | is being, being, is
 >> Present wish
-> εἴη | he/she/it
+> εἴη | he/she/it | it would be
 
 εἶπον **eipon** *v.* — to say
 >> Aorist (past)
-> εἶπα | I
-> εἶπον | I / they
-> εἶπας | you
-> εἶπεν | he/she/it
-> εἶπαν | they
+> εἶπα | I | said, i was saying, i said, i have told, i told, i said it, have said
+> εἶπον | I / they | i was saying, said, i said, i have told, i told, i said it, have said, they said, told, did say, did say it
+> εἶπας | you | you have spoken
+> εἶπεν | he/she/it | said, he said, had spoken, told, he told, has said, she said, spoke, he called, he spoke, he had spoken, he had said
+> εἶπαν | they | they said, said, told, did say, did say it
 >> Pluperfect (had …)
-> εἰρήκει | he/she/it
+> εἰρήκει | he/she/it | had spoken
 >> Aorist (past) subjunctive (may …)
-> εἴπω | I
+> εἴπω | I | i may tell, i shall say, shall i say, i may say
 >> Aorist (past) command
-> εἰπέ | you
+> εἰπέ | you | do tell, do say
 >> Aorist (past) participle (-ing)
-> εἰπόντος | gen sg m
-> εἰποῦσα | nom sg f
-> εἰπών | nom sg m
+> εἰπόντος | gen sg m | having said
+> εἰποῦσα | nom sg f | having said
+> εἰπών | nom sg m | having said
 
 εἰρήνη **eirēnē** *f.* — peace
-> εἰρήνη | nom sg f
-> εἰρήνην | acc sg f
+> εἰρήνη | nom sg f | peace
+> εἰρήνην | acc sg f | peace
 
 εἷς **heis** *adj.* — one
-> μία | nom sg f
-> εἷς | nom sg m
-> ἕν | nom sg n / acc sg n
-> μιᾷ | dat sg f
-> ἕνα | acc sg m
+> μία | nom sg f | one
+> εἷς | nom sg m | one, with one
+> ἕν | nom sg n / acc sg n | one thing, one, unity
+> μιᾷ | dat sg f | on the first, first
+> ἕνα | acc sg m | one, for one, a
 
 εἰσέρχομαι **eiserchomai** *v.* — to enter
 >> Future
-> εἰσελεύσεται | he/she/it
+> εἰσελεύσεται | he/she/it | he will go in
 >> Aorist (past)
-> εἰσῆλθεν | he/she/it
-> εἰσῆλθον | they
+> εἰσῆλθεν | he/she/it | entered, he went, he entered
+> εἰσῆλθον | they | entered
 >> Perfect (has …)
-> εἰσεληλύθατε | you (pl)
+> εἰσεληλύθατε | you (pl) | have entered
 >> Aorist (past) subjunctive (may …)
-> εἰσέλθῃ | he/she/it
+> εἰσέλθῃ | he/she/it | shall enter in
 >> Aorist (past) infinitive (to …)
-> εἰσελθεῖν
+> εἰσελθεῖν |  | to enter
 >> Present participle (-ing)
-> εἰσερχόμενος | nom sg m
+> εἰσερχόμενος | nom sg m | entering in
 
 ἐκ **ek** *prep.* — out from
-> ἐκ
-> ἐξ
+> ἐκ |  | of, from, out from, out of, among, by, out, from among, with
+> ἐξ |  | of, from, out of
 
 ἕκαστος **hekastos** *adj.* — each
-> ἕκαστος | nom sg m
-> ἑκάστῳ | dat sg m
+> ἕκαστος | nom sg m | each
+> ἑκάστῳ | dat sg m | to each
 
 ἑκατόν **hekaton** *adj.* — hundred
-> ἑκατόν
+> ἑκατόν |  | a hundred
 
 ἐκβάλλω **ekballō** *v.* — to expel
 >> Future, passive
-> ἐκβληθήσεται | he/she/it
+> ἐκβληθήσεται | he/she/it | will be cast
 >> Aorist (past)
-> ἐξέβαλεν | he/she/it
-> ἐξέβαλον | they
+> ἐξέβαλεν | he/she/it | he drove out
+> ἐξέβαλον | they | they cast, they had cast
 >> Aorist (past) subjunctive (may …)
-> ἐκβάλω | I
-> ἐκβάλῃ | he/she/it
+> ἐκβάλω | I | shall i cast
+> ἐκβάλῃ | he/she/it | he may bring out
 
 ἐκεῖνος **ekeinos** *pron.* — that
-> ἐκεῖναί | nom pl f
-> ἐκεῖνοι | nom pl m
-> ἐκείνη | nom sg f
-> ἐκεῖνος | nom sg m
-> ἐκείνης | gen sg f
-> ἐκείνου | gen sg m / gen sg n
-> ἐκείνῃ | dat sg f
-> ἐκείνους | acc pl m
-> ἐκείνην | acc sg f
-> ἐκεῖνον | acc sg m
+> ἐκεῖναί | nom pl f | these
+> ἐκεῖνοι | nom pl m | that, they, concerning him
+> ἐκείνη | nom sg f | she
+> ἐκεῖνος | nom sg m | he, himself, that, that one
+> ἐκείνης | gen sg f | that
+> ἐκείνου | gen sg m / gen sg n | him, in his, of that one, same, that, of that
+> ἐκείνῃ | dat sg f | that, same
+> ἐκείνους | acc pl m | them
+> ἐκείνην | acc sg f | that
+> ἐκεῖνον | acc sg m | him
 
 ἐκλέγω **eklegō** *v.* — to select
 >> Aorist (past), middle
-> ἐξελεξάμην | I
-> ἐξελέξασθε | you (pl)
+> ἐξελεξάμην | I | did choose, i chose, chose
+> ἐξελέξασθε | you (pl) | chose
 
 ἐκμάσσω **ekmassō** *v.* — to wipe off
 >> Aorist (past)
-> ἐξέμαξεν | he/she/it
+> ἐξέμαξεν | he/she/it | wiped
 >> Present infinitive (to …)
-> ἐκμάσσειν
+> ἐκμάσσειν |  | to wipe
 >> Aorist (past) participle (-ing)
-> ἐκμάξασα | nom sg f
+> ἐκμάξασα | nom sg f | having wiped
 
 ἐκπορεύω **ekporeuō** *v.* — to depart
 >> Present
-> ἐκπορεύεται | he/she/it
+> ἐκπορεύεται | he/she/it | goes forth
 >> Future
-> ἐκπορεύσονται | they
+> ἐκπορεύσονται | they | will come forth
 
 ἐλέγχω **elegchō** *v.* — to rebuke
 >> Present
-> ἐλέγχει | he/she/it
+> ἐλέγχει | he/she/it | convicts
 >> Future
-> ἐλέγξει | he/she/it
+> ἐλέγξει | he/she/it | will convict
 >> Aorist (past) subjunctive (may …), passive
-> ἐλεγχθῇ | he/she/it
+> ἐλεγχθῇ | he/she/it | may be exposed
 
 ἐλευθερόω **eleutheroō** *v.* — to set free
 >> Future
-> ἐλευθερώσει | he/she/it
+> ἐλευθερώσει | he/she/it | will set free
 >> Aorist (past) subjunctive (may …)
-> ἐλευθερώσῃ | he/she/it
+> ἐλευθερώσῃ | he/she/it | shall set free
 
 ἕλκω **helkuō, helkō** *v.* — to draw/persuade
 >> Future
-> ἑλκύσω | I
+> ἑλκύσω | I | will draw
 >> Aorist (past)
-> εἵλκυσεν | he/she/it
+> εἵλκυσεν | he/she/it | drew
 >> Aorist (past) subjunctive (may …)
-> ἑλκύσῃ | he/she/it
+> ἑλκύσῃ | he/she/it | shall draw
 >> Aorist (past) infinitive (to …)
-> ἑλκύσαι
+> ἑλκύσαι |  | to haul in
 
 Ἕλλην=Ἕλλην **Hellēn** *noun* — Greek, Gentile
-> Ἕλληνές | nom pl m
-> Ἑλλήνων | gen pl m
-> Ἕλληνας | acc pl m
+> Ἕλληνές | nom pl m | greeks
+> Ἑλλήνων | gen pl m | greeks
+> Ἕλληνας | acc pl m | greeks
 
 ἐμβαίνω **embainō** *v.* — to climb
 >> Aorist (past)
-> ἐνέβησαν | they
+> ἐνέβησαν | they | they climbed
 >> Aorist (past) participle (-ing)
-> ἐμβάντες | nom pl m
+> ἐμβάντες | nom pl m | having climbed
 
 ἐμβριμάομαι **embrimaomai** *v.* — be agitated
 >> Aorist (past)
-> ἐνεβριμήσατο | he/she/it
+> ἐνεβριμήσατο | he/she/it | he was deeply moved
 >> Present participle (-ing)
-> ἐμβριμώμενος | nom sg m
+> ἐμβριμώμενος | nom sg m | being deeply moved
 
 ἔμπροσθεν **emprosthen** *prep.* — before
-> ἔμπροσθεν
+> ἔμπροσθεν |  | precedence, before
 
 ἐμφανίζω **emphanizō** *v.* — to show
 >> Future
-> ἐμφανίσω | I
+> ἐμφανίσω | I | i will show
 >> Present infinitive (to …)
-> ἐμφανίζειν
+> ἐμφανίζειν |  | to manifest
 
 ἐν **en** *prep.* — in/on/among
-> ἐν
+> ἐν |  | in, in the, but in, among, with, into, on, during, at, by, within
 
 ἐντέλλω **entellō** *v.* — to order
 >> Present
-> ἐντέλλομαι | I
+> ἐντέλλομαι | I | command, i command
 >> Aorist (past)
-> ἐνετείλατο | he/she/it
+> ἐνετείλατο | he/she/it | commanded, he has commanded
 
 ἐντολή **entolē** *f.* — commandment
-> ἐντολὴ | nom sg f
-> ἐντολάς | acc pl f
-> ἐντολὴν | acc sg f
+> ἐντολὴ | nom sg f | commandment
+> ἐντολάς | acc pl f | commands, commandments
+> ἐντολὴν | acc sg f | commandment, a commandment
 
 ἐξέρχομαι **exerchomai** *v.* — to go out
 >> Past (imperfect)
-> ἐξήρχοντο | they
+> ἐξήρχοντο | they | they were going away
 >> Future
-> ἐξελεύσεται | he/she/it
+> ἐξελεύσεται | he/she/it | will go out
 >> Aorist (past)
-> ἐξῆλθον | I / they
-> ἐξῆλθες | you
-> ἐξῆλθεν | he/she/it
+> ἐξῆλθον | I / they | they went forth, went out, came forth, i came forth
+> ἐξῆλθες | you | you came forth
+> ἐξῆλθεν | he/she/it | he went forth, went out, came forth, he came forth, he had gone out, he went out, went, went forth, came out
 >> Aorist (past) infinitive (to …)
-> ἐξελθεῖν
+> ἐξελθεῖν |  | to go forth
 
 ἔξεστι, ἐξόν **exesti, exon** *v.* — be permitted
 >> Present
-> ἔξεστιν | he/she/it
+> ἔξεστιν | he/she/it | it is lawful, it is permitted
 
 ἑορτή **heortē** *f.* — festival
-> ἑορτὴ | nom sg f
-> ἑορτῆς | gen sg f
-> ἑορτῇ | dat sg f
-> ἑορτήν | acc sg f
+> ἑορτὴ | nom sg f | feast
+> ἑορτῆς | gen sg f | feast
+> ἑορτῇ | dat sg f | feast
+> ἑορτήν | acc sg f | feast
 
 ἐπαίρω **epairō** *v.* — to lift up
 >> Aorist (past)
-> ἐπῆρεν | he/she/it
+> ἐπῆρεν | he/she/it | lifted up
 >> Aorist (past) command
-> ἐπάρατε | you (pl)
+> ἐπάρατε | you (pl) | do lift up
 >> Aorist (past) participle (-ing)
-> ἐπάρας | nom sg m
+> ἐπάρας | nom sg m | having lifted up
 
 ἐπερωτάω **eperōtaō** *v.* — to question
 >> Aorist (past)
-> ἐπηρώτησεν | he/she/it
+> ἐπηρώτησεν | he/she/it | he questioned
 >> Aorist (past) command
-> ἐπερωτήσατε | you (pl)
+> ἐπερωτήσατε | you (pl) | do question
 
 ἐπί **epi** *prep.* — upon/to/against
-> ἐπὶ
-> ἐπ᾽
-> ἐφ᾽
+> ἐπὶ |  | on, at, upon, by, to, in, for
+> ἐπ᾽ |  | upon, on, in, at, against, about
+> ἐφ᾽ |  | upon
 
 ἐπίκειμαι **epikeimai** *v.* — to lay on
 >> Past (imperfect)
-> ἐπέκειτο | he/she/it
+> ἐπέκειτο | he/she/it | was lying
 >> Present participle (-ing)
-> ἐπικείμενον | acc sg n
+> ἐπικείμενον | acc sg n | lying on, lying on it
 
 ἐπιτίθημι **epitithēmi** *v.* — to put/lay on
 >> Aorist (past)
-> ἐπέθηκέν | he/she/it
-> ἐπέθηκαν | they
+> ἐπέθηκέν | he/she/it | he put on
+> ἐπέθηκαν | they | put, put it
 
 ἐπιχρίω **epichriō** *v.* — to rub on
 >> Aorist (past)
-> ἐπέχρισεν | he/she/it
+> ἐπέχρισεν | he/she/it | he rubbed, he anointed
 
 ἐργάζομαι **ergazomai** *v.* — to work
 >> Present
-> ἐργάζομαι | I
-> ἐργάζῃ | you
-> ἐργάζεται | he/she/it
+> ἐργάζομαι | I | am working
+> ἐργάζῃ | you | work do you perform
+> ἐργάζεται | he/she/it | is working
 >> Present subjunctive (may …)
-> ἐργαζώμεθα | we
+> ἐργαζώμεθα | we | we may be doing
 >> Present command
-> ἐργάζεσθε | you (pl)
+> ἐργάζεσθε | you (pl) | do work
 >> Present infinitive (to …)
-> ἐργάζεσθαι
+> ἐργάζεσθαι |  | to work
 >> Perfect (has …) participle (-ing), passive
-> εἰργασμένα | nom pl n
+> εἰργασμένα | nom pl n | done
 
 ἔργον **ergon** *n.* — work
-> ἔργα | nom pl n / acc pl n
-> ἔργον | nom sg n / acc sg n
-> ἔργου | gen sg n
-> ἔργοις | dat pl n
+> ἔργα | nom pl n / acc pl n | deeds, works, the works
+> ἔργον | nom sg n / acc sg n | work
+> ἔργου | gen sg n | work
+> ἔργοις | dat pl n | works
 
 ἐρευνάω **ereunaō** *v.* — to look for/into
 >> Present
-> ἐραυνᾶτε | you (pl)
+> ἐραυνᾶτε | you (pl) | you diligently search
 >> Aorist (past) command
-> ἐραύνησον | you
+> ἐραύνησον | you | do search
 
 ἔρημος **erēmos** *adj.* — deserted
-> ἐρήμου | gen sg f
-> ἐρήμῳ | dat sg f
+> ἐρήμου | gen sg f | wilderness
+> ἐρήμῳ | dat sg f | wilderness
 
 ἔρχομαι **erchomai** *v.* — to come/go
 >> Present
-> ἔρχομαι | I
-> ἔρχεται | he/she/it
-> ἐρχόμεθα | we
-> ἔρχονται | they
+> ἔρχομαι | I | am going, i come, i am coming, am coming
+> ἔρχεται | he/she/it | comes, it comes, he comes, is coming, come, she comes
+> ἐρχόμεθα | we | come
+> ἔρχονται | they | are coming
 >> Past (imperfect)
-> ἤρχετο | he/she/it
-> ἤρχοντο | they
+> ἤρχετο | he/she/it | was coming
+> ἤρχοντο | they | were coming, they were going, they were coming up
 >> Past (imperfect), middle
-> ἤρχετο | he/she/it
+> ἤρχετο | he/she/it | were coming
 >> Future
-> ἐλεύσεται | he/she/it
-> ἐλευσόμεθα | we
-> ἐλεύσονται | they
+> ἐλεύσεται | he/she/it | will come
+> ἐλευσόμεθα | we | we will come
+> ἐλεύσονται | they | will come
 >> Aorist (past)
-> ἦλθον | I / they
-> ἦλθεν | he/she/it
-> ἦλθαν | they
+> ἦλθον | I / they | came, i came, i come, they came, they went, they had gone
+> ἦλθεν | he/she/it | came, he came, she came, has come
+> ἦλθαν | they | they went, they came, came, they had gone
 >> Perfect (has …)
-> ἐλήλυθα | I
-> ἐλήλυθας | you
-> ἐλήλυθεν | he/she/it
+> ἐλήλυθα | I | have come, i have come, have i come
+> ἐλήλυθας | you | you have come
+> ἐλήλυθεν | he/she/it | has come
 >> Pluperfect (had …)
-> ἐληλύθει | he/she/it
-> ἐληλύθεισαν | they
+> ἐληλύθει | he/she/it | had come
+> ἐληλύθεισαν | they | had come
 >> Present subjunctive (may …)
-> ἔρχηται | he/she/it
+> ἔρχηται | he/she/it | he may come
 >> Aorist (past) subjunctive (may …)
-> ἔλθῃ | he/she/it
+> ἔλθῃ | he/she/it | may come, shall come, he may come, may have come
 >> Present command
-> ἐρχέσθω | let him/her
-> ἔρχου | you
-> ἔρχεσθε | you (pl)
+> ἐρχέσθω | let him/her | he should come
+> ἔρχου | you | do come
+> ἔρχεσθε | you (pl) | do come
 >> Aorist (past) command
-> ἐλθὲ | you
+> ἐλθὲ | you | do come
 >> Present infinitive (to …)
-> ἔρχεσθαι
+> ἔρχεσθαι |  | to come
 >> Aorist (past) infinitive (to …)
-> ἐλθεῖν
+> ἐλθεῖν |  | to come
 >> Present participle (-ing)
-> ἐρχόμενα | acc pl n
-> ἐρχόμενον | acc sg m
-> ἐρχόμενος | nom sg m
+> ἐρχόμενα | acc pl n | coming, are coming
+> ἐρχόμενον | acc sg m | coming
+> ἐρχόμενος | nom sg m | coming, is coming
 >> Aorist (past) participle (-ing)
-> ἐλθόντες | nom pl m
-> ἐλθὼν | nom sg m
+> ἐλθόντες | nom pl m | having come
+> ἐλθὼν | nom sg m | having come
 
 ἐρῶ **erō** *v.* — to say
 >> Perfect (has …)
-> εἴρηκα | I
-> εἴρηκας | you
-> εἴρηκέν | he/she/it
+> εἴρηκα | I | have i said, i have told, i have called
+> εἴρηκας | you | you have spoken
+> εἴρηκέν | he/she/it | has said
 
 ἐρωτάω **erōtaō** *v.* — to ask
 >> Present
-> ἐρωτῶ | I
-> ἐρωτᾷς | you
-> ἐρωτᾷ | he/she/it
+> ἐρωτῶ | I | am praying, do i pray, i do ask, do i ask
+> ἐρωτᾷς | you | do you ask
+> ἐρωτᾷ | he/she/it | asks
 >> Past (imperfect)
-> ἠρώτα | he/she/it
-> ἠρώτων | they
+> ἠρώτα | he/she/it | was asking
+> ἠρώτων | they | were asking, they were asking
 >> Future
-> ἐρωτήσω | I
-> ἐρωτήσετε | you (pl)
+> ἐρωτήσω | I | will ask, will implore
+> ἐρωτήσετε | you (pl) | you will ask
 >> Aorist (past)
-> ἠρώτησεν | he/she/it
-> ἠρώτησαν | they
+> ἠρώτησεν | he/she/it | questioned, asked
+> ἠρώτησαν | they | they asked, asked
 >> Present subjunctive (may …)
-> ἐρωτᾷ | he/she/it
+> ἐρωτᾷ | he/she/it | may ask
 >> Aorist (past) subjunctive (may …)
-> ἐρωτήσωσιν | they
+> ἐρωτήσωσιν | they | they may ask
 >> Aorist (past) command
-> ἐρώτησον | you
-> ἐρωτήσατε | you (pl)
+> ἐρώτησον | you | do ask
+> ἐρωτήσατε | you (pl) | do ask
 >> Present infinitive (to …)
-> ἐρωτᾶν
+> ἐρωτᾶν |  | to ask
 >> Present participle (-ing)
-> ἐρωτῶντες | nom pl m
+> ἐρωτῶντες | nom pl m | asking
 
 ἔτι **eti** *adv.* — still
-> ἔτι
+> ἔτι |  | yet, still
 
 ἑτοιμάζω **hetoimazō** *v.* — to make ready
 >> Aorist (past) subjunctive (may …)
-> ἑτοιμάσω | I
+> ἑτοιμάσω | I | shall prepare
 >> Aorist (past) infinitive (to …)
-> ἑτοιμάσαι
+> ἑτοιμάσαι |  | to prepare
 
 ἔτος **etos** *n.* — year
-> ἔτεσιν | dat pl n
-> ἔτη | acc pl n
+> ἔτεσιν | dat pl n | years
+> ἔτη | acc pl n | years
 
 εὐθέως **eutheōs** *adv.* — immediately
-> εὐθέως
-> εὐθύς
+> εὐθέως |  | immediately
+> εὐθύς |  | immediately
 
 εὑρίσκω **heuriskō** *v.* — to find/meet
 >> Present
-> εὑρίσκω | I
-> εὑρίσκει | he/she/it
+> εὑρίσκω | I | find, i find
+> εὑρίσκει | he/she/it | finds, he finds
 >> Future
-> εὑρήσει | he/she/it
-> εὑρήσομεν | we
-> εὑρήσετε | you (pl)
+> εὑρήσει | he/she/it | will find
+> εὑρήσομεν | we | will find
+> εὑρήσετε | you (pl) | will find, you will find
 >> Aorist (past)
-> εὗρεν | he/she/it
+> εὗρεν | he/she/it | he found, found
 >> Perfect (has …)
-> εὑρήκαμεν | we
+> εὑρήκαμεν | we | we have found
 >> Aorist (past) participle (-ing)
-> εὑρόντες | nom pl m
-> εὑρὼν | nom sg m
+> εὑρόντες | nom pl m | having found
+> εὑρὼν | nom sg m | having found
 
 εὐχαριστέω **eucharisteō** *v.* — to thank
 >> Present
-> εὐχαριστῶ | I
+> εὐχαριστῶ | I | i thank
 >> Aorist (past) participle (-ing)
-> εὐχαριστήσαντος | gen sg m
-> εὐχαριστήσας | nom sg m
+> εὐχαριστήσαντος | gen sg m | when was giving thanks
+> εὐχαριστήσας | nom sg m | having given thanks
 
 ἔχω **echō** *v.* — to have/be
 >> Present
-> ἔχω | I
-> ἔχεις | you
-> ἔχει | he/she/it
-> ἔχομεν | we
-> ἔχετε | you (pl)
-> ἔχουσιν | they
+> ἔχω | I | i have, have
+> ἔχεις | you | you have, have you, have, are you
+> ἔχει | he/she/it | has, he has been, he has, is
+> ἔχομεν | we | we have, have
+> ἔχετε | you (pl) | you have, have, have you
+> ἔχουσιν | they | they have
 >> Past (imperfect)
-> εἶχον | I
-> εἶχες | you
-> εἶχεν | he/she/it
-> εἴχετε | you (pl)
-> εἴχοσαν | they
+> εἶχον | I | i had
+> εἶχες | you | you were having
+> εἶχεν | he/she/it | he had, had
+> εἴχετε | you (pl) | you have
+> εἴχοσαν | they | they had
 >> Future
-> ἕξει | he/she/it
+> ἕξει | he/she/it | will have
 >> Aorist (past)
-> ἔσχες | you
-> ἔσχεν | he/she/it
+> ἔσχες | you | you have had
+> ἔσχεν | he/she/it | he got
 >> Present subjunctive (may …)
-> ἔχῃ | he/she/it
-> ἔχητε | you (pl)
-> ἔχωσιν | they
+> ἔχῃ | he/she/it | may have, he may have
+> ἔχητε | you (pl) | you may have, you shall have
+> ἔχωσιν | they | they may have, may have
 >> Present infinitive (to …)
-> ἔχειν
+> ἔχειν |  | to have
 >> Present participle (-ing)
-> ἔχοντα | acc sg m
-> ἔχουσα | nom sg f
-> ἔχων | nom sg m
+> ἔχοντα | acc sg m | having been
+> ἔχουσα | nom sg f | having
+> ἔχων | nom sg m | having, being
 
 
 ## Page 8 — Z  (Ζ ζ) {#forms-zeta}
 
 ζάω **zaō** *v.* — to live
 >> Present
-> ζῶ | I
-> ζῇ | he/she/it
+> ζῶ | I | live
+> ζῇ | he/she/it | lives
 >> Future
-> ζήσει | he/she/it
-> ζήσεται | he/she/it
-> ζήσετε | you (pl)
-> ζήσουσιν | they
+> ζήσει | he/she/it | he will live, will live
+> ζήσεται | he/she/it | he will live
+> ζήσετε | you (pl) | will live
+> ζήσουσιν | they | will live
 >> Present participle (-ing)
-> ζῶν | acc sg n / nom sg m
-> ζῶντος | gen sg n
+> ζῶν | acc sg n / nom sg m | living, is living
+> ζῶντος | gen sg n | living
 
 ζητέω **zēteō** *v.* — to seek
 >> Present
-> ζητῶ | I
-> ζητεῖς | you
-> ζητεῖ | he/she/it
-> ζητεῖτε | you (pl)
-> ζητοῦσιν | they
+> ζητῶ | I | i seek, seek
+> ζητεῖς | you | seek you, do you seek
+> ζητεῖ | he/she/it | seeks
+> ζητεῖτε | you (pl) | seek you, you seek, do you seek, do you inquire
+> ζητοῦσιν | they | they seek
 >> Past (imperfect)
-> ἐζήτει | he/she/it
-> ἐζήτουν | they
+> ἐζήτει | he/she/it | was seeking
+> ἐζήτουν | they | were seeking, they were seeking
 >> Future
-> ζητήσετέ | you (pl)
+> ζητήσετέ | you (pl) | you will seek
 >> Present participle (-ing)
-> ζητοῦντες | nom pl m
-> ζητῶν | nom sg m
+> ζητοῦντες | nom pl m | seeking
+> ζητῶν | nom sg m | seeking, seeking it
 
 ζωή **zōē** *f.* — life
-> ζωή | nom sg f
-> ζωῆς | gen sg f
-> ζωήν | acc sg f
+> ζωή | nom sg f | life
+> ζωῆς | gen sg f | of life, life
+> ζωήν | acc sg f | life
 
 ζώννυμι **zōnnumi** *v.* — to dress
 >> Past (imperfect)
-> ἐζώννυες | you
+> ἐζώννυες | you | you were dressing
 >> Future
-> ζώσει | he/she/it
+> ζώσει | he/she/it | will dress
 
 ζωοποιέω **zōopoieō** *v.* — to make alive
 >> Present
-> ζῳοποιεῖ | he/she/it
+> ζῳοποιεῖ | he/she/it | gives life
 >> Present participle (-ing)
-> ζῳοποιοῦν | nom sg n
+> ζῳοποιοῦν | nom sg n | giving life
 
 
 ## Page 9 — Ē  (Η η) {#forms-eta}
@@ -1787,2302 +1787,2302 @@ Your *humin*? Under [U](#forms-upsilon). You're welcome.
 ## Page 10 — Ē  (Η η)
 
 ἤδη **ēdē** *adv.* — already
-> ἤδη
+> ἤδη |  | already, now
 
 ἥκω **hēkō** *v.* — to come/be present
 >> Present
-> ἥκω | I
-> ἥκει | he/she/it
+> ἥκω | I | am here
+> ἥκει | he/she/it | is come, had come
 >> Future
-> ἥξει | he/she/it
+> ἥξει | he/she/it | will come
 
 ἡμέρα **hēmera** *f.* — day
-> ἡμέρα | nom sg f
-> ἡμερῶν | gen pl f
-> ἡμέρας | gen sg f / acc pl f
-> ἡμέραις | dat pl f
-> ἡμέρᾳ | dat sg f
-> ἡμέραν | acc sg f
+> ἡμέρα | nom sg f | day
+> ἡμερῶν | gen pl f | days
+> ἡμέρας | gen sg f / acc pl f | days, day
+> ἡμέραις | dat pl f | days
+> ἡμέρᾳ | dat sg f | day
+> ἡμέραν | acc sg f | day
 
 Ἡσαΐας **Hēsaias** *name* — Isaiah
-> Ἠσαΐας | nom sg m
-> Ἠσαΐου | gen sg m
+> Ἠσαΐας | nom sg m | Isaiah
+> Ἠσαΐου | gen sg m | of Isaiah
 
 
 ## Page 11 — TH  (Θ θ) {#forms-theta}
 
 θάλασσα **thalassa** *f.* — sea
-> θάλασσα | nom sg f
-> θαλάσσης | gen sg f
-> θάλασσαν | acc sg f
+> θάλασσα | nom sg f | the sea
+> θαλάσσης | gen sg f | sea
+> θάλασσαν | acc sg f | sea
 
 θάνατος **thanatos** *m.* — death
-> θανάτου | gen sg m
-> θανάτῳ | dat sg m
-> θάνατον | acc sg m
+> θανάτου | gen sg m | death, of death
+> θανάτῳ | dat sg m | death
+> θάνατον | acc sg m | death
 
 θαυμάζω **thaumazō** *v.* — to marvel
 >> Present
-> θαυμάζετε | you (pl)
+> θαυμάζετε | you (pl) | you marvel
 >> Past (imperfect)
-> ἐθαύμαζον | they
+> ἐθαύμαζον | they | were amazed, were marveling
 >> Present subjunctive (may …)
-> θαυμάζητε | you (pl)
+> θαυμάζητε | you (pl) | may marvel
 >> Aorist (past) subjunctive (may …)
-> θαυμάσῃς | you
+> θαυμάσῃς | you | may do wonder
 >> Present command
-> θαυμάζετε | you (pl)
+> θαυμάζετε | you (pl) | do marvel
 
 θεάομαι **theaomai** *v.* — to look at
 >> Aorist (past)
-> ἐθεασάμεθα | we
+> ἐθεασάμεθα | we | we beheld
 >> Perfect (has …)
-> τεθέαμαι | I
+> τεθέαμαι | I | i have beheld
 >> Aorist (past) command
-> θεάσασθε | you (pl)
+> θεάσασθε | you (pl) | do see
 >> Aorist (past) participle (-ing)
-> θεασάμενοι | nom pl m
-> θεασάμενος | nom sg m
+> θεασάμενοι | nom pl m | having seen
+> θεασάμενος | nom sg m | having beheld, having seen
 
 θέλημα **thelēma** *n.* — will/desire
-> θέλημα | nom sg n / acc sg n
-> θελήματος | gen sg n
+> θέλημα | nom sg n / acc sg n | will
+> θελήματος | gen sg n | will
 
 θέλω **thelō** *v.* — to will/desire
 >> Present
-> θέλω | I
-> θέλεις | you
-> θέλει | he/she/it
-> θέλομεν | we
-> θέλετε | you (pl)
+> θέλω | I | i desire
+> θέλεις | you | desire you, you do desire
+> θέλει | he/she/it | it wishes, he wishes
+> θέλομεν | we | we desire
+> θέλετε | you (pl) | you are willing, are wishing, you desire, do you wish, do wish
 >> Past (imperfect)
-> ἤθελες | you
-> ἤθελεν | he/she/it
-> ἤθελον | they
+> ἤθελες | you | you were desiring
+> ἤθελεν | he/she/it | he was desiring
+> ἤθελον | they | they were wishing, they were willing, were desiring, they were desiring
 >> Aorist (past)
-> ἠθέλησεν | he/she/it
-> ἠθελήσατε | you (pl)
+> ἠθέλησεν | he/she/it | he desired
+> ἠθελήσατε | you (pl) | were willing
 >> Present subjunctive (may …)
-> θέλω | I
-> θέλῃ | he/she/it
-> θέλητε | you (pl)
+> θέλω | I | i shall desire
+> θέλῃ | he/she/it | shall desire
+> θέλητε | you (pl) | you shall wish
 
 θεός **theos** *m.* — God
-> θεοί | nom pl m
-> θεός | nom sg m / voc sg m
-> θεοῦ | gen sg m
-> θεῷ | dat sg m
-> θεοὺς | acc pl m
-> θεόν | acc sg m
+> θεοί | nom pl m | gods
+> θεός | nom sg m / voc sg m | God
+> θεοῦ | gen sg m | God, of God
+> θεῷ | dat sg m | God, to God
+> θεοὺς | acc pl m | gods
+> θεόν | acc sg m | God
 
 θερίζω **therizō** *v.* — to reap
 >> Present infinitive (to …)
-> θερίζειν
+> θερίζειν |  | to reap
 >> Present participle (-ing)
-> θερίζων | nom sg m
+> θερίζων | nom sg m | reaping, is reaping
 
 θερισμός **therismos** *m.* — harvest
-> θερισμὸς | nom sg m
-> θερισμόν | acc sg m
+> θερισμὸς | nom sg m | harvest
+> θερισμόν | acc sg m | harvest
 
 θερμαίνω **thermainō** *v.* — to warm
 >> Past (imperfect)
-> ἐθερμαίνοντο | they
+> ἐθερμαίνοντο | they | they were warming themselves
 >> Present participle (-ing), middle
-> θερμαινόμενος | nom sg m
+> θερμαινόμενος | nom sg m | warming himself
 
 θεωρέω **theōreō** *v.* — to see/experience
 >> Present
-> θεωρῶ | I
-> θεωρεῖ | he/she/it
-> θεωρεῖτε | you (pl)
-> θεωροῦσιν | they
+> θεωρῶ | I | i understand
+> θεωρεῖ | he/she/it | he sees, he beholds, it does see, sees, she sees
+> θεωρεῖτε | you (pl) | you see, see, you behold, you do behold
+> θεωροῦσιν | they | they see
 >> Past (imperfect)
-> ἐθεώρουν | they
+> ἐθεώρουν | they | they were experiencing
 >> Future
-> θεωρήσουσιν | they
+> θεωρήσουσιν | they | will see
 >> Present subjunctive (may …)
-> θεωρῆτε | you (pl)
-> θεωρῶσιν | they
+> θεωρῆτε | you (pl) | you shall see
+> θεωρῶσιν | they | they may behold
 >> Aorist (past) subjunctive (may …)
-> θεωρήσῃ | he/she/it
+> θεωρήσῃ | he/she/it | shall he see
 >> Present participle (-ing)
-> θεωροῦντες | nom pl m
-> θεωρῶν | nom sg m
+> θεωροῦντες | nom pl m | beholding, having seen
+> θεωρῶν | nom sg m | is beholding, beholding
 
 θλῖψις **thlipsis** *f.* — pressure
-> θλίψεως | gen sg f
-> θλῖψιν | acc sg f
+> θλίψεως | gen sg f | tribulation
+> θλῖψιν | acc sg f | tribulation
 
 θνῄσκω **thnēskō** *v.* — to die/be dead
 >> Perfect (has …) participle (-ing)
-> τεθνηκότα | acc sg m
-> τεθνηκὼς | nom sg m
+> τεθνηκότα | acc sg m | having been dead
+> τεθνηκὼς | nom sg m | having died
 
 θύρα **thura** *f.* — door
-> θύρα | nom sg f
-> θυρῶν | gen pl f
-> θύρας | gen sg f
-> θύρᾳ | dat sg f
+> θύρα | nom sg f | door
+> θυρῶν | gen pl f | doors
+> θύρας | gen sg f | door
+> θύρᾳ | dat sg f | door
 
 θυρωρός **thurōros** *m.* — gatekeeper
-> θυρωρός | nom sg f / nom sg m
-> θυρωρῷ | dat sg f
+> θυρωρός | nom sg f / nom sg m | doorkeeper
+> θυρωρῷ | dat sg f | doorkeeper
 
 Θωμᾶς **Thōmas** *name* — Thomas
-> Θωμᾶς | nom sg m
-> Θωμᾷ | dat sg m
+> Θωμᾶς | nom sg m | Thomas
+> Θωμᾷ | dat sg m | to Thomas
 
 
 ## Page 12 — I  (Ι ι) {#forms-iota}
 
 Ἰακώβ **Iakōb** *name* — Jacob
-> Ἰακώβ | nom sg m / gen sg m
+> Ἰακώβ | nom sg m / gen sg m | Jacob, of Jacob
 
 ἰάομαι **iaomai** *v.* — to heal
 >> Future
-> ἰάσομαι | I
+> ἰάσομαι | I | i will heal
 >> Aorist (past) subjunctive (may …)
-> ἰάσηται | he/she/it
+> ἰάσηται | he/she/it | he may heal
 >> Aorist (past) participle (-ing), passive
-> ἰαθεὶς | nom sg m
+> ἰαθεὶς | nom sg m | having been healed
 
 ἴδιος **idios** *adj.* — one's own/private
-> ἴδιοι | nom pl m
-> ἴδια | nom pl n / acc pl n
-> ἰδίων | gen pl n
-> ἰδίᾳ | dat sg f
-> ἰδίῳ | dat sg n
-> ἰδίους | acc pl m
-> ἰδίαν | acc sg f
-> ἴδιον | acc sg m / acc sg n
+> ἴδιοι | nom pl m | his own, own
+> ἴδια | nom pl n / acc pl n | his own, own
+> ἰδίων | gen pl n | own, his own
+> ἰδίᾳ | dat sg f | own
+> ἰδίῳ | dat sg n | own
+> ἰδίους | acc pl m | own, his own
+> ἰδίαν | acc sg f | own, their own
+> ἴδιον | acc sg m / acc sg n | own, his own
 
 ἱερόν **hieros** *n.* — temple
-> ἱεροῦ | gen sg n
-> ἱερῷ | dat sg n
-> ἱερὸν | acc sg n
+> ἱεροῦ | gen sg n | temple
+> ἱερῷ | dat sg n | temple
+> ἱερὸν | acc sg n | temple
 
 Ἱεροσόλυμα **Hierosoluma** *noun* — Jerusalem
-> Ἱεροσολύμων | gen pl n
-> Ἱεροσολύμοις | dat pl n
-> Ἱεροσόλυμα | acc pl n
+> Ἱεροσολύμων | gen pl n | jerusalem
+> Ἱεροσολύμοις | dat pl n | jerusalem
+> Ἱεροσόλυμα | acc pl n | jerusalem
 
 Ἰησοῦς **Iēsous** *name* — Jesus
-> Ἰησοῦς | nom sg m
-> Ἰησοῦ | gen sg m / dat sg m
-> Ἰησοῦν | acc sg m
+> Ἰησοῦς | nom sg m | Jesus
+> Ἰησοῦ | gen sg m / dat sg m | Jesus, of Jesus, after Jesus, to Jesus
+> Ἰησοῦν | acc sg m | Jesus
 
 ἱμάτιον **himation** *n.* — clothing
-> ἱμάτια | acc pl n
-> ἱμάτιον | acc sg n
+> ἱμάτια | acc pl n | garments
+> ἱμάτιον | acc sg n | a robe, robe
 
 Ἰουδαία **Ioudaia** *f.* — Judea
-> Ἰουδαίας | gen sg f
-> Ἰουδαίᾳ | dat sg f
-> Ἰουδαίαν | acc sg f
+> Ἰουδαίας | gen sg f | judea
+> Ἰουδαίᾳ | dat sg f | judea
+> Ἰουδαίαν | acc sg f | judea
 
 Ἰουδαῖος **Ioudaios** *name* — Jew
-> Ἰουδαῖοι | nom pl m
-> Ἰουδαῖος | nom sg m
-> Ἰουδαίων | gen pl m
-> Ἰουδαίου | gen sg m
-> Ἰουδαίοις | dat pl m
-> Ἰουδαίους | acc pl m
-> Ἰουδαίαν | acc sg f
+> Ἰουδαῖοι | nom pl m | jews, the jews
+> Ἰουδαῖος | nom sg m | a jew
+> Ἰουδαίων | gen pl m | jews
+> Ἰουδαίου | gen sg m | jew
+> Ἰουδαίοις | dat pl m | jews
+> Ἰουδαίους | acc pl m | jews
+> Ἰουδαίαν | acc sg f | judean
 
 Ἰούδας **Ioudas** *name* — Judas
-> Ἰούδας | nom sg m
-> Ἰούδᾳ | dat sg m
-> Ἰούδαν | acc sg m
+> Ἰούδας | nom sg m | Judas
+> Ἰούδᾳ | dat sg m | to Judas
+> Ἰούδαν | acc sg m | of Judas
 
 Ἰσκαριώτης, Ἰσκαριώθ **Iskariōtēs, Iskariōth** *name* — Iscariot
-> Ἰσκαριώτης | nom sg m
-> Ἰσκαριώτου | gen sg m
+> Ἰσκαριώτης | nom sg m | Iscariot
+> Ἰσκαριώτου | gen sg m | Iscariot
 
 Ἰσραήλ **Israēl** *noun* — Israel
-> Ἰσραήλ | gen sg m / dat sg m
+> Ἰσραήλ | gen sg m / dat sg m | to israel, of israel
 
 ἵστημι **histēmi** *v.* — to stand
 >> Aorist (past)
-> ἔστη | he/she/it
+> ἔστη | he/she/it | stood, he stood
 >> Perfect (has …)
-> ἔστηκεν | he/she/it
-> ἕστηκεν | he/she/it
+> ἔστηκεν | he/she/it | it has stood, he has stood
+> ἕστηκεν | he/she/it | he has stood, it has stood
 >> Pluperfect (had …)
-> εἱστήκει | he/she/it
-> εἱστήκεισαν | they
+> εἱστήκει | he/she/it | had stood, had been standing
+> εἱστήκεισαν | they | had been standing
 >> Aorist (past) participle (-ing)
-> στήσαντες | nom pl m
+> στήσαντες | nom pl m | having set
 >> Perfect (has …) participle (-ing)
-> ἑστῶτα | acc sg m
-> ἑστηκότες | nom pl m
-> ἑστηκὼς | nom sg m
-> ἑστὼς | nom sg m
+> ἑστῶτα | acc sg m | already standing
+> ἑστηκότες | nom pl m | already standing
+> ἑστηκὼς | nom sg m | having stood, already standing
+> ἑστὼς | nom sg m | already standing, having stood
 
 Ἰωάννης **Iōannēs** *name* — John
-> Ἰωάννης | nom sg m
-> Ἰωάννου | gen sg m
-> Ἰωάννην | acc sg m
+> Ἰωάννης | nom sg m | John
+> Ἰωάννου | gen sg m | of John, John
+> Ἰωάννην | acc sg m | John
 
 Ἰωσήφ **Iōsēph** *name* — Joseph
-> Ἰωσήφ | nom sg m / gen sg m / dat sg m
+> Ἰωσήφ | nom sg m / gen sg m / dat sg m | of Joseph, to Joseph, Joseph
 
 
 ## Page 13 — K  (Κ κ) {#forms-kappa}
 
 καθαρισμός **katharismos** *m.* — cleansing
-> καθαρισμοῦ | gen sg m
-> καθαρισμὸν | acc sg m
+> καθαρισμοῦ | gen sg m | purification
+> καθαρισμὸν | acc sg m | purification
 
 καθαρός **katharos** *adj.* — clean
-> καθαροί | nom pl m
-> καθαρὸς | nom sg m
+> καθαροί | nom pl m | clean
+> καθαρὸς | nom sg m | clean
 
 καθέζομαι **kathezomai** *v.* — to sit down
 >> Past (imperfect)
-> ἐκαθέζετο | he/she/it
+> ἐκαθέζετο | he/she/it | was sitting
 >> Present participle (-ing)
-> καθεζομένους | acc pl m
+> καθεζομένους | acc pl m | sitting
 
 κάθημαι **kathēmai** *v.* — to sit
 >> Past (imperfect)
-> ἐκάθητο | he/she/it
+> ἐκάθητο | he/she/it | he was sitting
 >> Present participle (-ing)
-> καθημένους | acc pl m
-> καθήμενος | nom sg m
+> καθημένους | acc pl m | sitting
+> καθήμενος | nom sg m | sitting
 
 καθίζω **kathizō** *v.* — to seat
 >> Aorist (past)
-> ἐκάθισεν | he/she/it
+> ἐκάθισεν | he/she/it | he sat, sat down
 >> Aorist (past) participle (-ing)
-> καθίσας | nom sg m
+> καθίσας | nom sg m | having sat down
 
 καθώς **kathōs** *conj.* — as/just as
-> καθώς
+> καθώς |  | even as
 
 καί **kai** *conj.* — and
-> κἂν
-> κἀκεῖ
-> κἀκεῖνα
-> κἀκεῖνοι
-> κἀκεῖνος
-> καὶ
-> καίτοιγε
+> κἂν |  | even if, and if
+> κἀκεῖ |  | and there
+> κἀκεῖνα |  | those also
+> κἀκεῖνοι |  | they also
+> κἀκεῖνος |  | he also, also he, and he
+> καὶ |  | and, then, but, also, and yet, both, however, even, yet, although, and also
+> καίτοιγε |  | and certainly indeed
 
 Καϊάφας **Kaiaphas** *name* — Caiaphas
-> Καϊάφας | nom sg m
-> Καϊάφα | gen sg m
-> Καϊάφαν | acc sg m
+> Καϊάφας | nom sg m | Caiaphas
+> Καϊάφα | gen sg m | of Caiaphas, Caiaphas
+> Καϊάφαν | acc sg m | Caiaphas
 
 καινός **kainos** *adj.* — new
-> καινὸν | nom sg n
-> καινὴν | acc sg f
+> καινὸν | nom sg n | new
+> καινὴν | acc sg f | new
 
 Καῖσαρ **Kaisar** *noun* — Caesar
-> Καίσαρος | gen sg m
-> Καίσαρι | dat sg m
-> Καίσαρα | acc sg m
+> Καίσαρος | gen sg m | of Caesar
+> Καίσαρι | dat sg m | Caesar
+> Καίσαρα | acc sg m | Caesar
 
 καίω **kaiō** *v.* — to kindle/burn
 >> Present, passive
-> καίεται | he/she/it
+> καίεται | he/she/it | it is burned
 >> Present participle (-ing), passive
-> καιόμενος | nom sg m
+> καιόμενος | nom sg m | is burning
 
 κακός **kakos** *adj.* — evil
-> κακοῦ | gen sg n
-> κακὸν | acc sg n
+> κακοῦ | gen sg n | evil
+> κακὸν | acc sg n | evil
 
 καλέω **kaleō** *v.* — call
 >> Future, passive
-> κληθήσῃ | you
+> κληθήσῃ | you | will be called
 >> Aorist (past), passive
-> ἐκλήθη | he/she/it
+> ἐκλήθη | he/she/it | was invited
 
 καλός **kalos** *adj.* — good
-> καλός | nom sg m
-> καλοῦ | gen sg n
-> καλὰ | acc pl n
-> καλὸν | acc sg m
+> καλός | nom sg m | good
+> καλοῦ | gen sg n | a good
+> καλὰ | acc pl n | good
+> καλὸν | acc sg m | good
 
 Καπερναούμ **Kapernaoum** *noun* — Capernaum
-> Καφαρναούμ | dat sg f / acc sg f
+> Καφαρναούμ | dat sg f / acc sg f | capernaum
 
 καρδία **kardia** *f.* — heart
-> καρδία | nom sg f
-> καρδίᾳ | dat sg f
-> καρδίαν | acc sg f
+> καρδία | nom sg f | heart
+> καρδίᾳ | dat sg f | heart
+> καρδίαν | acc sg f | heart
 
 καρπός **karpos** *m.* — fruit
-> καρπὸς | nom sg m
-> καρπὸν | acc sg m
+> καρπὸς | nom sg m | fruit
+> καρπὸν | acc sg m | fruit
 
 κατά **kata** *prep.* — according to
-> καθ
-> καθ᾽
-> κατὰ
-> κατ᾽
+> καθ |  | by
+> καθ᾽ |  | every
+> κατὰ |  | according to, against
+> κατ᾽ |  | according to, by, against
 
 καταβαίνω **katabainō** *v.* — to come/go down
 >> Present
-> καταβαίνει | he/she/it
+> καταβαίνει | he/she/it | descends
 >> Aorist (past)
-> κατέβη | he/she/it
-> κατέβησαν | they
+> κατέβη | he/she/it | he went down
+> κατέβησαν | they | went down
 >> Perfect (has …)
-> καταβέβηκα | I
+> καταβέβηκα | I | i have come down
 >> Aorist (past) subjunctive (may …)
-> καταβῇ | he/she/it
+> καταβῇ | he/she/it | he may come down
 >> Aorist (past) command
-> κατάβηθι | you
+> κατάβηθι | you | do come down
 >> Present participle (-ing)
-> καταβαίνοντας | acc pl m
-> καταβαῖνον | acc sg n
-> καταβαίνοντος | gen sg m
-> καταβαίνων | nom sg m
+> καταβαίνοντας | acc pl m | descending
+> καταβαῖνον | acc sg n | descending
+> καταβαίνοντος | gen sg m | is going down
+> καταβαίνων | nom sg m | coming down
 >> Aorist (past) participle (-ing)
-> καταβάς | nom sg m
+> καταβάς | nom sg m | having come down
 
 κατάγνυμι **katagnumi** *v.* — to break
 >> Aorist (past)
-> κατέαξαν | they
+> κατέαξαν | they | broke, they did break
 >> Aorist (past) subjunctive (may …), passive
-> κατεαγῶσιν | they
+> κατεαγῶσιν | they | may be broken
 
 κατάκειμαι **katakeimai** *v.* — to recline
 >> Past (imperfect)
-> κατέκειτο | he/she/it
+> κατέκειτο | he/she/it | were lying
 >> Present participle (-ing)
-> κατακείμενον | acc sg m
+> κατακείμενον | acc sg m | lying
 
 κατακρίνω **katakrinō** *v.* — to condemn
 >> Present
-> κατακρίνω | I
+> κατακρίνω | I | do condemn
 >> Aorist (past)
-> κατέκρινεν | he/she/it
+> κατέκρινεν | he/she/it | has condemned
 
 καταλαμβάνω **katalambanō** *v.* — to grasp
 >> Aorist (past)
-> κατέλαβεν | he/she/it
+> κατέλαβεν | he/she/it | grasped, grasped it
 >> Perfect (has …), passive
-> κατείληπται | he/she/it
+> κατείληπται | he/she/it | has been grasped
 >> Aorist (past) subjunctive (may …)
-> καταλάβῃ | he/she/it
+> καταλάβῃ | he/she/it | may grasp
 >> Perfect (has …) participle (-ing), passive
-> κατειλημμένην | acc sg f
+> κατειλημμένην | acc sg f | having been grasped
 
 κατηγορέω **katēgoreō** *v.* — to accuse
 >> Future
-> κατηγορήσω | I
+> κατηγορήσω | I | will accuse
 >> Present infinitive (to …)
-> κατηγορεῖν
+> κατηγορεῖν |  | to accuse
 >> Present participle (-ing)
-> κατηγορῶν | nom sg m
+> κατηγορῶν | nom sg m | accusing
 
 κάτω **katō** *prep.* — under
-> κάτω
-> κατακύψας
+> κάτω |  | down, below
+> κατακύψας |  | being stooped low
 
 κεῖμαι **keimai** *v.* — to lay/be appointed
 >> Past (imperfect)
-> ἔκειτο | he/she/it
+> ἔκειτο | he/she/it | was set, was laying
 >> Present participle (-ing)
-> κείμενα | acc pl n
-> κειμένην | acc sg f
-> κείμενον | acc sg n
-> κείμεναι | nom pl f
+> κείμενα | acc pl n | lying
+> κειμένην | acc sg f | lying
+> κείμενον | acc sg n | lying
+> κείμεναι | nom pl f | standing
 
 κεφαλή **kephalē** *f.* — head
-> κεφαλῆς | gen sg f
-> κεφαλῇ | dat sg f
-> κεφαλήν | acc sg f
+> κεφαλῆς | gen sg f | head
+> κεφαλῇ | dat sg f | head
+> κεφαλήν | acc sg f | head
 
 κῆπος **kēpos** *m.* — garden
-> κῆπος | nom sg m
-> κήπῳ | dat sg m
+> κῆπος | nom sg m | a garden
+> κήπῳ | dat sg m | garden
 
 κλαίω **klaiō** *v.* — to weep
 >> Present
-> κλαίεις | you
+> κλαίεις | you | weep you, do you weep
 >> Past (imperfect)
-> ἔκλαιεν | he/she/it
+> ἔκλαιεν | he/she/it | she was weeping
 >> Future
-> κλαύσετε | you (pl)
+> κλαύσετε | you (pl) | you will weep
 >> Aorist (past) subjunctive (may …)
-> κλαύσῃ | he/she/it
+> κλαύσῃ | he/she/it | she may weep
 >> Present participle (-ing)
-> κλαίοντας | acc pl m
-> κλαίουσαν | acc sg f
-> κλαίουσα | nom sg f
+> κλαίοντας | acc pl m | weeping
+> κλαίουσαν | acc sg f | weeping
+> κλαίουσα | nom sg f | weeping
 
 κλάσμα **klasma** *n.* — fragment
-> κλασμάτων | gen pl n
-> κλάσματα | acc pl n
+> κλασμάτων | gen pl n | of fragments
+> κλάσματα | acc pl n | fragments
 
 κλέπτης **kleptēs** *m.* — thief
-> κλέπται | nom pl m
-> κλέπτης | nom sg m
+> κλέπται | nom pl m | thieves
+> κλέπτης | nom sg m | a thief, thief
 
 κλῆμα **klēma** *n.* — branch
-> κλήματα | nom pl n
-> κλῆμα | nom sg n / acc sg n
+> κλήματα | nom pl n | branches
+> κλῆμα | nom sg n / acc sg n | branch
 
 κοιλία **koilia** *f.* — belly/womb/stomach
-> κοιλίας | gen sg f
-> κοιλίαν | acc sg f
+> κοιλίας | gen sg f | belly
+> κοιλίαν | acc sg f | womb
 
 κόλπος **kolpos** *m.* — bosom
-> κόλπῳ | dat sg m
-> κόλπον | acc sg m
+> κόλπῳ | dat sg m | bosom
+> κόλπον | acc sg m | bosom
 
 κολυμβήθρα **kolumbēthra** *f.* — pool
-> κολυμβήθρα | nom sg f
-> κολυμβήθραν | acc sg f
+> κολυμβήθρα | nom sg f | a pool
+> κολυμβήθραν | acc sg f | pool
 
 κοπιάω **kopiaō** *v.* — to labor
 >> Perfect (has …)
-> κεκοπιάκατε | you (pl)
-> κεκοπιάκασιν | they
+> κεκοπιάκατε | you (pl) | have toiled for
+> κεκοπιάκασιν | they | have toiled
 >> Perfect (has …) participle (-ing)
-> κεκοπιακὼς | nom sg m
+> κεκοπιακὼς | nom sg m | already wearying
 
 κόσμος **kosmos** *m.* — world
-> κόσμος | nom sg m
-> κόσμου | gen sg m
-> κόσμῳ | dat sg m
-> κόσμον | acc sg m
+> κόσμος | nom sg m | world, the world
+> κόσμου | gen sg m | world, of world, of the world
+> κόσμῳ | dat sg m | world
+> κόσμον | acc sg m | world
 
 κράββατος **krabbatos** *m.* — bed
-> κράβαττον | acc sg m
+> κράβαττον | acc sg m | mat
 
 κράζω **krazō** *v.* — to cry
 >> Aorist (past)
-> ἔκραξεν | he/she/it
+> ἔκραξεν | he/she/it | cried out
 >> Perfect (has …)
-> κέκραγεν | he/she/it
+> κέκραγεν | he/she/it | he has cried out
 
 κρατέω **krateō** *v.* — to grasp/seize
 >> Perfect (has …), passive
-> κεκράτηνται | they
+> κεκράτηνται | they | they have been retained
 >> Present subjunctive (may …)
-> κρατῆτε | you (pl)
+> κρατῆτε | you (pl) | you may retain
 
 κραυγάζω **kraugazō** *v.* — to shout
 >> Past (imperfect)
-> ἐκραύγαζον | they
+> ἐκραύγαζον | they | were shouting
 >> Aorist (past)
-> ἐκραύγασεν | he/she/it
-> ἐκραύγασαν | they
+> ἐκραύγασεν | he/she/it | he cried out
+> ἐκραύγασαν | they | they cried out, cried out
 
 κρίθινος **krithinos** *adj.* — barley
-> κριθίνων | gen pl m
-> κριθίνους | acc pl m
+> κριθίνων | gen pl m | barley
+> κριθίνους | acc pl m | barley
 
 κρίνω **krinō** *v.* — to judge
 >> Present
-> κρίνω | I
-> κρίνει | he/she/it
-> κρίνετε | you (pl)
+> κρίνω | I | i judge, am judging, do judge
+> κρίνει | he/she/it | does judge
+> κρίνετε | you (pl) | judge
 >> Present, passive
-> κρίνεται | he/she/it
+> κρίνεται | he/she/it | is judged
 >> Future
-> κρινεῖ | he/she/it
+> κρινεῖ | he/she/it | will judge
 >> Perfect (has …), passive
-> κέκριται | he/she/it
+> κέκριται | he/she/it | has been judged
 >> Present subjunctive (may …)
-> κρίνω | I
-> κρίνῃ | he/she/it
+> κρίνω | I | shall judge
+> κρίνῃ | he/she/it | he may judge
 >> Aorist (past) subjunctive (may …)
-> κρίνω | I
+> κρίνω | I | i may judge
 >> Present command
-> κρίνετε | you (pl)
+> κρίνετε | you (pl) | do judge
 >> Aorist (past) command
-> κρίνατε | you (pl)
+> κρίνατε | you (pl) | do judge
 >> Present infinitive (to …)
-> κρίνειν
+> κρίνειν |  | to judge
 >> Present participle (-ing)
-> κρίνοντα | acc sg m
-> κρίνων | nom sg m
+> κρίνοντα | acc sg m | judging
+> κρίνων | nom sg m | judging
 
 κρίσις **krisis** *f.* — judgment
-> κρίσις | nom sg f
-> κρίσεως | gen sg f
-> κρίσιν | acc sg f
+> κρίσις | nom sg f | judgement, judgment, the judgment
+> κρίσεως | gen sg f | of judgment, judgment
+> κρίσιν | acc sg f | judgment
 
 κρύπτω **kruptō** *v.* — to hide
 >> Aorist (past), passive
-> ἐκρύβη | he/she/it
+> ἐκρύβη | he/she/it | hid himself, he was hidden
 >> Perfect (has …) participle (-ing), passive
-> κεκρυμμένος | nom sg m
+> κεκρυμμένος | nom sg m | concealed
 
 κύριος **kurios** *m.* — God
-> κύριος | nom sg m / voc sg m
-> κυρίου | gen sg m
-> κύριον | acc sg m
-> κύριε | voc sg m
+> κύριος | nom sg m / voc sg m | Lord, master
+> κυρίου | gen sg m | of Lord, of the Lord, Lord, master
+> κύριον | acc sg m | Lord
+> κύριε | voc sg m | sir, lord, Lord
 
 κώμη **kōmē** *f.* — village
-> κώμης | gen sg f
-> κώμην | acc sg f
+> κώμης | gen sg f | village
+> κώμην | acc sg f | village
 
 
 ## Page 14 — L  (Λ λ) {#forms-lambda}
 
 Λάζαρος **Lazaros** *name* — Lazarus
-> Λάζαρος | nom sg m
-> Λάζαρον | acc sg m
-> Λάζαρε | voc sg m
+> Λάζαρος | nom sg m | Lazarus
+> Λάζαρον | acc sg m | Lazarus
+> Λάζαρε | voc sg m | Lazarus
 
 λαλέω **laleō** *v.* — to speak
 >> Present
-> λαλῶ | I
-> λαλεῖς | you
-> λαλεῖ | he/she/it
-> λαλοῦμεν | we
+> λαλῶ | I | speak, i am saying, i say, i speak
+> λαλεῖς | you | speak you, you speak
+> λαλεῖ | he/she/it | speaks, he speaks, he is saying
+> λαλοῦμεν | we | we speak
 >> Past (imperfect)
-> ἐλάλει | he/she/it
+> ἐλάλει | he/she/it | he was speaking, was speaking, he was saying
 >> Future
-> λαλήσω | I
-> λαλήσει | he/she/it
+> λαλήσω | I | i will speak
+> λαλήσει | he/she/it | he will speak
 >> Aorist (past)
-> ἐλάλησα | I
-> ἐλάλησεν | he/she/it
+> ἐλάλησα | I | i spoke, spoke, i said
+> ἐλάλησεν | he/she/it | spoke, he spoke
 >> Perfect (has …)
-> λελάληκα | I
-> λελάληκεν | he/she/it
+> λελάληκα | I | have spoken, has spoken, i have said, i have spoken
+> λελάληκεν | he/she/it | has spoken
 >> Present subjunctive (may …)
-> λαλῇ | he/she/it
+> λαλῇ | he/she/it | he may speak
 >> Aorist (past) subjunctive (may …)
-> λαλήσω | I
+> λαλήσω | I | i may speak
 >> Present infinitive (to …)
-> λαλεῖν
+> λαλεῖν |  | to say
 >> Present participle (-ing)
-> λαλοῦντος | gen sg m
-> λαλῶν | nom sg m
+> λαλοῦντος | gen sg m | speaking, him speaking, is speaking
+> λαλῶν | nom sg m | is speaking, speaking
 
 λαμβάνω **lambanō** *v.* — to take
 >> Present
-> λαμβάνω | I
-> λαμβάνει | he/she/it
-> λαμβάνετε | you (pl)
+> λαμβάνω | I | receive, i take
+> λαμβάνει | he/she/it | receives, he takes, he takes it, he receives, takes
+> λαμβάνετε | you (pl) | you people receive, you receive
 >> Future
-> λήμψεται | he/she/it
-> λήμψεσθε | you (pl)
+> λήμψεται | he/she/it | he will take
+> λήμψεσθε | you (pl) | you will receive
 >> Aorist (past)
-> ἔλαβον | I / they
-> ἔλαβεν | he/she/it
-> ἐλάβομεν | we
+> ἔλαβον | I / they | received, took, they took, i received
+> ἔλαβεν | he/she/it | took, taken
+> ἐλάβομεν | we | have received
 >> Aorist (past) subjunctive (may …)
-> λάβω | I
-> λάβῃ | he/she/it
+> λάβω | I | i may take
+> λάβῃ | he/she/it | may receive
 >> Aorist (past) command
-> λάβετε | you (pl)
+> λάβετε | you (pl) | do take, do receive
 >> Present infinitive (to …)
-> λαμβάνειν
+> λαμβάνειν |  | to receive
 >> Aorist (past) infinitive (to …)
-> λαβεῖν
+> λαβεῖν |  | to receive, to take
 >> Present participle (-ing)
-> λαμβάνοντες | nom pl m
-> λαμβάνων | nom sg m
+> λαμβάνοντες | nom pl m | receiving
+> λαμβάνων | nom sg m | receiving
 >> Aorist (past) participle (-ing)
-> λαβοῦσα | nom sg f
-> λαβὼν | nom sg m
+> λαβοῦσα | nom sg f | having taken
+> λαβὼν | nom sg m | having received, having taken, having procured
 
 λαός **laos** *m.* — a people
-> λαὸς | nom sg m
-> λαοῦ | gen sg m
+> λαὸς | nom sg m | people
+> λαοῦ | gen sg m | people
 
 λέγω **legō** *v.* — to say
 >> Present
-> λέγω | I
-> λέγεις | you
-> λέγει | he/she/it
-> λέγομεν | we
-> λέγετε | you (pl)
-> λέγουσιν | they
+> λέγω | I | i say, speak, i speak, i am telling, i name, say
+> λέγεις | you | say you, say, speak
+> λέγει | he/she/it | he says, says, says he, he speaks, she says, tells, who says, he is speaking, is saying, speaks
+> λέγομεν | we | say
+> λέγετε | you (pl) | say, you say, do say
+> λέγουσιν | they | they say, say, they tell
 >> Present, passive
-> λέγεται | he/she/it
+> λέγεται | he/she/it | is to say, is named
 >> Past (imperfect)
-> ἔλεγεν | he/she/it
-> ἔλεγον | they
+> ἔλεγεν | he/she/it | was speaking, he was saying, he was naming, was saying, he was speaking, it was saying, it was saying it
+> ἔλεγον | they | were saying, they were saying
 >> Present subjunctive (may …)
-> λέγῃ | he/she/it
+> λέγῃ | he/she/it | he may say
 >> Present infinitive (to …)
-> λέγειν
+> λέγειν |  | to say
 >> Present participle (-ing)
-> λέγουσαι | nom pl f
-> λέγοντες | nom pl m
-> λέγουσα | nom sg f
-> λέγων | nom sg m
+> λέγουσαι | nom pl f | saying
+> λέγοντες | nom pl m | saying
+> λέγουσα | nom sg f | saying, is being spoken
+> λέγων | nom sg m | saying, is saying
 >> Present participle (-ing), passive
-> λεγομένην | acc sg f
-> λεγόμενον | acc sg m
-> λεγόμενος | nom sg m
+> λεγομένην | acc sg f | being named
+> λεγόμενον | acc sg m | being named
+> λεγόμενος | nom sg m | is called, is being named
 
 λέντιον **lention** *n.* — towel
-> λεντίῳ | dat sg n
-> λέντιον | acc sg n
+> λεντίῳ | dat sg n | towel
+> λέντιον | acc sg n | a towel
 
 λευκός **leukos** *adj.* — white
-> λευκαί | nom pl f
-> λευκοῖς | dat pl n
+> λευκαί | nom pl f | white
+> λευκοῖς | dat pl n | white
 
 λῃστής **lēstēs** *m.* — robber/rebel
-> λῃσταί | nom pl m
-> λῃστής | nom sg m
+> λῃσταί | nom pl m | robbers
+> λῃστής | nom sg m | a robber, an insurrectionist
 
 λιθάζω **lithazō** *v.* — to stone
 >> Present
-> λιθάζομέν | we
-> λιθάζετε | you (pl)
+> λιθάζομέν | we | we do stone
+> λιθάζετε | you (pl) | do you stone
 >> Aorist (past) subjunctive (may …)
-> λιθάσωσιν | they
+> λιθάσωσιν | they | they may stone
 >> Present infinitive (to …)
-> λιθάζειν
+> λιθάζειν |  | to stone
 >> Aorist (past) infinitive (to …)
-> λιθάσαι
+> λιθάσαι |  | to stone
 
 λίθος **lithos** *m.* — stone
-> λίθος | nom sg m
-> λίθους | acc pl m
-> λίθον | acc sg m
+> λίθος | nom sg m | a stone
+> λίθους | acc pl m | stones
+> λίθον | acc sg m | stone
 
 λίτρα **litra** *f.* — pound
-> λίτρας | acc pl f
-> λίτραν | acc sg f
+> λίτρας | acc pl f | litras
+> λίτραν | acc sg f | a litra
 
 λόγος **logos** *m.* — word
-> λόγος | nom sg m
-> λόγων | gen pl m
-> λόγου | gen sg m
-> λόγῳ | dat sg m
-> λόγους | acc pl m
-> λόγον | acc sg m
+> λόγος | nom sg m | word, saying
+> λόγων | gen pl m | words
+> λόγου | gen sg m | word
+> λόγῳ | dat sg m | word
+> λόγους | acc pl m | words
+> λόγον | acc sg m | word
 
 λύκος **lukos** *m.* — wolf
-> λύκος | nom sg m
-> λύκον | acc sg m
+> λύκος | nom sg m | wolf
+> λύκον | acc sg m | wolf
 
 λυπέω **lupeō** *v.* — to grieve
 >> Future, passive
-> λυπηθήσεσθε | you (pl)
+> λυπηθήσεσθε | you (pl) | will be grieved
 >> Aorist (past), passive
-> ἐλυπήθη | he/she/it
+> ἐλυπήθη | he/she/it | was grieved
 
 λύπη **lupē** *f.* — grief
-> λύπη | nom sg f
-> λύπην | acc sg f
+> λύπη | nom sg f | sorrow, grief
+> λύπην | acc sg f | pain, grief
 
 λύω **luō** *v.* — to loose
 >> Past (imperfect)
-> ἔλυεν | he/she/it
+> ἔλυεν | he/she/it | was he breaking
 >> Aorist (past) subjunctive (may …)
-> λύσω | I
+> λύσω | I | i may untie
 >> Aorist (past) subjunctive (may …), passive
-> λυθῇ | he/she/it
+> λυθῇ | he/she/it | shall be broken
 >> Aorist (past) command
-> λύσατε | you (pl)
+> λύσατε | you (pl) | do destroy, do unbind
 >> Aorist (past) infinitive (to …), passive
-> λυθῆναι
+> λυθῆναι |  | to be broken
 
 
 ## Page 15 — M  (Μ μ) {#forms-mu}
 
 Μαγδαληνή **Magdalēnē** *f.* — Magdalene
-> Μαγδαληνή | nom sg f
+> Μαγδαληνή | nom sg f | magdalene
 
 μαθητής **mathētēs** *m.* — disciple
-> μαθηταί | nom pl m
-> μαθητής | nom sg m
-> μαθητῶν | gen pl m
-> μαθηταῖς | dat pl m
-> μαθητῇ | dat sg m
-> μαθητὰς | acc pl m
-> μαθητὴν | acc sg m
+> μαθηταί | nom pl m | disciples, the disciples
+> μαθητής | nom sg m | a disciple, disciple
+> μαθητῶν | gen pl m | disciples
+> μαθηταῖς | dat pl m | disciples
+> μαθητῇ | dat sg m | disciple
+> μαθητὰς | acc pl m | disciples
+> μαθητὴν | acc sg m | disciple
 
 μακάριος **makarios** *adj.* — blessed
-> μακάριοι | nom pl m
+> μακάριοι | nom pl m | blessed
 
 μανθάνω **manthanō** *v.* — to learn
 >> Aorist (past) participle (-ing)
-> μαθὼν | nom sg m
+> μαθὼν | nom sg m | having learned
 >> Perfect (has …) participle (-ing)
-> μεμαθηκώς | nom sg m
+> μεμαθηκώς | nom sg m | having studied
 
 Μάρθα **Martha** *name* — Martha
-> Μάρθα | nom sg f
-> Μάρθας | gen sg f
-> Μάρθαν | acc sg f
+> Μάρθα | nom sg f | Martha
+> Μάρθας | gen sg f | Martha
+> Μάρθαν | acc sg f | Martha
 
 Μαρία **Maria** *name* — Mary
-> Μαρία | nom sg f
-> Μαριάμ | nom sg f / acc sg f / voc sg f
-> Μαρίας | gen sg f
+> Μαρία | nom sg f | Mary
+> Μαριάμ | nom sg f / acc sg f / voc sg f | Mary
+> Μαρίας | gen sg f | of Mary
 
 μαρτυρέω **martureō** *v.* — to testify
 >> Present
-> μαρτυρῶ | I
-> μαρτυρεῖς | you
-> μαρτυρεῖ | he/she/it
-> μαρτυροῦμεν | we
-> μαρτυρεῖτε | you (pl)
+> μαρτυρῶ | I | bear witness
+> μαρτυρεῖς | you | are bearing witness
+> μαρτυρεῖ | he/she/it | witnesses, he testifies, he bears witness, bear witness, bears witness
+> μαρτυροῦμεν | we | we bear witness to
+> μαρτυρεῖτε | you (pl) | bear witness
 >> Past (imperfect)
-> Ἐμαρτύρει | he/she/it
+> Ἐμαρτύρει | he/she/it | was bearing witness
 >> Future
-> μαρτυρήσει | he/she/it
+> μαρτυρήσει | he/she/it | will bear witness
 >> Aorist (past)
-> ἐμαρτύρησεν | he/she/it
+> ἐμαρτύρησεν | he/she/it | bore witness, testified, he testified
 >> Perfect (has …)
-> μεμαρτύρηκα | I
-> μεμαρτύρηκας | you
-> μεμαρτύρηκεν | he/she/it
+> μεμαρτύρηκα | I | have borne witness
+> μεμαρτύρηκας | you | have borne witness
+> μεμαρτύρηκεν | he/she/it | he has borne witness, has borne witness
 >> Present subjunctive (may …)
-> μαρτυρῶ | I
+> μαρτυρῶ | I | shall bear witness, shall be bearing witness
 >> Aorist (past) subjunctive (may …)
-> μαρτυρήσω | I
-> μαρτυρήσῃ | he/she/it
+> μαρτυρήσω | I | i may bear witness
+> μαρτυρήσῃ | he/she/it | he may testify, he may witness, may testify
 >> Aorist (past) command
-> μαρτύρησον | you
+> μαρτύρησον | you | do bear witness
 >> Present participle (-ing)
-> μαρτυρούσης | gen sg f
-> μαρτυροῦσαι | nom pl f
-> μαρτυρῶν | nom sg m
+> μαρτυρούσης | gen sg f | testifying
+> μαρτυροῦσαι | nom pl f | bearing witness
+> μαρτυρῶν | nom sg m | is bearing witness, bearing witness
 
 μαρτυρία **marturia** *f.* — testimony
-> μαρτυρία | nom sg f
-> μαρτυρίαν | acc sg f
+> μαρτυρία | nom sg f | testimony
+> μαρτυρίαν | acc sg f | a witness, witness, testimony
 
 μέγας **megas** *adj.* — great
-> μεγάλη | nom sg f
-> μείζων | nom sg m
-> μεῖζόν | nom sg n
-> μεγάλων | gen pl m
-> μεγάλου | gen sg m
-> μεγάλῃ | dat sg f
-> μείζονα | acc pl n / acc sg f
-> μείζω | acc pl n / acc sg f
+> μεγάλη | nom sg f | a high
+> μείζων | nom sg m | greater, greater than
+> μεῖζόν | nom sg n | greater
+> μεγάλων | gen pl m | large
+> μεγάλου | gen sg m | strong
+> μεγάλῃ | dat sg f | great, loud
+> μείζονα | acc pl n / acc sg f | greater
+> μείζω | acc pl n / acc sg f | greater things, greater than
 
 μέλλω **mellō** *v.* — to ensue
 >> Present
-> μέλλεις | you
-> μέλλει | he/she/it
-> μέλλουσιν | they
+> μέλλεις | you | you are about
+> μέλλει | he/she/it | is about, is he about
+> μέλλουσιν | they | they are about
 >> Past (imperfect)
-> ἔμελλεν | he/she/it
-> ἤμελλεν | he/she/it
-> ἔμελλον | they
+> ἔμελλεν | he/she/it | he was about, was about
+> ἤμελλεν | he/she/it | he was about, was about
+> ἔμελλον | they | were about
 >> Present participle (-ing)
-> μέλλων | nom sg m
+> μέλλων | nom sg m | is being about
 
 μέλω **melō** *v.* — to concern
 >> Present
-> μέλει | he/she/it
+> μέλει | he/she/it | he is himself concerned
 >> Past (imperfect)
-> ἔμελεν | he/she/it
+> ἔμελεν | he/she/it | he was caring
 
 μέν **men** *part.* — on the other hand
-> μέν
+> μέν |  | indeed
 
 μένω **menō** *v.* — to stay
 >> Present
-> μένω | I
-> μένεις | you
-> μένει | he/she/it
+> μένω | I | i abide
+> μένεις | you | are you staying
+> μένει | he/she/it | he abides, abides, remains
 >> Future
-> μενεῖτε | you (pl)
+> μενεῖτε | you (pl) | you will abide
 >> Aorist (past)
-> ἔμεινεν | he/she/it
-> ἔμειναν | they
+> ἔμεινεν | he/she/it | it remained, he stayed, he remained
+> ἔμειναν | they | they stayed
 >> Present subjunctive (may …)
-> μένῃ | he/she/it
-> μένητε | you (pl)
+> μένῃ | he/she/it | it shall abide, shall abide, may remain
+> μένητε | you (pl) | you shall abide
 >> Aorist (past) subjunctive (may …)
-> μείνῃ | he/she/it
-> μείνητε | you (pl)
+> μείνῃ | he/she/it | may abide, shall abide, may remain
+> μείνητε | you (pl) | shall abide, you shall abide
 >> Aorist (past) command
-> μείνατε | you (pl)
+> μείνατε | you (pl) | do abide
 >> Present infinitive (to …)
-> μένειν
+> μένειν |  | to remain
 >> Aorist (past) infinitive (to …)
-> μεῖναι
+> μεῖναι |  | to abide
 >> Present participle (-ing)
-> μένουσαν | acc sg f
-> μένοντα | acc sg m
-> μένον | acc sg n
-> μένων | nom sg m
+> μένουσαν | acc sg f | is enduring
+> μένοντα | acc sg m | abiding
+> μένον | acc sg n | abiding
+> μένων | nom sg m | dwelling, abiding
 
 μέρος **meros** *n.* — part
-> μέρη | acc pl n
-> μέρος | acc sg n
+> μέρη | acc pl n | parts, side
+> μέρος | acc sg n | part, a part
 
 μέσος **mesos** *adj.* — midst
-> μέσος | nom sg m
-> μέσῳ | dat sg n
-> μέσον | acc sg n
+> μέσος | nom sg m | midst
+> μέσῳ | dat sg n | midst, the midst
+> μέσον | acc sg n | in between, midst
 
 Μεσσίας **Messias** *noun* — Messiah
-> Μεσσίας | nom sg m
-> Μεσσίαν | acc sg m
+> Μεσσίας | nom sg m | Messiah
+> Μεσσίαν | acc sg m | Messiah
 
 μεστός **mestos** *adj.* — full
-> μεστόν | nom sg n / acc sg m / acc sg n
+> μεστόν | nom sg n / acc sg m / acc sg n | full
 
 μετά **meta** *prep.* — with/after
-> μεθ᾽
-> μετὰ
-> μετ᾽
+> μεθ᾽ |  | with, after
+> μετὰ |  | after, with
+> μετ᾽ |  | with, among
 
 μεταβαίνω **metabainō** *v.* — to depart
 >> Perfect (has …)
-> μεταβέβηκεν | he/she/it
+> μεταβέβηκεν | he/she/it | has passed
 >> Aorist (past) subjunctive (may …)
-> μεταβῇ | he/she/it
+> μεταβῇ | he/she/it | he may depart
 >> Aorist (past) command
-> μετάβηθι | you
+> μετάβηθι | you | do depart
 
 μή **mē** *part.* — not
-> μή | nom
-> μήποτε | nom
+> μή | nom | not, unless, except, none, surely not, surely, nothing
+> μήποτε | nom | otherwise
 
 μήτηρ **mētēr** *f.* — mother
-> μήτηρ | nom sg f
-> μητρὸς | gen sg f
-> μητρί | dat sg f
-> μητέρα | acc sg f
+> μήτηρ | nom sg f | mother
+> μητρὸς | gen sg f | mother
+> μητρί | dat sg f | mother
+> μητέρα | acc sg f | mother, his mother
 
 μικρός **mikros** *adj.* — small
-> μικρόν | acc sg m / acc sg n
+> μικρόν | acc sg m / acc sg n | a little, a little while
 
 μισέω **miseō** *v.* — to hate
 >> Present
-> μισεῖ | he/she/it
+> μισεῖ | he/she/it | hates, it hates
 >> Aorist (past)
-> ἐμίσησεν | he/she/it
-> ἐμίσησάν | they
+> ἐμίσησεν | he/she/it | hated
+> ἐμίσησάν | they | they hated
 >> Perfect (has …)
-> μεμίσηκεν | he/she/it
-> μεμισήκασιν | they
+> μεμίσηκεν | he/she/it | it has hated
+> μεμισήκασιν | they | have hated
 >> Present infinitive (to …)
-> μισεῖν
+> μισεῖν |  | to hate
 >> Present participle (-ing)
-> μισῶν | nom sg m
+> μισῶν | nom sg m | hating
 
 μισθωτός **misthōtos** *m.* — hired worker
-> μισθωτός | nom sg m
+> μισθωτός | nom sg m | hired servant, a hired servant
 
 μνημεῖον **mnēmeion** *n.* — grave
-> μνημεῖον | nom sg n / acc sg n
-> μνημείου | gen sg n
-> μνημείοις | dat pl n
-> μνημείῳ | dat sg n
+> μνημεῖον | nom sg n / acc sg n | tomb, a tomb
+> μνημείου | gen sg n | tomb
+> μνημείοις | dat pl n | tombs
+> μνημείῳ | dat sg n | tomb
 
 μνημονεύω **mnēmoneuō** *v.* — to remember
 >> Present
-> μνημονεύει | he/she/it
+> μνημονεύει | he/she/it | she remembers
 >> Present subjunctive (may …)
-> μνημονεύητε | you (pl)
+> μνημονεύητε | you (pl) | you may remember
 >> Present command
-> μνημονεύετε | you (pl)
+> μνημονεύετε | you (pl) | do remember
 
 μονή **monē** *f.* — abode
-> μοναὶ | nom pl f
-> μονὴν | acc sg f
+> μοναὶ | nom pl f | mansions
+> μονὴν | acc sg f | a home
 
 μονογενής **monogenēs** *adj.* — unique
-> μονογενὴς | nom sg m
-> μονογενοῦς | gen sg m
-> μονογενῆ | acc sg m
+> μονογενὴς | nom sg m | only begotten
+> μονογενοῦς | gen sg m | of an only begotten, only begotten
+> μονογενῆ | acc sg m | only begotten
 
 μόνος **monos** *adj.* — alone
-> μόνοι | nom pl m
-> μόνος | nom sg m
-> μόνου | gen sg m
-> μόνον | acc sg m / acc sg n
+> μόνοι | nom pl m | alone
+> μόνος | nom sg m | alone
+> μόνου | gen sg m | only
+> μόνον | acc sg m / acc sg n | only, alone
 
 μύρον **muron** *n.* — ointment
-> μύρον | nom sg n
-> μύρου | gen sg n
-> μύρῳ | dat sg n
+> μύρον | nom sg n | fragrant oil
+> μύρου | gen sg n | of fragrant oil, oil
+> μύρῳ | dat sg n | with fragrant oil
 
 Μωϋσῆς, Μωσῆς **Mōusēs, Mōsēs** *name* — Moses
-> Μωϋσῆς | nom sg m
-> Μωϋσέως | gen sg m
-> Μωϋσεῖ | dat sg m
+> Μωϋσῆς | nom sg m | Moses
+> Μωϋσέως | gen sg m | Moses, of Moses
+> Μωϋσεῖ | dat sg m | in Moses, to Moses
 
 
 ## Page 16 — N  (Ν ν) {#forms-nu}
 
 Ναζαρέθ, Ναζαρά **Nazareth, Nazara** *noun* — Nazareth
-> Ναζαρέτ | gen sg f
+> Ναζαρέτ | gen sg f | nazareth
 
 Ναζωραῖος **Nazōraios** *noun* — Nazareth
-> Ναζωραῖος | nom sg m
-> Ναζωραῖον | acc sg m
+> Ναζωραῖος | nom sg m | of nazareth
+> Ναζωραῖον | acc sg m | of nazareth
 
 Ναθαναήλ **Nathanaēl** *name* — Nathanael
-> Ναθαναήλ | nom sg m / acc sg m
+> Ναθαναήλ | nom sg m / acc sg m | Nathanael
 
 ναός **naos** *m.* — temple
-> ναὸς | nom sg m
-> ναοῦ | gen sg m
-> ναὸν | acc sg m
+> ναὸς | nom sg m | temple
+> ναοῦ | gen sg m | temple
+> ναὸν | acc sg m | temple
 
 νεκρός **nekros** *adj.* — dead
-> νεκροὶ | nom pl m
-> νεκρῶν | gen pl m
-> νεκροὺς | acc pl m
+> νεκροὶ | nom pl m | dead
+> νεκρῶν | gen pl m | dead, the dead
+> νεκροὺς | acc pl m | dead
 
 νίπτω **niptō** *v.* — to wash
 >> Present
-> νίπτεις | you
+> νίπτεις | you | do wash
 >> Aorist (past)
-> ἔνιψα | I
-> ἔνιψεν | he/she/it
+> ἔνιψα | I | washed
+> ἔνιψεν | he/she/it | he had washed
 >> Aorist (past), middle
-> ἐνιψάμην | I
-> ἐνίψατο | he/she/it
+> ἐνιψάμην | I | i washed
+> ἐνίψατο | he/she/it | washed
 >> Aorist (past) subjunctive (may …)
-> νίψω | I
-> νίψῃς | you
+> νίψω | I | i shall wash
+> νίψῃς | you | shall you wash
 >> Aorist (past) command, middle
-> νίψαι | you
+> νίψαι | you | do wash yourself
 >> Present infinitive (to …)
-> νίπτειν
+> νίπτειν |  | to wash
 >> Aorist (past) infinitive (to …), middle
-> νίψασθαι
+> νίψασθαι |  | to wash
 >> Aorist (past) participle (-ing), middle
-> νιψάμενος | nom sg m
+> νιψάμενος | nom sg m | having washed
 
 νόμος **nomos** *m.* — law
-> νόμος | nom sg m
-> νόμου | gen sg m
-> νόμῳ | dat sg m
-> νόμον | acc sg m
+> νόμος | nom sg m | law
+> νόμου | gen sg m | law
+> νόμῳ | dat sg m | law
+> νόμον | acc sg m | law, a law
 
 νυμφίος **numphios** *m.* — bridegroom
-> νυμφίος | nom sg m
-> νυμφίου | gen sg m
-> νυμφίον | acc sg m
+> νυμφίος | nom sg m | bridegroom, the bridegroom
+> νυμφίου | gen sg m | bridegroom
+> νυμφίον | acc sg m | bridegroom
 
 νῦν **nun** *adv.* — now
-> νῦν
+> νῦν |  | now, then, presently, since, just now
 
 νύξ **nux** *f.* — night
-> νύξ | nom sg f
-> νυκτὸς | gen sg f
-> νυκτί | dat sg f
+> νύξ | nom sg f | night
+> νυκτὸς | gen sg f | by night
+> νυκτί | dat sg f | night
 
 
 ## Page 17 — O  (Ο ο) {#forms-omicron}
 
 ὁ **ho** *art.* — the/this/who
-> αἱ | nom pl f
-> οἱ | nom pl m
-> τά | nom pl n / acc pl n
-> ἡ | nom sg f
-> ἥ | nom sg f
-> ὁ | nom sg m / voc sg m
-> τὸ | nom sg n / acc sg n
-> τῶν | gen pl f / gen pl m / gen pl n
-> τῆς | gen sg f
-> τοῦ | gen sg m / gen sg n
-> ταῖς | dat pl f
-> τοῖς | dat pl m / dat pl n
-> τῇ | dat sg f
-> τῷ | dat sg m / dat sg n
-> τὰς | acc pl f
-> τοὺς | acc pl m
-> τὴν | acc sg f
-> τόν | acc sg m
+> αἱ | nom pl f | those, the
+> οἱ | nom pl m | the, they, which, those, some, who
+> τά | nom pl n / acc pl n | the, those, that, for the
+> ἡ | nom sg f | the, which, the one, what
+> ἥ | nom sg f | the
+> ὁ | nom sg m / voc sg m | the, the one, who, the who, he who, which, one, o
+> τὸ | nom sg n / acc sg n | the, that, the one, which, from the, at the
+> τῶν | gen pl f / gen pl m / gen pl n | the, which, of the, of those, those, among the, with the, when the
+> τῆς | gen sg f | the, of the, to the, in the
+> τοῦ | gen sg m / gen sg n | the, of the, that which, that, to the, than the, who, of the one, on the, which
+> ταῖς | dat pl f | the, with the
+> τοῖς | dat pl m / dat pl n | to those, to the, the, with the, among the, in the
+> τῇ | dat sg f | the, on the, in the, to the, with the, of the
+> τῷ | dat sg m / dat sg n | the, to the, in the, to the one, in the one, who was, of the, with the
+> τὰς | acc pl f | the
+> τοὺς | acc pl m | the, those, who, of the
+> τὴν | acc sg f | the, that, which, from the
+> τόν | acc sg m | the, the one, which, one, who
 
 ὁδός **hodos** *f.* — road
-> ὁδὸς | nom sg f
-> ὁδόν | acc sg f
+> ὁδὸς | nom sg f | way
+> ὁδόν | acc sg f | way
 
 ὀθόνιον **othonion** *n.* — bandages
-> ὀθονίων | gen pl n
-> ὀθονίοις | dat pl n
-> ὀθόνια | acc pl n
+> ὀθονίων | gen pl n | linen cloths
+> ὀθονίοις | dat pl n | in linen cloths
+> ὀθόνια | acc pl n | linen cloths
 
 οἶδα **oida** *v.* — to know
 >> Present
-> οἶδα | I
-> οἶδας | you
-> οἴδαμεν | we
-> οἴδατε | you (pl)
+> οἶδα | I | i know, know, i do know
+> οἶδας | you | you know
+> οἴδαμεν | we | we know, know
+> οἴδατε | you (pl) | you know, know
 >> Perfect (has …)
-> οἶδα | I
-> οἶδας | you
-> οἶδεν | he/she/it
-> οἴδαμεν | we
-> οἴδατε | you (pl)
-> οἴδασιν | they
+> οἶδα | I | i know, know
+> οἶδας | you | you know, know
+> οἶδεν | he/she/it | knows
+> οἴδαμεν | we | we know, know, we do know
+> οἴδατε | you (pl) | know, you know
+> οἴδασιν | they | they know, know
 >> Pluperfect (had …)
-> ᾔδειν | I
-> ᾔδεις | you
-> ᾔδει | he/she/it
-> ἤιδει | he/she/it
-> ᾔδειτε | you (pl)
-> ᾔδεισαν | they
+> ᾔδειν | I | knew
+> ᾔδεις | you | you had known
+> ᾔδει | he/she/it | he knew, knew
+> ἤιδει | he/she/it | knew, he knew
+> ᾔδειτε | you (pl) | you had known, you have known
+> ᾔδεισαν | they | knew, they knew
 >> Present infinitive (to …)
-> εἰδέναι
+> εἰδέναι |  | to know
 >> Perfect (has …) participle (-ing)
-> εἰδότες | nom pl m
-> εἰδὼς | nom sg m
+> εἰδότες | nom pl m | knowing
+> εἰδὼς | nom sg m | knowing
 
 οἰκία **oikia** *f.* — home
-> οἰκία | nom sg f
-> οἰκίᾳ | dat sg f
+> οἰκία | nom sg f | household, house
+> οἰκίᾳ | dat sg f | house
 
 οἶκος **oikos** *m.* — home
-> οἴκου | gen sg m
-> οἴκῳ | dat sg m
-> οἶκον | acc sg m
+> οἴκου | gen sg m | house
+> οἴκῳ | dat sg m | house
+> οἶκον | acc sg m | house, a house, home
 
 οἶνος **oinos** *m.* — wine
-> οἴνου | gen sg m
-> οἶνον | acc sg m
+> οἴνου | gen sg m | wine, the wine
+> οἶνον | acc sg m | wine
 
 ὅλος **holos** *adj.* — all
-> ὅλη | nom sg f
-> ὅλος | nom sg m
-> ὅλον | nom sg n / acc sg m
-> ὅλου | gen sg m
+> ὅλη | nom sg f | all
+> ὅλος | nom sg m | entirely, wholly
+> ὅλον | nom sg n / acc sg m | entirely, all
+> ὅλου | gen sg m | all
 
 ὁμολογέω **homologeō** *v.* — to confess/profess
 >> Past (imperfect)
-> ὡμολόγουν | they
+> ὡμολόγουν | they | they were confessing
 >> Aorist (past)
-> ὡμολόγησεν | he/she/it
+> ὡμολόγησεν | he/she/it | he confessed, confessed
 >> Aorist (past) subjunctive (may …)
-> ὁμολογήσῃ | he/she/it
+> ὁμολογήσῃ | he/she/it | shall confess
 
 ὄνομα **onoma** *n.* — name
-> ὄνομα | nom sg n / acc sg n
-> ὀνόματι | dat sg n
+> ὄνομα | nom sg n / acc sg n | name, the name
+> ὀνόματι | dat sg n | name, the name
 
 ὄξος **oxos** *n.* — vinegar
-> ὄξους | gen sg n
-> ὄξος | acc sg n
+> ὄξους | gen sg n | of sour wine, sour wine
+> ὄξος | acc sg n | sour wine
 
 ὀπτάνομαι **optanomai** *v.* — to appear
 >> Future
-> ὄψεται | he/she/it
-> ὄψεσθε | you (pl)
-> ὄψονται | they
+> ὄψεται | he/she/it | will behold
+> ὄψεσθε | you (pl) | you will behold
+> ὄψονται | they | they will behold
 
 ὁράω **horaō** *v.* — see
 >> Future
-> ὄψομαι | I
-> ὄψῃ | you
+> ὄψομαι | I | i will see
+> ὄψῃ | you | you will see
 >> Perfect (has …)
-> ἑώρακα | I
-> ἑώρακας | you
-> ἑώρακεν | he/she/it
-> ἑωράκαμεν | we
-> ἑωράκατε | you (pl)
-> ἑωράκασιν | they
+> ἑώρακα | I | have seen, i have seen
+> ἑώρακας | you | you have seen
+> ἑώρακεν | he/she/it | has seen, he has seen
+> ἑωράκαμεν | we | we have seen
+> ἑωράκατε | you (pl) | have you seen, you have seen
+> ἑωράκασιν | they | they have seen
 >> Perfect (has …) participle (-ing)
-> ἑωρακότες | nom pl m
-> ἑωρακὼς | nom sg m
+> ἑωρακότες | nom pl m | having seen
+> ἑωρακὼς | nom sg m | having seen
 
 ὄρος **oros** *n.* — mountain
-> ὄρει | dat sg n
-> ὄρος | acc sg n
+> ὄρει | dat sg n | mountain
+> ὄρος | acc sg n | mountain, mount
 
 ὅς **hos, hē** *pron.* — which
-> οἳ | nom pl m
-> ἃ | nom pl n / acc pl n
-> ὃς | nom sg m
-> ὅ | nom sg n / acc sg n
-> ὧν | gen pl m / gen pl n
-> ἧς | gen sg f
-> οὗ | gen sg m / gen sg n
-> ᾗ | dat sg f
-> ᾧ | dat sg m / dat sg n
-> οὓς | acc pl m
-> ἣν | acc sg f
-> ὃν | acc sg m
+> οἳ | nom pl m | who
+> ἃ | nom pl n / acc pl n | that, whatever, which, what, those which, what things
+> ὃς | nom sg m | who, he who
+> ὅ | nom sg n / acc sg n | that, who, which, whatever, what, whom, that one
+> ὧν | gen pl m / gen pl n | than, what things, that, those whom
+> ἧς | gen sg f | whose
+> οὗ | gen sg m / gen sg n | of whom, whom, whose, that
+> ᾗ | dat sg f | which, that
+> ᾧ | dat sg m / dat sg n | whom, to whom, which, with which
+> οὓς | acc pl m | to whom, whom, those whom
+> ἣν | acc sg f | that, which, with which
+> ὃν | acc sg m | of whom, whom, him whom, that, he whom, which, the, the one
 
 ὅσος **hosos** *pron.* — just as/how much
-> ὅσοι | nom pl m
-> ὅσα | acc pl n
-> ὅσον | acc sg n
+> ὅσοι | nom pl m | as many as
+> ὅσα | acc pl n | as much as, how much
+> ὅσον | acc sg n | as much as
 
 ὅστις **hostis, hētis** *pron.* — who/which
-> ἅτινα | nom pl n
-> ὅστις | nom sg m
-> ὅτου | gen sg n
+> ἅτινα | nom pl n | which
+> ὅστις | nom sg m | who
+> ὅτου | gen sg n | when
 
 ὅταν **hotan** *conj.* — when(-ever)
-> ὅταν
+> ὅταν |  | when, whenever, while
 
 ὅτε **hote** *conj.* — when
-> ὅτε
+> ὅτε |  | when
 
 οὐ **ou** *part.* — no
-> οὐ | nom
-> οὔ | nom
-> οὐκ | nom
-> οὐκέτι | nom
-> οὐχ | nom
+> οὐ | nom | not, no, nothing, certainly, surely, not one
+> οὔ | nom | no
+> οὐκ | nom | not, not born, no, never, surely
+> οὐκέτι | nom | no longer
+> οὐχ | nom | surely, not, never, no
 
 οὐδέ **oude** *conj.* — nor
-> οὐδὲ | nom
-> οὐδ᾽ | nom
+> οὐδὲ | nom | not even, nor, nor born, and not, not, neither
+> οὐδ᾽ | nom | not even
 
 οὐδείς **oudeis** *adj.* — none
-> οὐδείς | nom sg m
-> οὐδέν | nom sg n / acc sg n
-> οὐδενὶ | dat sg m
-> οὐδεμίαν | acc sg f
-> οὐδένα | acc sg m
+> οὐδείς | nom sg m | no one, no, none
+> οὐδέν | nom sg n / acc sg n | no, no thing, nothing, not
+> οὐδενὶ | dat sg m | to no, to no one
+> οὐδεμίαν | acc sg f | no, no thing, none
+> οὐδένα | acc sg m | no one, no, not, not one
 
 οὐρανός **ouranos** *m.* — heaven
-> οὐρανοῦ | gen sg m
-> οὐρανὸν | acc sg m
+> οὐρανοῦ | gen sg m | heaven
+> οὐρανὸν | acc sg m | heaven
 
 οὗτος **houtos** *pron.* — this/he/she/it
-> οὗτοι | nom pl m
-> ταῦτα | nom pl n / acc pl n
-> αὕτη | nom sg f
-> οὗτος | nom sg m
-> τοῦτο | nom sg n / acc sg n
-> τούτων | gen pl m / gen pl n
-> ταύτης | gen sg f
-> τούτου | gen sg m / gen sg n
-> ταύταις | dat pl f
-> τούτῳ | dat sg m / dat sg n
-> τούτους | acc pl m
-> ταύτην | acc sg f
-> τοῦτον | acc sg m
+> οὗτοι | nom pl m | these, they
+> ταῦτα | nom pl n / acc pl n | these things, these
+> αὕτη | nom sg f | this
+> οὗτος | nom sg m | he, this, this one, this man
+> τοῦτο | nom sg n / acc sg n | this, at this, these things
+> τούτων | gen pl m / gen pl n | than these, these things, these
+> ταύτης | gen sg f | this, than this
+> τούτου | gen sg m / gen sg n | this, that, to him, of this
+> ταύταις | dat pl f | these
+> τούτῳ | dat sg m / dat sg n | this, in him, to him
+> τούτους | acc pl m | these
+> ταύτην | acc sg f | this
+> τοῦτον | acc sg m | this, him, this one
 
 οὐχί **ouchi** *part.* — not!
-> οὐχί | nom
+> οὐχί | nom | no, surely, not
 
 ὀφείλω **opheilō** *v.* — to owe
 >> Present
-> ὀφείλει | he/she/it
-> ὀφείλετε | you (pl)
+> ὀφείλει | he/she/it | he ought
+> ὀφείλετε | you (pl) | ought
 
 ὀφθαλμός **ophthalmos** *m.* — eye
-> ὀφθαλμοί | nom pl m
-> ὀφθαλμοῖς | dat pl m
-> ὀφθαλμούς | acc pl m
+> ὀφθαλμοί | nom pl m | eyes
+> ὀφθαλμοῖς | dat pl m | eyes
+> ὀφθαλμούς | acc pl m | eyes, the eyes, their eyes, his eyes
 
 ὄχλος **ochlos** *m.* — crowd
-> ὄχλος | nom sg m
-> ὄχλου | gen sg m
-> ὄχλοις | dat pl m
-> ὄχλῳ | dat sg m
-> ὄχλον | acc sg m
+> ὄχλος | nom sg m | a crowd, crowd, the crowd
+> ὄχλου | gen sg m | a crowd, crowd
+> ὄχλοις | dat pl m | crowds
+> ὄχλῳ | dat sg m | crowd
+> ὄχλον | acc sg m | people, crowd
 
 ὀψάριον **opsarion** *n.* — fish
-> ὀψαρίων | gen pl n
-> ὀψάρια | acc pl n
-> ὀψάριον | acc sg n
+> ὀψαρίων | gen pl n | fish
+> ὀψάρια | acc pl n | small fish
+> ὀψάριον | acc sg n | fish
 
 ὀψία **opsia** *adj.* — evening
-> ὀψία | nom sg f
-> ὀψίας | gen sg f
+> ὀψία | nom sg f | evening
+> ὀψίας | gen sg f | evening
 
 ὄψις **opsis** *f.* — face
-> ὄψις | nom sg f
-> ὄψιν | acc sg f
+> ὄψις | nom sg f | face
+> ὄψιν | acc sg f | appearance
 
 
 ## Page 18 — P  (Π π) {#forms-pi}
 
 παιδίον **paidion** *n.* — child
-> παιδίον | acc sg n
-> παιδία | voc pl n
+> παιδίον | acc sg n | child
+> παιδία | voc pl n | children
 
 πάλιν **palin** *adv.* — again
-> πάλιν
+> πάλιν |  | again
 
 πάντοτε **pantote** *adv.* — always
-> πάντοτε
+> πάντοτε |  | always
 
 παρά **para** *prep.* — from/with/beside
-> παρὰ
-> παρ᾽
+> παρὰ |  | from, with, from with, of, by
+> παρ᾽ |  | with, from
 
 παραγίνομαι **paraginomai** *v.* — to come
 >> Past (imperfect)
-> παρεγίνοντο | they
+> παρεγίνοντο | they | they were coming
 >> Aorist (past)
-> παρεγένετο | he/she/it
+> παρεγένετο | he/she/it | he came
 
 παραδίδωμι **paradidōmi** *v.* — to deliver
 >> Future
-> παραδώσει | he/she/it
+> παραδώσει | he/she/it | will betray
 >> Aorist (past)
-> παρέδωκεν | he/she/it
-> παρεδώκαμεν | we
-> παρέδωκάν | they
+> παρέδωκεν | he/she/it | he delivered, he yielded up
+> παρεδώκαμεν | we | we have delivered
+> παρέδωκάν | they | delivered
 >> Aorist (past) subjunctive (may …), passive
-> παραδοθῶ | I
+> παραδοθῶ | I | i may be betrayed
 >> Present infinitive (to …)
-> παραδιδόναι
+> παραδιδόναι |  | to betray
 >> Present participle (-ing)
-> παραδιδόντα | acc sg m
-> παραδιδούς | nom sg m
+> παραδιδόντα | acc sg m | was betraying
+> παραδιδούς | nom sg m | is delivering up, is betraying
 >> Future participle (-ing)
-> παραδώσων | nom sg m
+> παραδώσων | nom sg m | will betray
 >> Aorist (past) participle (-ing)
-> παραδούς | nom sg m
+> παραδούς | nom sg m | having betrayed
 
 παράκλητος **paraklētos** *m.* — counsellor
-> παράκλητος | nom sg m
-> παράκλητον | acc sg m
+> παράκλητος | nom sg m | helper
+> παράκλητον | acc sg m | helper
 
 παρακύπτω **parakuptō** *v.* — to stoop
 >> Aorist (past)
-> παρέκυψεν | he/she/it
+> παρέκυψεν | he/she/it | she stooped down
 >> Aorist (past) participle (-ing)
-> παρακύψας | nom sg m
+> παρακύψας | nom sg m | having stooped down
 
 παραλαμβάνω **paralambanō** *v.* — to take
 >> Future
-> παραλήμψομαι | I
+> παραλήμψομαι | I | i will receive
 >> Aorist (past)
-> παρέλαβον | they
+> παρέλαβον | they | received, they took
 
 παραμυθέομαι **paramutheomai** *v.* — to encourage
 >> Aorist (past) subjunctive (may …)
-> παραμυθήσωνται | they
+> παραμυθήσωνται | they | they may console
 >> Present participle (-ing)
-> παραμυθούμενοι | nom pl m
+> παραμυθούμενοι | nom pl m | consoling
 
 παρασκευή **paraskeuē** *f.* — Preparation
-> παρασκευὴ | nom sg f
-> παρασκευὴν | acc sg f
+> παρασκευὴ | nom sg f | day of preparation, the day of preparation, preparation, the preparation
+> παρασκευὴν | acc sg f | preparation
 
 παρίστημι **paristēmi** *v.* — to stand by
 >> Perfect (has …) participle (-ing)
-> παρεστῶτα | acc sg m
-> παρεστηκὼς | nom sg m
+> παρεστῶτα | acc sg m | already standing by
+> παρεστηκὼς | nom sg m | already standing by
 
 παροιμία **paroimia** *f.* — proverb
-> παροιμίαις | dat pl f
-> παροιμίαν | acc sg f
+> παροιμίαις | dat pl f | allegories
+> παροιμίαν | acc sg f | allegory
 
 πᾶς **pas** *adj.* — all
-> πάντες | nom pl m
-> πάντα | nom pl n / acc pl n / acc sg m
-> πᾶς | nom sg m
-> πᾶν | nom sg n / acc sg n
-> πάντων | gen pl m / gen pl n
-> πάσης | gen sg f
-> πάσῃ | dat sg f
-> πάντας | acc pl m
-> πᾶσαν | acc sg f
+> πάντες | nom pl m | all
+> πάντα | nom pl n / acc pl n / acc sg m | all things, everything, all, every
+> πᾶς | nom sg m | every, everyone, all
+> πᾶν | nom sg n / acc sg n | all, every, every one
+> πάντων | gen pl m / gen pl n | all
+> πάσης | gen sg f | over all
+> πάσῃ | dat sg f | all
+> πάντας | acc pl m | all
+> πᾶσαν | acc sg f | all
 
 πατήρ **patēr** *m.* — father
-> πατέρες | nom pl m
-> πατήρ | nom sg m
-> πατέρων | gen pl m
-> πατρός | gen sg m
-> πατρί | dat sg m
-> πατέρα | acc sg m
-> πάτερ | voc sg m
+> πατέρες | nom pl m | fathers
+> πατήρ | nom sg m | Father, the Father, father
+> πατέρων | gen pl m | fathers
+> πατρός | gen sg m | Father, the Father, father
+> πατρί | dat sg m | Father
+> πατέρα | acc sg m | Father, father
+> πάτερ | voc sg m | Father
 
 πειράζω **peirazō** *v.* — tempt
 >> Present participle (-ing)
-> πειράζοντες | nom pl m
-> πειράζων | nom sg m
+> πειράζοντες | nom pl m | testing
+> πειράζων | nom sg m | testing
 
 πέμπω **pempō** *v.* — to send
 >> Present
-> πέμπω | I
+> πέμπω | I | send
 >> Future
-> πέμψω | I
-> πέμψει | he/she/it
+> πέμψω | I | will send, i will send
+> πέμψει | he/she/it | will send
 >> Aorist (past) subjunctive (may …)
-> πέμψω | I
+> πέμψω | I | i shall send
 >> Aorist (past) participle (-ing)
-> πέμψαντα | acc sg m
-> πέμψασιν | dat pl m
-> πέμψαντί | dat sg m
-> πέμψαντος | gen sg m
-> πέμψας | nom sg m
+> πέμψαντα | acc sg m | having sent
+> πέμψασιν | dat pl m | having sent
+> πέμψαντί | dat sg m | having sent
+> πέμψαντος | gen sg m | having sent
+> πέμψας | nom sg m | having sent
 
 περιπατέω **peripateō** *v.* — to walk
 >> Past (imperfect)
-> περιεπάτεις | you
-> περιεπάτει | he/she/it
-> περιεπάτουν | they
+> περιεπάτεις | you | were walking
+> περιεπάτει | he/she/it | was walking
+> περιεπάτουν | they | were walking
 >> Present subjunctive (may …)
-> περιπατῇ | he/she/it
+> περιπατῇ | he/she/it | shall walk
 >> Aorist (past) subjunctive (may …)
-> περιπατήσῃ | he/she/it
+> περιπατήσῃ | he/she/it | may walk
 >> Present command
-> περιπάτει | you
-> περιπατεῖτε | you (pl)
+> περιπάτει | you | do walk
+> περιπατεῖτε | you (pl) | do walk
 >> Present infinitive (to …)
-> περιπατεῖν
+> περιπατεῖν |  | to walk
 >> Present participle (-ing)
-> περιπατοῦντα | acc sg m
-> περιπατοῦντι | dat sg m
-> περιπατῶν | nom sg m
+> περιπατοῦντα | acc sg m | walking
+> περιπατοῦντι | dat sg m | walking
+> περιπατῶν | nom sg m | walking
 
 περισσεύω **perisseuō** *v.* — to exceed
 >> Aorist (past)
-> ἐπερίσσευσαν | they
+> ἐπερίσσευσαν | they | exceeded
 >> Aorist (past) participle (-ing)
-> περισσεύσαντα | acc pl n
+> περισσεύσαντα | acc pl n | having been over and above
 
 περιστερά **peristera** *f.* — dove
-> περιστερὰς | acc pl f
-> περιστερὰν | acc sg f
+> περιστερὰς | acc pl f | doves
+> περιστερὰν | acc sg f | a dove
 
 περιτομή **peritomē** *f.* — circumcision
-> περιτομήν | acc sg f
+> περιτομήν | acc sg f | circumcision
 
 Πέτρος **Petros** *name* — Peter
-> Πέτρος | nom sg m
-> Πέτρου | gen sg m
-> Πέτρῳ | dat sg m
-> Πέτρον | acc sg m
+> Πέτρος | nom sg m | Peter
+> Πέτρου | gen sg m | Peter, than Peter
+> Πέτρῳ | dat sg m | to Peter
+> Πέτρον | acc sg m | Peter
 
 πηγή **pēgē** *f.* — flow
-> πηγὴ | nom sg f
-> πηγῇ | dat sg f
+> πηγὴ | nom sg f | well, the well, a spring
+> πηγῇ | dat sg f | well
 
 πιάζω **piazō** *v.* — to arrest/catch
 >> Aorist (past)
-> ἐπίασεν | he/she/it
-> ἐπιάσατε | you (pl)
-> ἐπίασαν | they
+> ἐπίασεν | he/she/it | seized
+> ἐπιάσατε | you (pl) | you have caught
+> ἐπίασαν | they | they caught
 >> Aorist (past) subjunctive (may …)
-> πιάσωσιν | they
+> πιάσωσιν | they | they may seize
 >> Aorist (past) infinitive (to …)
-> πιάσαι
+> πιάσαι |  | to take, to seize
 
 Πιλᾶτος **Pilatos** *name* — Pilate
-> Πιλᾶτος | nom sg m
-> Πιλάτῳ | dat sg m
-> Πιλᾶτον | acc sg m
+> Πιλᾶτος | nom sg m | Pilate
+> Πιλάτῳ | dat sg m | to Pilate
+> Πιλᾶτον | acc sg m | Pilate
 
 πίνω **pinō** *v.* — to drink
 >> Aorist (past)
-> ἔπιεν | he/she/it
+> ἔπιεν | he/she/it | drank
 >> Aorist (past) subjunctive (may …)
-> πίω | I
-> πίῃ | he/she/it
-> πίητε | you (pl)
+> πίω | I | shall i drink
+> πίῃ | he/she/it | may drink
+> πίητε | you (pl) | shall have drunk
 >> Present command
-> πινέτω | let him/her
+> πινέτω | let him/her | should drink
 >> Aorist (past) infinitive (to …)
-> πεῖν
+> πεῖν |  | to drink
 >> Present participle (-ing)
-> πίνων | nom sg m
+> πίνων | nom sg m | is drinking, drinking
 
 πίπτω **piptō** *v.* — to collapse
 >> Aorist (past)
-> ἔπεσεν | he/she/it
-> ἔπεσαν | they
+> ἔπεσεν | he/she/it | she fell
+> ἔπεσαν | they | fell
 >> Aorist (past) participle (-ing)
-> πεσὼν | nom sg m
+> πεσὼν | nom sg m | having fallen
 
 πιστεύω **pisteuō** *v.* — to trust (in)
 >> Present
-> πιστεύω | I
-> πιστεύεις | you
-> πιστεύει | he/she/it
-> πιστεύομεν | we
-> πιστεύετε | you (pl)
-> πιστεύουσιν | they
+> πιστεύω | I | i believe
+> πιστεύεις | you | believe you, believe, you believe
+> πιστεύει | he/she/it | he believes
+> πιστεύομεν | we | we believe
+> πιστεύετε | you (pl) | you believe, believe, you do believe, do believe, do you believe
+> πιστεύουσιν | they | believe, do they believe
 >> Past (imperfect)
-> ἐπίστευεν | he/she/it
-> ἐπιστεύετε | you (pl)
-> ἐπίστευον | they
+> ἐπίστευεν | he/she/it | was entrusting
+> ἐπιστεύετε | you (pl) | you were believing
+> ἐπίστευον | they | were believing, they were believing
 >> Future
-> πιστεύσετε | you (pl)
-> πιστεύσουσιν | they
+> πιστεύσετε | you (pl) | will you believe
+> πιστεύσουσιν | they | will believe
 >> Aorist (past)
-> ἐπίστευσεν | he/she/it
-> ἐπίστευσαν | they
+> ἐπίστευσεν | he/she/it | believed, he believed, has believed
+> ἐπίστευσαν | they | believed, they believed, did believe
 >> Perfect (has …)
-> πεπίστευκα | I
-> πεπίστευκας | you
-> πεπίστευκεν | he/she/it
-> πεπιστεύκαμεν | we
-> πεπιστεύκατε | you (pl)
+> πεπίστευκα | I | have believed
+> πεπίστευκας | you | you have believed
+> πεπίστευκεν | he/she/it | he has believed
+> πεπιστεύκαμεν | we | have believed
+> πεπιστεύκατε | you (pl) | have believed
 >> Present subjunctive (may …)
-> πιστεύῃ | he/she/it
-> πιστεύητε | you (pl)
+> πιστεύῃ | he/she/it | may believe
+> πιστεύητε | you (pl) | you may believe, you shall believe
 >> Aorist (past) subjunctive (may …)
-> πιστεύσω | I
-> πιστεύσῃς | you
-> πιστεύσωμέν | we
-> πιστεύσητε | you (pl)
-> πιστεύσωσιν | they
+> πιστεύσω | I | i may believe, shall i believe
+> πιστεύσῃς | you | you shall believe
+> πιστεύσωμέν | we | may believe
+> πιστεύσητε | you (pl) | shall you believe, you shall believe, you may believe, may believe
+> πιστεύσωσιν | they | may believe, they may believe
 >> Present command
-> πίστευέ | you
-> πιστεύετε | you (pl)
+> πίστευέ | you | do believe
+> πιστεύετε | you (pl) | do believe
 >> Present infinitive (to …)
-> πιστεύειν
+> πιστεύειν |  | to believe
 >> Aorist (past) infinitive (to …)
-> πιστεῦσαι
+> πιστεῦσαι |  | to believe
 >> Present participle (-ing)
-> πιστεύουσιν | dat pl m
-> πιστευόντων | gen pl m
-> πιστεύοντες | nom pl m
-> πιστεύων | nom sg m
+> πιστεύουσιν | dat pl m | believing
+> πιστευόντων | gen pl m | are believing
+> πιστεύοντες | nom pl m | believing
+> πιστεύων | nom sg m | is believing, believing
 >> Aorist (past) participle (-ing)
-> πιστεύσαντες | nom pl m
+> πιστεύσαντες | nom pl m | having believed
 >> Perfect (has …) participle (-ing)
-> πεπιστευκότας | acc pl m
+> πεπιστευκότας | acc pl m | having believed
 
 πλανάω **planaō** *v.* — to lead astray
 >> Present
-> πλανᾷ | he/she/it
+> πλανᾷ | he/she/it | he deceives
 >> Perfect (has …), passive
-> πεπλάνησθε | you (pl)
+> πεπλάνησθε | you (pl) | have been deceived
 
 πλείων, πλεῖον **pleiōn, pleion** *adj.* — greater
-> πλείονας | acc pl m
-> πλείονα | acc pl n / acc sg m
-> πλέον | acc sg n
+> πλείονας | acc pl m | more
+> πλείονα | acc pl n / acc sg m | more
+> πλέον | acc sg n | more
 
 πλευρά **pleura** *f.* — side
-> πλευράν | acc sg f
+> πλευράν | acc sg f | side
 
 πλῆθος **plēthos** *n.* — multitude
-> πλῆθος | nom sg n
-> πλήθους | gen sg n
+> πλῆθος | nom sg n | a multitude
+> πλήθους | gen sg n | multitude
 
 πληρόω **plēroō** *v.* — to fulfill
 >> Aorist (past), passive
-> ἐπληρώθη | he/she/it
+> ἐπληρώθη | he/she/it | was filled
 >> Perfect (has …)
-> πεπλήρωκεν | he/she/it
+> πεπλήρωκεν | he/she/it | has filled
 >> Perfect (has …), passive
-> πεπλήρωται | he/she/it
+> πεπλήρωται | he/she/it | has been fulfilled
 >> Aorist (past) subjunctive (may …), passive
-> πληρωθῇ | he/she/it
+> πληρωθῇ | he/she/it | may be fulfilled, may be full
 >> Perfect (has …) participle (-ing), passive
-> πεπληρωμένην | acc sg f
-> πεπληρωμένη | nom sg f
+> πεπληρωμένην | acc sg f | fulfilled
+> πεπληρωμένη | nom sg f | filled
 
 πλοιάριον **ploiarion** *n.* — small boat
-> πλοιάρια | nom pl n / acc pl n
-> πλοιάριον | nom sg n
-> πλοιαρίῳ | dat sg n
+> πλοιάρια | nom pl n / acc pl n | boats
+> πλοιάριον | nom sg n | boat
+> πλοιαρίῳ | dat sg n | boat
 
 πλοῖον **ploion** *n.* — boat
-> πλοῖον | nom sg n / acc sg n
-> πλοίου | gen sg n
+> πλοῖον | nom sg n / acc sg n | a boat, boat
+> πλοίου | gen sg n | boat
 
 πνεῦμα **pneuma** *n.* — spirit
-> πνεῦμα | nom sg n / acc sg n
-> πνεύματος | gen sg n
-> πνεύματι | dat sg n
+> πνεῦμα | nom sg n / acc sg n | spirit, the spirit, wind
+> πνεύματος | gen sg n | of spirit, of the spirit, spirit
+> πνεύματι | dat sg n | spirit, the spirit, in spirit
 
 πνέω **pneō** *v.* — to blow
 >> Present
-> πνεῖ | he/she/it
+> πνεῖ | he/she/it | blows
 >> Present participle (-ing)
-> πνέοντος | gen sg m
+> πνέοντος | gen sg m | blowing
 
 ποιέω **poieō** *v.* — do
 >> Present
-> ποιῶ | I
-> ποιεῖς | you
-> ποιεῖ | he/she/it
-> ποιοῦμεν | we
-> ποιεῖτε | you (pl)
+> ποιῶ | I | i do, do
+> ποιεῖς | you | you do, do, you are doing, make you, make, you enact
+> ποιεῖ | he/she/it | makes, does, keeps, he does, is doing
+> ποιοῦμεν | we | are we to do
+> ποιεῖτε | you (pl) | you do, are doing
 >> Past (imperfect)
-> ἐποίει | he/she/it
-> ἐποιεῖτε | you (pl)
+> ἐποίει | he/she/it | he was doing
+> ἐποιεῖτε | you (pl) | you perform
 >> Future
-> ποιήσω | I
-> ποιήσει | he/she/it
-> ποιησόμεθα | we
-> ποιήσουσιν | they
+> ποιήσω | I | will i do, will do, will do it
+> ποιήσει | he/she/it | will he do, will do, he will do
+> ποιησόμεθα | we | we will make
+> ποιήσουσιν | they | they will do, they will put
 >> Aorist (past)
-> ἐποίησα | I
-> ἐποίησας | you
-> ἐποίησεν | he/she/it
-> ἐποίησαν | they
+> ἐποίησα | I | i did, i made, did, i had done
+> ἐποίησας | you | did you do
+> ἐποίησεν | he/she/it | did, he had done, he had made, has done, he made, made, did he, he did
+> ἐποίησαν | they | they made, they had done, made, did
 >> Perfect (has …)
-> πεποίηκα | I
+> πεποίηκα | I | i have done
 >> Present subjunctive (may …)
-> ποιῶ | I
-> ποιῇ | he/she/it
-> ποιῶμεν | we
-> ποιῆτε | you (pl)
+> ποιῶ | I | i may do
+> ποιῇ | he/she/it | shall do
+> ποιῶμεν | we | shall we do
+> ποιῆτε | you (pl) | may do, you shall do
 >> Aorist (past) subjunctive (may …)
-> ποιήσω | I
-> ποιήσωσιν | they
+> ποιήσω | I | i may do
+> ποιήσωσιν | they | they may make
 >> Present command
-> ποιεῖτε | you (pl)
+> ποιεῖτε | you (pl) | do make
 >> Aorist (past) command
-> ποίησον | you
-> ποιήσατε | you (pl)
+> ποίησον | you | do enact
+> ποιήσατε | you (pl) | do perform, do make
 >> Present infinitive (to …)
-> ποιεῖν
+> ποιεῖν |  | to do, to carry out
 >> Aorist (past) infinitive (to …)
-> ποιῆσαι
+> ποιῆσαι |  | to have caused
 >> Perfect (has …) infinitive (to …)
-> πεποιηκέναι
+> πεποιηκέναι |  | to have done
 >> Present participle (-ing)
-> ποιοῦντα | acc sg m
-> ποιῶν | nom sg m
+> ποιοῦντα | acc sg m | doing
+> ποιῶν | nom sg m | practicing, making, is practicing, doing
 >> Aorist (past) participle (-ing)
-> ποιήσαντες | nom pl m
-> ποιήσας | nom sg m
+> ποιήσαντες | nom pl m | having done
+> ποιήσας | nom sg m | having made
 >> Perfect (has …) participle (-ing)
-> πεποιηκότος | gen sg m
-> πεποιηκότες | nom pl m
+> πεποιηκότος | gen sg m | having been done
+> πεποιηκότες | nom pl m | having made
 
 ποιμήν **poimēn** *m.* — shepherd
-> ποιμήν | nom sg m
+> ποιμήν | nom sg m | shepherd, the shepherd
 
 ποῖος **poios** *pron.* — what?
-> ποίῳ | dat sg m
-> ποῖον | acc sg n
+> ποίῳ | dat sg m | by what, as what
+> ποῖον | acc sg n | which
 
 πόλις **polis** *f.* — city
-> πόλεως | gen sg f
-> πόλιν | acc sg f
+> πόλεως | gen sg f | city
+> πόλιν | acc sg f | a city, city
 
 πολύς **polus** *adj.* — much
-> πολλαί | nom pl f
-> πλείους | nom pl m
-> πολλοὶ | nom pl m
-> πολλὰ | nom pl n / acc pl n
-> πολύς | nom sg m
-> πολλῷ | dat sg n
-> πολλὰς | acc pl f
-> πολύν | acc sg m
+> πολλαί | nom pl f | many
+> πλείους | nom pl m | more
+> πολλοὶ | nom pl m | many
+> πολλὰ | nom pl n / acc pl n | many, many things, much
+> πολύς | nom sg m | great, a great, much
+> πολλῷ | dat sg n | many
+> πολλὰς | acc pl f | many
+> πολύν | acc sg m | a long, much
 
 πονηρός **ponēros** *adj.* — evil/bad
-> πονηρά | nom pl n
-> πονηροῦ | gen sg m
+> πονηρά | nom pl n | evil
+> πονηροῦ | gen sg m | evil
 
 πορεύω **poreuō** *v.* — to travel
 >> Present
-> πορεύομαι | I
-> πορεύεται | he/she/it
+> πορεύομαι | I | i go, am going, i am going, go
+> πορεύεται | he/she/it | he goes
 >> Past (imperfect)
-> ἐπορεύετο | he/she/it
+> ἐπορεύετο | he/she/it | he was going
 >> Aorist (past)
-> ἐπορεύθη | he/she/it
-> ἐπορεύθησαν | they
+> ἐπορεύθη | he/she/it | went
+> ἐπορεύθησαν | they | they went
 >> Aorist (past) subjunctive (may …)
-> πορευθῶ | I
+> πορευθῶ | I | i shall go
 >> Present command
-> πορεύου | you
+> πορεύου | you | do go
 >> Present infinitive (to …)
-> πορεύεσθαι
+> πορεύεσθαι |  | to go
 
 πούς **pous** *m.* — foot
-> ποσίν | dat pl m
-> πόδας | acc pl m
+> ποσίν | dat pl m | feet
+> πόδας | acc pl m | feet
 
 πράσσω **prassō** *v.* — to do/require
 >> Present participle (-ing)
-> πράσσων | nom sg m
+> πράσσων | nom sg m | practicing
 >> Aorist (past) participle (-ing)
-> πράξαντες | nom pl m
+> πράξαντες | nom pl m | having done
 
 πρό **pro** *prep.* — before
-> πρὸ
+> πρὸ |  | before
 
 πρόβατον **probaton** *n.* — sheep
-> πρόβατα | nom pl n / acc pl n
-> προβάτων | gen pl n
+> πρόβατα | nom pl n / acc pl n | sheep, the sheep
+> προβάτων | gen pl n | sheep
 
 πρός **pros** *prep.* — to/with
-> πρός
+> πρός |  | with, to, unto, toward, for, among, at
 
 προσκυνέω **proskuneō** *v.* — to worship
 >> Present
-> προσκυνοῦμεν | we
-> προσκυνεῖτε | you (pl)
+> προσκυνοῦμεν | we | worship
+> προσκυνεῖτε | you (pl) | worship
 >> Future
-> προσκυνήσετε | you (pl)
-> προσκυνήσουσιν | they
+> προσκυνήσετε | you (pl) | will you worship
+> προσκυνήσουσιν | they | will worship
 >> Aorist (past)
-> προσεκύνησεν | he/she/it
-> προσεκύνησαν | they
+> προσεκύνησεν | he/she/it | he worshiped
+> προσεκύνησαν | they | worshiped
 >> Aorist (past) subjunctive (may …)
-> προσκυνήσωσιν | they
+> προσκυνήσωσιν | they | they may worship
 >> Present infinitive (to …)
-> προσκυνεῖν
+> προσκυνεῖν |  | to worship
 >> Present participle (-ing)
-> προσκυνοῦντας | acc pl m
+> προσκυνοῦντας | acc pl m | worship, worshiping
 
 προσφέρω **prospherō** *v.* — to bring to
 >> Aorist (past)
-> προσήνεγκαν | they
+> προσήνεγκαν | they | they brought
 >> Present infinitive (to …)
-> προσφέρειν
+> προσφέρειν |  | to offer
 
 προφήτης **prophētēs** *m.* — prophet
-> προφῆται | nom pl m
-> προφήτης | nom sg m
-> προφήτου | gen sg m
-> προφήταις | dat pl m
+> προφῆται | nom pl m | prophets
+> προφήτης | nom sg m | prophet, a prophet
+> προφήτου | gen sg m | prophet
+> προφήταις | dat pl m | prophets
 
 πρωΐ **prōi** *adv.* — early
-> πρωΐ
+> πρωΐ |  | early
 
 πρῶτος **prōtos** *adj.* — first
-> πρῶτος | nom sg m
-> πρώτου | gen sg m
-> πρῶτον | acc sg n
+> πρῶτος | nom sg m | before, first, the first
+> πρώτου | gen sg m | first
+> πρῶτον | acc sg n | first, at first, before
 
 πτωχός **ptōchos** *noun* — poor
-> πτωχῶν | gen pl m
-> πτωχοῖς | dat pl m
-> πτωχοὺς | acc pl m
+> πτωχῶν | gen pl m | poor
+> πτωχοῖς | dat pl m | to poor, to the poor, poor
+> πτωχοὺς | acc pl m | poor
 
 πυνθάνομαι **punthanomai** *v.* — to inquire
 >> Aorist (past)
-> ἐπύθετο | he/she/it
+> ἐπύθετο | he/she/it | he inquired
 >> Aorist (past) infinitive (to …)
-> πυθέσθαι
+> πυθέσθαι |  | to ask
 
 πωλέω **pōleō** *v.* — to sell
 >> Present participle (-ing)
-> πωλοῦντας | acc pl m
-> πωλοῦσιν | dat pl m
+> πωλοῦντας | acc pl m | selling
+> πωλοῦσιν | dat pl m | selling
 
 πῶς **pōs** *part.* — how?!
-> πῶς
+> πῶς |  | how
 
 
 ## Page 19 — R  (Ρ ρ) {#forms-rho}
 
 ῥάπισμα **rhapisma** *n.* — slap
-> ῥαπίσματα | acc pl n
-> ῥάπισμα | acc sg n
+> ῥαπίσματα | acc pl n | blows with the palm
+> ῥάπισμα | acc sg n | a blow with the palm
 
 ῥῆμα **rhēma** *n.* — declaration
-> ῥήματα | nom pl n / acc pl n
-> ῥημάτων | gen pl n
-> ῥήμασιν | dat pl n
+> ῥήματα | nom pl n / acc pl n | declarations
+> ῥημάτων | gen pl n | declarations
+> ῥήμασιν | dat pl n | declarations
 
 
 ## Page 20 — S  (Σ σ) {#forms-sigma}
 
 σάββατον **sabbaton** *n.* — Sabbath
-> σάββατον | nom sg n / acc sg n
-> σαββάτων | gen pl n
-> σαββάτου | gen sg n
-> σαββάτῳ | dat sg n
+> σάββατον | nom sg n / acc sg n | sabbath, Sabbath
+> σαββάτων | gen pl n | week, of week, of the week
+> σαββάτου | gen sg n | sabbath
+> σαββάτῳ | dat sg n | sabbath, the sabbath
 
 Σαμαρείτης **Samareitēs** *noun* — Samaritan
-> Σαμαρῖται | nom pl m
-> Σαμαρίτης | nom sg m
-> Σαμαριτῶν | gen pl m
-> Σαμαρίταις | dat pl m
+> Σαμαρῖται | nom pl m | samaritans
+> Σαμαρίτης | nom sg m | a samaritan
+> Σαμαριτῶν | gen pl m | samaritans
+> Σαμαρίταις | dat pl m | with samaritans
 
 Σαμαρεῖτις **Samareitis** *f.* — Samaria
-> Σαμαρῖτις | nom sg f
-> Σαμαρίτιδος | gen sg f
+> Σαμαρῖτις | nom sg f | samaritan
+> Σαμαρίτιδος | gen sg f | samaritan
 
 σάρξ **sarx** *f.* — flesh
-> σάρξ | nom sg f
-> σαρκός | gen sg f
-> σάρκα | acc sg f
+> σάρξ | nom sg f | flesh
+> σαρκός | gen sg f | of flesh, flesh
+> σάρκα | acc sg f | flesh
 
 σημεῖον **sēmeion** *n.* — sign
-> σημείων | gen pl n
-> σημεῖα | acc pl n
-> σημεῖον | acc sg n
+> σημείων | gen pl n | signs
+> σημεῖα | acc pl n | signs
+> σημεῖον | acc sg n | sign
 
 Σιλωάμ **Silōam** *noun* — Siloam
-> Σιλωάμ | gen sg m / acc sg m
+> Σιλωάμ | gen sg m / acc sg m | of siloam, siloam
 
 Σίμων **Simōn** *name* — Simon
-> Σίμων | nom sg m / voc sg m
-> Σίμωνος | gen sg m
-> Σίμωνι | dat sg m
-> Σίμωνα | acc sg m
+> Σίμων | nom sg m / voc sg m | Simon
+> Σίμωνος | gen sg m | of Simon
+> Σίμωνι | dat sg m | to Simon
+> Σίμωνα | acc sg m | Simon
 
 σκανδαλίζω **skandalizō** *v.* — to cause to stumble
 >> Present
-> σκανδαλίζει | he/she/it
+> σκανδαλίζει | he/she/it | does offend
 >> Aorist (past) subjunctive (may …), passive
-> σκανδαλισθῆτε | you (pl)
+> σκανδαλισθῆτε | you (pl) | you may fall away
 
 σκορπίζω **skorpizō** *v.* — to scatter
 >> Present
-> σκορπίζει | he/she/it
+> σκορπίζει | he/she/it | scatters
 >> Aorist (past) subjunctive (may …), passive
-> σκορπισθῆτε | you (pl)
+> σκορπισθῆτε | you (pl) | you may be scattered
 
 σκοτία **skotia** *f.* — darkness
-> σκοτία | nom sg f
-> σκοτίας | gen sg f
-> σκοτίᾳ | dat sg f
+> σκοτία | nom sg f | darkness, dark
+> σκοτίας | gen sg f | when dark
+> σκοτίᾳ | dat sg f | darkness
 
 σουδάριον **soudarion** *n.* — handkerchief
-> σουδαρίῳ | dat sg n
-> σουδάριον | acc sg n
+> σουδαρίῳ | dat sg n | in a headcloth
+> σουδάριον | acc sg n | soudarion
 
 σπεῖρα **speira** *f.* — band
-> σπεῖρα | nom sg f
-> σπεῖραν | acc sg f
+> σπεῖρα | nom sg f | the cohort
+> σπεῖραν | acc sg f | cohort
 
 σπέρμα **sperma** *n.* — offspring
-> σπέρμα | nom sg n
-> σπέρματος | gen sg n
+> σπέρμα | nom sg n | seed
+> σπέρματος | gen sg n | seed
 
 στάδιος **stadios** *m.* — stadium
-> σταδίων | gen pl m
-> σταδίους | acc pl m
+> σταδίων | gen pl m | stadia
+> σταδίους | acc pl m | stadia
 
 σταυρός **stauros** *m.* — cross
-> σταυροῦ | gen sg m
-> σταυρῷ | dat sg m
-> σταυρὸν | acc sg m
+> σταυροῦ | gen sg m | cross
+> σταυρῷ | dat sg m | cross
+> σταυρὸν | acc sg m | cross
 
 σταυρόω **stauroō** *v.* — to crucify
 >> Aorist (past)
-> ἐσταύρωσαν | they
+> ἐσταύρωσαν | they | they crucified
 >> Aorist (past), passive
-> ἐσταυρώθη | he/she/it
+> ἐσταυρώθη | he/she/it | was crucified, he was crucified
 >> Aorist (past) subjunctive (may …)
-> σταυρώσω | I
+> σταυρώσω | I | shall i crucify
 >> Aorist (past) subjunctive (may …), passive
-> σταυρωθῇ | he/she/it
+> σταυρωθῇ | he/she/it | he may be crucified
 >> Aorist (past) command
-> σταύρωσον | you
-> σταυρώσατε | you (pl)
+> σταύρωσον | you | do crucify
+> σταυρώσατε | you (pl) | do crucify, do crucify him
 >> Aorist (past) infinitive (to …)
-> σταυρῶσαί
+> σταυρῶσαί |  | to crucify
 
 στοά **stoa** *f.* —  Portico
-> στοᾷ | dat sg f
-> στοὰς | acc pl f
+> στοᾷ | dat sg f | porch
+> στοὰς | acc pl f | porches
 
 στρατιώτης **stratiōtēs** *m.* — soldier
-> στρατιῶται | nom pl m
-> στρατιωτῶν | gen pl m
-> στρατιώτῃ | dat sg m
+> στρατιῶται | nom pl m | soldiers
+> στρατιωτῶν | gen pl m | soldiers
+> στρατιώτῃ | dat sg m | soldier
 
 στρέφω **strephō** *v.* — to turn
 >> Aorist (past), passive
-> ἐστράφη | he/she/it
+> ἐστράφη | he/she/it | she turned
 >> Aorist (past) subjunctive (may …), passive
-> στραφῶσιν | they
+> στραφῶσιν | they | may turn
 >> Aorist (past) participle (-ing), passive
-> στραφεῖσα | nom sg f
-> Στραφεὶς | nom sg m
+> στραφεῖσα | nom sg f | having turned around
+> Στραφεὶς | nom sg m | having turned
 
 σύ **su** *pron.* — you
-> σά
-> σὴν
-> σὸν
-> σὸς
-> ὑμεῖς | 2 nom pl
-> σύ | 2 nom sg
-> ὑμέτερος | nom sg m
-> ὑμῶν | 2 gen pl
-> σου | 2 gen sg
-> σοῦ | 2 gen sg
-> σεαυτοῦ | 2 gen sg m
-> ὑμῖν | 2 dat pl
-> σοι | 2 dat sg
-> σοί | 2 dat sg
-> σεαυτῷ | 2 dat sg m
-> ὑμετέρῳ | dat sg m
-> ὑμᾶς | 2 acc pl
-> σε | 2 acc sg
-> σέ | 2 acc sg
-> σεαυτὸν | 2 acc sg m
-> ὑμέτερον | acc sg m
+> σά |  | yours
+> σὴν |  | your
+> σὸν |  | of you
+> σὸς |  | of you
+> ὑμεῖς | 2 nom pl | you yourselves, but you yourselves, you, yourselves
+> σύ | 2 nom sg | you yourself, you
+> ὑμέτερος | nom sg m | of you
+> ὑμῶν | 2 gen pl | of you, you, among you, your
+> σου | 2 gen sg | of you, your
+> σοῦ | 2 gen sg | you, of you
+> σεαυτοῦ | 2 gen sg m | yourself
+> ὑμῖν | 2 dat pl | to all of you, to you, you, for you, with you
+> σοι | 2 dat sg | to you, for you, you
+> σοί | 2 dat sg | to you, you, yours
+> σεαυτῷ | 2 dat sg m | yourself
+> ὑμετέρῳ | dat sg m | of you
+> ὑμᾶς | 2 acc pl | you, of you
+> σε | 2 acc sg | you
+> σέ | 2 acc sg | you
+> σεαυτὸν | 2 acc sg m | yourself
+> ὑμέτερον | acc sg m | yours
 
 συκῆ **sukē** *f.* — fig tree
-> συκῆς | gen sg f
-> συκῆν | acc sg f
+> συκῆς | gen sg f | fig tree
+> συκῆν | acc sg f | fig tree
 
 συνάγω **sunagō** *v.* — to assemble
 >> Present
-> συνάγει | he/she/it
-> συνάγουσιν | they
+> συνάγει | he/she/it | he gathers
+> συνάγουσιν | they | they gather
 >> Aorist (past)
-> συνήγαγον | they
+> συνήγαγον | they | they gathered together, gathered
 >> Aorist (past), passive
-> συνήχθη | he/she/it
+> συνήχθη | he/she/it | gathered together
 >> Aorist (past) subjunctive (may …)
-> συναγάγῃ | he/she/it
+> συναγάγῃ | he/she/it | he may gather together
 >> Aorist (past) command
-> συναγάγετε | you (pl)
+> συναγάγετε | you (pl) | do gather together
 
 συνέρχομαι **sunerchomai** *v.* — to assemble
 >> Present
-> συνέρχονται | they
+> συνέρχονται | they | come together
 >> Aorist (past) participle (-ing)
-> συνελθόντας | acc pl m
+> συνελθόντας | acc pl m | having come with
 
 σχίζω **schizō** *v.* — to split
 >> Aorist (past), passive
-> ἐσχίσθη | he/she/it
+> ἐσχίσθη | he/she/it | was torn
 >> Aorist (past) subjunctive (may …)
-> σχίσωμεν | we
+> σχίσωμεν | we | let us tear up
 
 σχίσμα **schisma** *n.* — split
-> σχίσμα | nom sg n
+> σχίσμα | nom sg n | a division, division
 
 σῴζω **sōzō** *v.* — to save
 >> Future, passive
-> σωθήσεται | he/she/it
+> σωθήσεται | he/she/it | he will be saved, he will get well
 >> Aorist (past) subjunctive (may …)
-> σώσω | I
+> σώσω | I | i may save
 >> Aorist (past) subjunctive (may …), passive
-> σωθῇ | he/she/it
-> σωθῆτε | you (pl)
+> σωθῇ | he/she/it | may be saved
+> σωθῆτε | you (pl) | may be saved
 >> Aorist (past) command
-> σῶσόν | you
+> σῶσόν | you | do save
 
 σῶμα **sōma** *n.* — body
-> σώματα | nom pl n
-> σῶμα | nom sg n / acc sg n
-> σώματος | gen sg n
+> σώματα | nom pl n | bodies
+> σῶμα | nom sg n / acc sg n | body
+> σώματος | gen sg n | body
 
 
 ## Page 21 — T  (Τ τ) {#forms-tau}
 
 ταράσσω **tarassō** *v.* — to trouble
 >> Aorist (past)
-> ἐτάραξεν | he/she/it
+> ἐτάραξεν | he/she/it | troubled
 >> Aorist (past), passive
-> ἐταράχθη | he/she/it
+> ἐταράχθη | he/she/it | was troubled
 >> Perfect (has …), passive
-> τετάρακται | he/she/it
+> τετάρακται | he/she/it | has been troubled
 >> Aorist (past) subjunctive (may …), passive
-> ταραχθῇ | he/she/it
+> ταραχθῇ | he/she/it | may be stirred
 >> Present command, passive
-> ταρασσέσθω | let him/her
+> ταρασσέσθω | let him/her | should be troubled
 
 τελειόω **teleioō** *v.* — to perfect
 >> Aorist (past) subjunctive (may …)
-> τελειώσω | I
+> τελειώσω | I | may finish, i may complete
 >> Aorist (past) subjunctive (may …), passive
-> τελειωθῇ | he/she/it
+> τελειωθῇ | he/she/it | may be fulfilled
 >> Aorist (past) participle (-ing)
-> τελειώσας | nom sg m
+> τελειώσας | nom sg m | having completed
 >> Perfect (has …) participle (-ing), passive
-> τετελειωμένοι | nom pl m
+> τετελειωμένοι | nom pl m | perfected
 
 τέσσαρες **tessares** *adj.* — four
-> τέσσαρας | acc pl f
-> τέσσαρα | acc pl n
+> τέσσαρας | acc pl f | four
+> τέσσαρα | acc pl n | four
 
 τηρέω **tēreō** *v.* — observe
 >> Present
-> τηρῶ | I
-> τηρεῖ | he/she/it
+> τηρῶ | I | i keep
+> τηρεῖ | he/she/it | he does keep, does keep
 >> Past (imperfect)
-> ἐτήρουν | I
+> ἐτήρουν | I | was keeping
 >> Future
-> τηρήσει | he/she/it
-> τηρήσετε | you (pl)
-> τηρήσουσιν | they
+> τηρήσει | he/she/it | he will keep
+> τηρήσετε | you (pl) | you will keep
+> τηρήσουσιν | they | they will keep
 >> Aorist (past)
-> ἐτήρησαν | they
+> ἐτήρησαν | they | they kept
 >> Perfect (has …)
-> τετήρηκα | I
-> τετήρηκας | you
-> τετήρηκαν | they
+> τετήρηκα | I | have kept
+> τετήρηκας | you | have kept
+> τετήρηκαν | they | they have kept
 >> Aorist (past) subjunctive (may …)
-> τηρήσῃς | you
-> τηρήσῃ | he/she/it
-> τηρήσητε | you (pl)
+> τηρήσῃς | you | you may keep
+> τηρήσῃ | he/she/it | shall keep, she may keep
+> τηρήσητε | you (pl) | you shall keep
 >> Aorist (past) command
-> τήρησον | you
+> τήρησον | you | do keep
 >> Present participle (-ing)
-> τηρῶν | nom sg m
+> τηρῶν | nom sg m | keeping
 
 τίθημι **tithēmi** *v.* — to place
 >> Present
-> τίθημι | I
-> τίθησιν | he/she/it
+> τίθημι | I | i lay down, lay down
+> τίθησιν | he/she/it | sets out, lays down, lays aside
 >> Future
-> θήσω | I
-> θήσεις | you
+> θήσω | I | i will lay down
+> θήσεις | you | will you lay down
 >> Aorist (past)
-> ἔθηκα | I
-> ἔθηκας | you
-> ἔθηκεν | he/she/it
-> ἔθηκαν | they
+> ἔθηκα | I | appointed
+> ἔθηκας | you | you have laid
+> ἔθηκεν | he/she/it | put, put it
+> ἔθηκαν | they | they laid, they have laid
 >> Perfect (has …)
-> τεθείκατε | you (pl)
+> τεθείκατε | you (pl) | have you laid
 >> Aorist (past) subjunctive (may …)
-> θῇ | he/she/it
+> θῇ | he/she/it | may lay down
 >> Aorist (past) infinitive (to …)
-> θεῖναι
+> θεῖναι |  | to lay down
 >> Perfect (has …) participle (-ing), passive
-> τεθειμένος | nom sg m
+> τεθειμένος | nom sg m | laid
 
 τιμάω **timaō** *v.* — to honor
 >> Present
-> τιμῶ | I
-> τιμᾷ | he/she/it
-> τιμῶσιν | they
+> τιμῶ | I | i honor
+> τιμᾷ | he/she/it | is honoring
+> τιμῶσιν | they | they honor
 >> Future
-> τιμήσει | he/she/it
+> τιμήσει | he/she/it | will honor
 >> Present subjunctive (may …)
-> τιμῶσιν | they
+> τιμῶσιν | they | may honor
 >> Present participle (-ing)
-> τιμῶν | nom sg m
+> τιμῶν | nom sg m | is honoring
 
 τίς **tis** *pron.* — which?
-> τίνες | nom pl m
-> τίνα | nom pl n / acc sg f / acc sg m
-> τίς | nom sg m
-> τί | nom sg n / acc sg n
-> τίνος | gen sg m
-> τίνι | dat sg m
-> τίνας | acc pl m
+> τίνες | nom pl m | who
+> τίνα | nom pl n / acc sg f / acc sg m | whom, what
+> τίς | nom sg m | who, what, which
+> τί | nom sg n / acc sg n | what, what about, why
+> τίνος | gen sg m | whom, whose
+> τίνι | dat sg m | to whom
+> τίνας | acc pl m | whom
 
 τις **tis** *pron.* — one
-> τινές | nom pl m
-> τινες | nom pl m
-> τίς | nom sg m
-> τις | nom sg m
-> τι | nom sg n / acc sg n
-> τινων | gen pl m
-> τινα | acc sg m
+> τινές | nom pl m | some
+> τινες | nom pl m | some, certain
+> τίς | nom sg m | anyone
+> τις | nom sg m | anyone, someone, one, a certain, any, certain
+> τι | nom sg n / acc sg n | any, something, anything, anyhow, one, whatever
+> τινων | gen pl m | of any, any
+> τινα | acc sg m | any
 
 τοιοῦτος **toioutos** *pron.* — such as this
-> τοιαύτας | acc pl f
-> τοιούτους | acc pl m
-> τοιαῦτα | acc pl n
+> τοιαύτας | acc pl f | such
+> τοιούτους | acc pl m | such
+> τοιαῦτα | acc pl n | such
 
 τόπος **topos** *m.* — place
-> τόπος | nom sg m
-> τόπου | gen sg m
-> τόπῳ | dat sg m
-> τόπον | acc sg m
+> τόπος | nom sg m | place
+> τόπου | gen sg m | place
+> τόπῳ | dat sg m | place, the place
+> τόπον | acc sg m | place, a place
 
 τοσοῦτος **tosoutos** *pron.* — so great
-> τοσούτων | gen pl m
-> τοσούτῳ | dat sg m
-> τοσούτους | acc pl m
-> Τοσαῦτα | acc pl n
+> τοσούτων | gen pl m | so many
+> τοσούτῳ | dat sg m | so long
+> τοσούτους | acc pl m | so many
+> Τοσαῦτα | acc pl n | so many
 
 τότε **tote** *adv.* — then
-> τότε
+> τότε |  | then, at the time, at that time
 
 τρεῖς **treis** *adj.* — Three
-> τριῶν | gen pl m
-> τρισὶν | dat pl f
-> τρεῖς | acc pl m
+> τριῶν | gen pl m | three
+> τρισὶν | dat pl f | three
+> τρεῖς | acc pl m | three
 
 τρέχω **trechō** *v.* — to run
 >> Present
-> τρέχει | he/she/it
+> τρέχει | he/she/it | she runs
 >> Past (imperfect)
-> ἔτρεχον | they
+> ἔτρεχον | they | were running
 
 τρίτος **tritos** *adj.* — third
-> τρίτῃ | dat sg f
-> τρίτον | acc sg n
+> τρίτῃ | dat sg f | third
+> τρίτον | acc sg n | third time, the third time
 
 τυφλός **tuphlos** *adj.* — blind
-> τυφλοί | nom pl m
-> τυφλὸς | nom sg m
-> τυφλῶν | gen pl m
-> τυφλοῦ | gen sg m
-> τυφλῷ | dat sg m
-> τυφλόν | acc sg m
+> τυφλοί | nom pl m | blind
+> τυφλὸς | nom sg m | blind
+> τυφλῶν | gen pl m | blind, of blind, of the blind
+> τυφλοῦ | gen sg m | of blind, of one blind, blind
+> τυφλῷ | dat sg m | blind
+> τυφλόν | acc sg m | blind
 
 
 ## Page 22 — U  (Υ υ) {#forms-upsilon}
 
 ὑγιής **hugiēs** *adj.* — healthy
-> ὑγιὴς | nom sg m
-> ὑγιῆ | acc sg m
+> ὑγιὴς | nom sg m | well
+> ὑγιῆ | acc sg m | well, sound
 
 ὑδρία **hudria** *f.* — jar
-> ὑδρίαι | nom pl f
-> ὑδρίας | acc pl f
-> ὑδρίαν | acc sg f
+> ὑδρίαι | nom pl f | water jars
+> ὑδρίας | acc pl f | jars
+> ὑδρίαν | acc sg f | water pot
 
 ὕδωρ **hudōr, hudatos** *n.* — water
-> ὕδατα | nom pl n
-> ὕδωρ | nom sg n / acc sg n
-> ὕδατος | gen sg n
-> ὕδατι | dat sg n
+> ὕδατα | nom pl n | waters
+> ὕδωρ | nom sg n / acc sg n | water
+> ὕδατος | gen sg n | with water, water, of water
+> ὕδατι | dat sg n | water
 
 υἱός **huios** *m.* — son
-> υἱοὶ | nom pl m
-> υἱός | nom sg m
-> υἱοῦ | gen sg m
-> υἱῷ | dat sg m
-> υἱόν | acc sg m
+> υἱοὶ | nom pl m | sons
+> υἱός | nom sg m | son, Son
+> υἱοῦ | gen sg m | son, Son
+> υἱῷ | dat sg m | son
+> υἱόν | acc sg m | son, the son, Son
 
 ὑπάγω **hupagō** *v.* — to go
 >> Present
-> ὑπάγω | I
-> ὑπάγεις | you
-> ὑπάγει | he/she/it
+> ὑπάγω | I | i go, i am going, am going away, go, am going, i am going away, i go away
+> ὑπάγεις | you | you are going, go you, are you going
+> ὑπάγει | he/she/it | it goes, she is going, he is going
 >> Past (imperfect)
-> ὑπῆγον | they
+> ὑπῆγον | they | they were going, were going away
 >> Present subjunctive (may …)
-> ὑπάγητε | you (pl)
+> ὑπάγητε | you (pl) | may go
 >> Present command
-> ὕπαγε | you
+> ὕπαγε | you | do go
 >> Present infinitive (to …)
-> ὑπάγειν
+> ὑπάγειν |  | to go away, to go
 
 ὑπαντάω **hupantaō** *v.* — to go meet
 >> Aorist (past)
-> ὑπήντησεν | he/she/it
-> ὑπήντησαν | they
+> ὑπήντησεν | he/she/it | met
+> ὑπήντησαν | they | met
 
 ὑπηρέτης **hupēretēs** *m.* — servant
-> ὑπηρέται | nom pl m
-> ὑπηρετῶν | gen pl m
-> ὑπηρέτας | acc pl m
+> ὑπηρέται | nom pl m | officers, attendants
+> ὑπηρετῶν | gen pl m | officers
+> ὑπηρέτας | acc pl m | officers
 
 ὑψόω **hupsoō** *v.* — to lift up
 >> Aorist (past)
-> ὕψωσεν | he/she/it
+> ὕψωσεν | he/she/it | lifted up
 >> Aorist (past) subjunctive (may …)
-> ὑψώσητε | you (pl)
+> ὑψώσητε | you (pl) | you may have lifted up
 >> Aorist (past) subjunctive (may …), passive
-> ὑψωθῶ | I
+> ὑψωθῶ | I | i shall be lifted up
 >> Aorist (past) infinitive (to …), passive
-> ὑψωθῆναι
+> ὑψωθῆναι |  | to be lifted up
 
 
 ## Page 23 — PH  (Φ φ) {#forms-phi}
 
 φαγεῖν **phagein** *v.* — to eat
 >> Aorist (past)
-> ἐφάγετε | you (pl)
-> ἔφαγον | they
+> ἐφάγετε | you (pl) | you ate
+> ἔφαγον | they | they ate, ate
 >> Aorist (past) subjunctive (may …)
-> φάγῃ | he/she/it
-> φάγητε | you (pl)
-> φάγωσιν | they
+> φάγῃ | he/she/it | may eat, shall have eaten
+> φάγητε | you (pl) | you shall have eaten
+> φάγωσιν | they | may eat
 >> Aorist (past) command
-> φάγε | you
+> φάγε | you | do eat
 >> Aorist (past) infinitive (to …)
-> φαγεῖν
+> φαγεῖν |  | to eat
 
 φαίνω **phainō** *v.* — to shine/appear
 >> Present
-> φαίνει | he/she/it
+> φαίνει | he/she/it | shines
 >> Present participle (-ing)
-> φαίνων | nom sg m
+> φαίνων | nom sg m | shining
 
 φανερόω **phaneroō** *v.* — to reveal
 >> Aorist (past)
-> Ἐφανέρωσά | I
-> ἐφανέρωσεν | he/she/it
+> Ἐφανέρωσά | I | i revealed
+> ἐφανέρωσεν | he/she/it | he revealed, revealed
 >> Aorist (past), passive
-> ἐφανερώθη | he/she/it
+> ἐφανερώθη | he/she/it | was revealed
 >> Aorist (past) subjunctive (may …), passive
-> φανερωθῇ | he/she/it
+> φανερωθῇ | he/she/it | he may be revealed, may be manifest, may be displayed
 >> Aorist (past) command
-> φανέρωσον | you
+> φανέρωσον | you | do show
 
 Φαρισαῖος **Pharisaios** *noun* — Pharisee
-> Φαρισαῖοι | nom pl m
-> Φαρισαίων | gen pl m
-> Φαρισαίους | acc pl m
+> Φαρισαῖοι | nom pl m | Pharisees, the Pharisees
+> Φαρισαίων | gen pl m | Pharisees
+> Φαρισαίους | acc pl m | Pharisees
 
 φέρω **pherō** *v.* — to bear/lead
 >> Present
-> φέρει | he/she/it
-> φέρετε | you (pl)
+> φέρει | he/she/it | it bears, bears
+> φέρετε | you (pl) | bring you
 >> Future
-> οἴσει | he/she/it
+> οἴσει | he/she/it | will bring
 >> Aorist (past)
-> ἤνεγκεν | he/she/it
-> ἤνεγκαν | they
+> ἤνεγκεν | he/she/it | did bring
+> ἤνεγκαν | they | carried, carried it
 >> Present subjunctive (may …)
-> φέρῃ | he/she/it
-> φέρητε | you (pl)
+> φέρῃ | he/she/it | it may bear
+> φέρητε | you (pl) | you may bear
 >> Present command
-> φέρε | you
-> φέρετε | you (pl)
+> φέρε | you | do bring
+> φέρετε | you (pl) | do carry
 >> Aorist (past) command
-> ἐνέγκατε | you (pl)
+> ἐνέγκατε | you (pl) | do bring
 >> Present infinitive (to …)
-> φέρειν
+> φέρειν |  | to bear
 >> Present participle (-ing)
-> φέρον | acc sg n
-> φέρων | nom sg m
+> φέρον | acc sg n | bearing
+> φέρων | nom sg m | bearing
 
 φεύγω **pheugō** *v.* — to flee
 >> Present
-> φεύγει | he/she/it
+> φεύγει | he/she/it | flees
 >> Future
-> φεύξονται | they
+> φεύξονται | they | will flee
 
 φημί **phēmi** *v.* — to assert
 >> Present
-> φησίν | he/she/it
+> φησίν | he/she/it | said
 >> Past (imperfect)
-> ἔφη | he/she/it
+> ἔφη | he/she/it | he was saying
 
 φιλέω **phileō** *v.* — to love
 >> Present
-> φιλῶ | I
-> φιλεῖς | you
-> φιλεῖ | he/she/it
+> φιλῶ | I | i dearly love
+> φιλεῖς | you | you love, do you dearly love
+> φιλεῖ | he/she/it | loves
 >> Past (imperfect)
-> ἐφίλει | he/she/it
+> ἐφίλει | he/she/it | he was loving, was loving
 >> Perfect (has …)
-> πεφιλήκατε | you (pl)
+> πεφιλήκατε | you (pl) | have loved
 >> Present participle (-ing)
-> φιλῶν | nom sg m
+> φιλῶν | nom sg m | loving
 
 Φίλιππος **Philippos** *name* — Philip
-> Φίλιππος | nom sg m
-> Φιλίππῳ | dat sg m
-> Φίλιππον | acc sg m
-> Φίλιππε | voc sg m
+> Φίλιππος | nom sg m | Philip
+> Φιλίππῳ | dat sg m | to Philip
+> Φίλιππον | acc sg m | Philip
+> Φίλιππε | voc sg m | Philip
 
 φίλος **philos** *adj.* — friendly/friend
-> φίλοι | nom pl m
-> φίλος | nom sg m
-> φίλων | gen pl m
-> φίλους | acc pl m
+> φίλοι | nom pl m | friends
+> φίλος | nom sg m | friend, a friend
+> φίλων | gen pl m | friends
+> φίλους | acc pl m | friends
 
 φοβέω **phobeō** *v.* — to fear
 >> Past (imperfect)
-> ἐφοβοῦντο | they
+> ἐφοβοῦντο | they | they were afraid
 >> Aorist (past)
-> ἐφοβήθη | he/she/it
-> ἐφοβήθησαν | they
+> ἐφοβήθη | he/she/it | he was afraid
+> ἐφοβήθησαν | they | they were frightened
 >> Present command
-> φοβοῦ | you
-> φοβεῖσθε | you (pl)
+> φοβοῦ | you | do fear
+> φοβεῖσθε | you (pl) | do fear
 
 φυλάσσω **phulassō** *v.* — observe
 >> Future
-> φυλάξει | he/she/it
+> φυλάξει | he/she/it | will keep
 >> Aorist (past)
-> ἐφύλαξα | I
+> ἐφύλαξα | I | i guarded
 >> Aorist (past) subjunctive (may …)
-> φυλάξῃ | he/she/it
+> φυλάξῃ | he/she/it | shall keep
 
 φωνέω **phōneō** *v.* — to call
 >> Present
-> φωνεῖ | he/she/it
-> φωνεῖτέ | you (pl)
+> φωνεῖ | he/she/it | calls, he shouts to, he calls
+> φωνεῖτέ | you (pl) | call
 >> Aorist (past)
-> ἐφώνησεν | he/she/it
-> ἐφώνησαν | they
+> ἐφώνησεν | he/she/it | she called, he called, crowed
+> ἐφώνησαν | they | they called
 >> Aorist (past) subjunctive (may …)
-> φωνήσῃ | he/she/it
+> φωνήσῃ | he/she/it | may crow
 >> Aorist (past) command
-> φώνησον | you
+> φώνησον | you | do call
 >> Aorist (past) infinitive (to …)
-> φωνῆσαι
+> φωνῆσαι |  | calling
 
 φωνή **phōnē** *f.* — noise
-> φωνὴ | nom sg f
-> φωνῆς | gen sg f
-> φωνῇ | dat sg f
-> φωνήν | acc sg f
+> φωνὴ | nom sg f | a voice, voice
+> φωνῆς | gen sg f | voice
+> φωνῇ | dat sg f | in a voice
+> φωνήν | acc sg f | sound, voice
 
 φῶς **phōs** *n.* — light
-> φῶς | nom sg n / acc sg n
-> φωτός | gen sg n
-> φωτὶ | dat sg n
+> φῶς | nom sg n / acc sg n | light, the light, a light
+> φωτός | gen sg n | light, of light
+> φωτὶ | dat sg n | light
 
 
 ## Page 24 — CH  (Χ χ) {#forms-chi}
 
 χαίρω **chairō** *v.* — to rejoice
 >> Present
-> χαίρω | I
-> χαίρει | he/she/it
+> χαίρω | I | i rejoice
+> χαίρει | he/she/it | rejoices
 >> Future
-> χαρήσεται | he/she/it
+> χαρήσεται | he/she/it | will rejoice
 >> Aorist (past)
-> ἐχάρη | he/she/it
-> ἐχάρητε | you (pl)
-> ἐχάρησαν | they
+> ἐχάρη | he/she/it | rejoiced
+> ἐχάρητε | you (pl) | you have rejoiced
+> ἐχάρησαν | they | rejoiced
 >> Present subjunctive (may …)
-> χαίρῃ | he/she/it
+> χαίρῃ | he/she/it | may rejoice
 >> Present command
-> χαῖρε | you
+> χαῖρε | you | hail
 
 χαμαί **chamai** *adv.* — on the ground
-> χαμαί
+> χαμαί |  | on ground, on the ground, to ground, to the ground
 
 χαρά **chara** *f.* — joy
-> χαρὰ | nom sg f
-> χαρᾷ | dat sg f
-> χαράν | acc sg f
+> χαρὰ | nom sg f | joy
+> χαρᾷ | dat sg f | with joy
+> χαράν | acc sg f | joy
 
 χάρις **charis** *f.* — grace
-> χάρις | nom sg f
-> χάριτος | gen sg f
-> χάριν | acc sg f
+> χάρις | nom sg f | grace
+> χάριτος | gen sg f | of grace, grace
+> χάριν | acc sg f | grace
 
 χείρ **cheir** *f.* — hand
-> χειρός | gen sg f
-> χερσὶν | dat pl f
-> χειρὶ | dat sg f
-> χεῖρας | acc pl f
-> χεῖρα | acc sg f
+> χειρός | gen sg f | hand
+> χερσὶν | dat pl f | hands
+> χειρὶ | dat sg f | hand
+> χεῖρας | acc pl f | hands
+> χεῖρα | acc sg f | hand
 
 χιτών **chitōn** *m.* — tunic
-> χιτὼν | nom sg m
-> χιτῶνα | acc sg m
+> χιτὼν | nom sg m | tunic
+> χιτῶνα | acc sg m | tunic
 
 Χριστός **Christos** *noun* — Christ
-> χριστός | nom sg m
-> Χριστοῦ | gen sg m
-> χριστόν | acc sg m
+> χριστός | nom sg m | Christ
+> Χριστοῦ | gen sg m | Christ
+> χριστόν | acc sg m | Christ
 
 χρόνος **chronos** *m.* — time
-> χρόνῳ | dat sg m
-> χρόνον | acc sg m
+> χρόνῳ | dat sg m | a time
+> χρόνον | acc sg m | time, while
 
 χώρα **chōra** *f.* — country
-> χώρας | gen sg f / acc pl f
-> χώραν | acc sg f
+> χώρας | gen sg f / acc pl f | fields, region
+> χώραν | acc sg f | region
 
 χωρέω **chōreō** *v.* — to make room for
 >> Present
-> χωρεῖ | he/she/it
+> χωρεῖ | he/she/it | receives a place
 >> Aorist (past) infinitive (to …)
-> χωρῆσαι
+> χωρῆσαι |  | to have space
 >> Present participle (-ing)
-> χωροῦσαι | nom pl f
+> χωροῦσαι | nom pl f | having space
 
 
 ## Page 25 — PS  (Ψ ψ) {#forms-psi}
 
 ψυχή **psuchē** *f.* — soul
-> ψυχή | nom sg f
-> ψυχήν | acc sg f
+> ψυχή | nom sg f | soul
+> ψυχήν | acc sg f | life, soul
 
 
 ## Page 26 — Ō  (Ω ω) {#forms-omega}
 
 ὥρα **hōra** *f.* — hour
-> ὧραί | nom pl f
-> ὥρα | nom sg f
-> ὥρας | gen sg f
-> ὥρᾳ | dat sg f
-> ὥραν | acc sg f
+> ὧραί | nom pl f | hours
+> ὥρα | nom sg f | hour, the hour, an hour
+> ὥρας | gen sg f | hour
+> ὥρᾳ | dat sg f | hour
+> ὥραν | acc sg f | hour, at hour, a season
 
 ὡς **hōs** *prep.* — as/when
-> ὡς
+> ὡς |  | as, about, when, while, like
 
 ὥσπερ **hōsper** *conj.* — just as
-> ὥσπερ
+> ὥσπερ |  | even as, as
 
 ὠφελέω **ōpheleō** *v.* — to help
 >> Present
-> ὠφελεῖ | he/she/it
-> ὠφελεῖτε | you (pl)
+> ὠφελεῖ | he/she/it | profits
+> ὠφελεῖτε | you (pl) | you gain
 
 
 ## Page 27 — One Last Word

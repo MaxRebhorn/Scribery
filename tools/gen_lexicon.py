@@ -77,6 +77,47 @@ def fix_translit(greek, translit):
     return ", ".join(re.sub(r"^([aeiouēō])h", r"h\1", t) for t in translit.split(", "))
 
 
+# Was ein Name ausser dem Namen noch heisst; das Woerterbuch nennt nur den Namen
+NAME_MEANINGS = {"Πέτρος": "stone, rock", "Κηφᾶς": "stone, rock (Aramaic)", "Θωμᾶς": "twin (Aramaic)",
+                 "Δίδυμος": "twin", "Σιλωάμ": "sent", "Χριστός": "anointed one", "Μεσσίας": "anointed one (Hebrew)",
+                 "Γολγοθᾶ": "place of a skull (Aramaic)", "Ἰησοῦς": "the Lord saves (Hebrew)", "ῥαββί": "my teacher (Hebrew)",
+                 "ῥαββονί": "my teacher (Aramaic)"}
+_desk = None
+
+
+def desk_glosses():
+    """Was der Translator's Desk bei jedem Wort annimmt: ({strong: Counter}, {(strong, wort, morph): [glossen]})."""
+    global _desk
+    if _desk is None:
+        by_word, by_form = collections.defaultdict(collections.Counter), collections.defaultdict(list)
+        for f in ("manuscripts.john1.json", "manuscripts.john-rest.json"):
+            for p in json.load(open(os.path.join(DATA, f), encoding="utf-8"))["fragments"]:
+                for w in p["words"]:
+                    strong = strong_of(w)
+                    form = re.sub(r"[·;.,?!·;]+$", "", w["greek"]).strip()
+                    for g in w["gloss"]["ok"]:
+                        by_word[strong][g] += 1
+                        if g not in by_form[(strong, form, w["morph"])]:
+                            by_form[(strong, form, w["morph"])].append(g)
+        _desk = (by_word, by_form)
+    return _desk
+
+
+def also_line(lemma, gloss, strong):
+    """"~ also: ..." mit allen Bedeutungen, die im Text vorkommen und nicht schon dastehen."""
+    seen = {a.strip().lower() for a in gloss.split("/")} | {gloss.lower()}
+    out = []
+    name = NAME_MEANINGS.get(unicodedata.normalize("NFC", lemma))
+    if name:
+        out.append(name)
+        seen.add(name.lower())
+    for g, _n in desk_glosses()[0].get(strong, collections.Counter()).most_common():
+        if g.lower() not in seen:
+            seen.add(g.lower())
+            out.append(g)
+    return "~ also: " + " · ".join(out) if out else ""
+
+
 def load_entries(with_key=False):
     """Alle Eintraege: {buchstabe: [(sortierschluessel, grundform, umschrift, wortart, bedeutung, anzahl)]}."""
     cnt = collections.Counter()
@@ -108,17 +149,22 @@ def load_entries(with_key=False):
         assert letter, (lemma, first)
         pos = "pron." if unicodedata.normalize("NFC", lemma) in PRONOUNS else pos_of(tag, gloss)
         row = (norm(lemma), lemma, tr, pos, gloss, n)
+        STRONG_OF_LEMMA[lemma] = key
         entries[letter].append(row + (key,) if with_key else row)
     assert not missing, missing
     return entries
 
 
+STRONG_OF_LEMMA = {}
+
+
 def entry_line(e):
-    _, lemma, tr, pos, gloss, _n = e
+    _, lemma, tr, pos, gloss, _n = e[:6]
     gloss = re.sub(r"\s+", " ", gloss).strip()
     p = f" *{pos}*" if pos else ""
     # Das Griechische ohne Fettdruck: In der fetten Minecraft-Schrift verschmieren die Zeichen (siehe docs/BOOK-FORMAT.md)
-    return f"{lemma} **{tr}**{p} — {gloss}"
+    also = also_line(lemma, gloss, STRONG_OF_LEMMA[lemma])
+    return f"{lemma} **{tr}**{p} — {gloss}" + (f"\n{also}" if also else "")
 
 
 class Book:

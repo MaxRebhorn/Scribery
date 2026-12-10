@@ -76,7 +76,8 @@ final class BookText {
 
     private record Heading(int level, String text, boolean centered, String anchor) implements Block {}
 
-    private record Para(String text, boolean centered) implements Block {}
+    /** {@code small}: eine mit "~" beginnende Zeile darunter, kleiner gesetzt (weitere Bedeutungen). */
+    private record Para(String text, boolean centered, String small) implements Block {}
 
     private record Bullet(String text) implements Block {}
 
@@ -89,7 +90,7 @@ final class BookText {
     private record Group(String text) implements Block {}
 
     /** {@code > Form | Bestimmung}: eine Form pro Zeile, die Bestimmung rechtsbuendig. */
-    private record Form(String form, String parse) implements Block {}
+    private record Form(String form, String parse, String meaning) implements Block {}
 
     /** Zerlegt den Text in Abschnitte; der erste ist die Titelseite. */
     private static List<List<Block>> sections(String md) {
@@ -106,8 +107,8 @@ final class BookText {
                 cur.add(new Table(new ArrayList<>(table)));
                 table.clear();
             }
-            if (!para.isEmpty() && (line.isEmpty() || line.startsWith("#") || line.startsWith("- ") || line.startsWith(">") || line.startsWith("![") || isTable || line.equals("---"))) {
-                cur.add(new Para(String.join(" ", para), cover));
+            if (!para.isEmpty() && (line.isEmpty() || line.startsWith("#") || line.startsWith("- ") || line.startsWith(">") || line.startsWith("~") || line.startsWith("![") || isTable || line.equals("---"))) {
+                cur.add(new Para(String.join(" ", para), cover, null));
                 para.clear();
             }
             if (line.isEmpty()) continue;
@@ -132,12 +133,13 @@ final class BookText {
             } else if (line.startsWith("![") && line.contains("](") && line.endsWith(")")) {
                 int close = line.indexOf("](");
                 cur.add(new Picture(line.substring(2, close), line.substring(close + 2, line.length() - 1)));
+            } else if (line.startsWith("~") && !cur.isEmpty() && cur.get(cur.size() - 1) instanceof Para last) {
+                cur.set(cur.size() - 1, new Para(last.text(), last.centered(), line.substring(1).strip()));
             } else if (line.startsWith(">>")) {
                 cur.add(new Group(line.substring(2).strip()));
             } else if (line.startsWith(">")) {
-                int bar = line.indexOf('|');
-                cur.add(bar < 0 ? new Form(line.substring(1).strip(), "")
-                        : new Form(line.substring(1, bar).strip(), line.substring(bar + 1).strip()));
+                String[] part = line.substring(1).split("\\|", -1);
+                cur.add(new Form(part[0].strip(), part.length > 1 ? part[1].strip() : "", part.length > 2 ? part[2].strip() : ""));
             } else if (line.startsWith("- ")) {
                 cur.add(new Bullet(line.substring(2).strip()));
             } else if (isTable) {
@@ -151,7 +153,7 @@ final class BookText {
                 para.add(line);
             }
         }
-        if (!para.isEmpty()) cur.add(new Para(String.join(" ", para), cover));
+        if (!para.isEmpty()) cur.add(new Para(String.join(" ", para), cover, null));
         if (!table.isEmpty()) cur.add(new Table(table));
         if (!cur.isEmpty()) out.add(cur);
         return out;
@@ -444,13 +446,15 @@ final class BookText {
             List<FormattedCharSequence> hover = hasLink(p.text()) ? font.split(inline(p.text(), false, BLACK, true), WIDTH) : null;
             if (b.afterForm) b.gap(5);
             b.afterForm = false;
-            b.keepTogether(lines.size() * LINE); // ein Absatz bleibt auf einer Seite, wenn er passt
+            List<FormattedCharSequence> small = p.small() == null ? List.of() : smallLines(font, p.small());
+            b.keepTogether(lines.size() * LINE + small.size() * SMALL_LINE); // ein Absatz bleibt auf einer Seite, wenn er passt
             int start = b.cur.size();
             for (int li = 0; li < lines.size(); li++) {
                 FormattedCharSequence l = lines.get(li);
                 b.line(p.centered() ? centerX(font, l, WIDTH) : 0, l, BLACK, 1f, LINE,
                         hover != null && li < hover.size() ? hover.get(li) : null, null);
             }
+            for (FormattedCharSequence l : small) b.line(6, l, SUB, SMALL, SMALL_LINE);
             b.y += 3;
             // Ein Absatz, der mit ":" endet ("Example:"), bleibt mit dem Folgenden zusammen
             if (p.text().strip().endsWith(":") && start < b.cur.size()) b.headStart = start;
@@ -482,7 +486,8 @@ final class BookText {
             FormattedCharSequence parse = inline(f.parse(), false, SUB).getVisualOrderText();
             int fw = font.width(form), pw = f.parse().isEmpty() ? 0 : font.width(parse);
             boolean two = pw > 0 && 6 + fw + 6 + pw > WIDTH;
-            int need = two ? 2 * LINE : LINE;
+            List<FormattedCharSequence> means = f.meaning().isEmpty() ? List.of() : smallLines(font, f.meaning());
+            int need = (two ? 2 * LINE : LINE) + means.size() * SMALL_LINE;
             if (b.y + need > HEIGHT) {
                 b.keepTogether(need);
                 if (b.cur.isEmpty()) continued(b);
@@ -493,11 +498,20 @@ final class BookText {
             b.line(6, form, BLACK, 1f, LINE);
             if (pw > 0) b.cur.add(new Drawn(WIDTH - pw, two ? b.y : row, parse, SUB, 1f, 0));
             if (two) b.y += LINE;
+            for (FormattedCharSequence l : means) b.line(12, l, SUB, SMALL, SMALL_LINE);
         } else if (block instanceof Table t) {
             placeTable(b, t);
         } else if (block instanceof Picture pic) {
             placePicture(b, pic);
         }
+    }
+
+    private static final float SMALL = 0.75f;
+    private static final int SMALL_LINE = 7;
+
+    /** Zeilen in der kleinen Schrift, eingerueckt. */
+    private static List<FormattedCharSequence> smallLines(Font font, String text) {
+        return font.split(inline(text, false, SUB), (int) ((WIDTH - 12) / SMALL));
     }
 
     /** Oben auf der Folgeseite: zu welchem Wort die Formen gehoeren. */
@@ -521,7 +535,7 @@ final class BookText {
     private static void placePicture(Builder b, Picture pic) {
         int[] size = pngSize(pic.name());
         if (size == null) {
-            place(b, new Para("[missing picture: " + pic.name() + "]", false), false);
+            place(b, new Para("[missing picture: " + pic.name() + "]", false, null), false);
             return;
         }
         int w = Math.min(WIDTH, Math.max(1, size[0] / 2));
