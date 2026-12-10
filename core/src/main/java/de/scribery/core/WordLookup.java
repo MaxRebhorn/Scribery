@@ -115,17 +115,45 @@ public final class WordLookup {
         return s.replaceAll("[^a-z]", "").replace('y', 'u').replace("gg", "ng").replace("gk", "nk").replace("gch", "nch");
     }
 
+    /**
+     * Bei einem Tippfehler (ein Buchstabe falsch, zu viel, zu wenig oder zwei vertauscht) die gemeinte Schreibweise,
+     * sonst null. Unter mehreren gewinnt die haeufigste Form.
+     */
+    public String suggest(String input) {
+        if (input == null || !find(input).isEmpty()) return null;
+        String typed = plain(input.strip());
+        if (typed.length() < 3 || input.strip().indexOf(' ') >= 0) return null;
+        Form best = null;
+        for (var e : byKey.entrySet()) {
+            if (!oneSlip(typed, e.getKey())) continue;
+            for (Form f : e.getValue().values()) if (best == null || f.total > best.total) best = f;
+        }
+        return best == null ? null : spelled(best.greek);
+    }
+
+    /** Genau ein Tippfehler zwischen den beiden. */
+    static boolean oneSlip(String a, String b) {
+        if (a.equals(b) || Math.abs(a.length() - b.length()) > 1) return false;
+        int i = 0, min = Math.min(a.length(), b.length());
+        while (i < min && a.charAt(i) == b.charAt(i)) i++;
+        if (a.length() > b.length()) return a.substring(i + 1).equals(b.substring(i));
+        if (a.length() < b.length()) return a.substring(i).equals(b.substring(i + 1));
+        if (a.substring(i + 1).equals(b.substring(i + 1))) return true;
+        return i + 1 < a.length() && a.charAt(i) == b.charAt(i + 1) && a.charAt(i + 1) == b.charAt(i)
+                && a.substring(i + 2).equals(b.substring(i + 2));
+    }
+
     /** Wie man die Form in lateinischen Buchstaben schreibt, so wie in den Lexika. */
     static String spelled(String greek) {
         return Translit.word(greek).toLowerCase(Locale.ROOT).replace("gg", "ng").replace("gk", "nk").replace("gch", "nch");
     }
 
     /** Was der Schreiber zu den Treffern sagt. */
-    public static String say(List<Entry> found) {
+    public static String say(List<Entry> found, String opener) {
         StringBuilder sb = new StringBuilder();
         for (Entry e : found.subList(0, Math.min(3, found.size()))) {
             String spoken = e.greek() + ", " + spelled(e.greek());
-            sb.append(sb.length() == 0 ? "Ah, " + spoken + "! That means " : " Or " + spoken + ": that is ");
+            sb.append(sb.length() == 0 ? opener.replace("%s", spoken) : " Or " + spoken + ": that is ");
             sb.append('"').append(e.meanings().get(0)).append('"');
             for (int i = 1; i < e.meanings().size(); i++) sb.append(i == 1 ? ", also \"" : ", \"").append(e.meanings().get(i)).append('"');
             sb.append('.');

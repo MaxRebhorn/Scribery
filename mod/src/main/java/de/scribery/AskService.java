@@ -1,5 +1,6 @@
 package de.scribery;
 
+import de.scribery.core.ScribeLines;
 import de.scribery.core.WordLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,6 +46,10 @@ public final class AskService {
         }
     }
 
+    private static String pick(java.util.List<String> lines, net.minecraft.util.RandomSource random) {
+        return lines.get(random.nextInt(lines.size()));
+    }
+
     /** Nur wer gerade mit einem Schreiber handelt, bekommt das Fragefenster. */
     static void open(ServerPlayer player) {
         if (!(player.containerMenu instanceof MerchantMenu)) return;
@@ -61,14 +66,23 @@ public final class AskService {
         if (!(player.containerMenu instanceof ScribeAskMenu menu) || menu.containerId != p.containerId()) return;
         if (p.word().isBlank() || p.word().length() > MAX_WORD || !menu.stillValid(player) || !menu.hasEmerald()) return;
         var found = words().find(p.word());
+        var random = player.getRandom();
         String text;
-        if (found.isEmpty()) {
-            text = "Hrmm. I never heard that one. Keep your emerald.";
-        } else {
+        var sound = SoundEvents.VILLAGER_YES;
+        if (!found.isEmpty()) {
             menu.pay();
-            text = WordLookup.say(found);
+            text = WordLookup.say(found, pick(ScribeLines.OPENERS, random));
+        } else {
+            String meant = words().suggest(p.word());       // Tippfehler kosten nichts, verraten aber auch nichts
+            if (meant != null) {
+                text = pick(ScribeLines.DID_YOU_MEAN, random).replace("%s", meant);
+                sound = SoundEvents.VILLAGER_AMBIENT;
+            } else {
+                text = pick(ScribeLines.UNKNOWN, random);
+                sound = SoundEvents.VILLAGER_NO;
+            }
         }
-        menu.sound(player, found.isEmpty() ? SoundEvents.VILLAGER_NO : SoundEvents.VILLAGER_YES);
+        menu.sound(player, sound);
         Platform.get().sendToPlayer(player, new ModNetwork.AskAnswer(menu.containerId, text));
     }
 }

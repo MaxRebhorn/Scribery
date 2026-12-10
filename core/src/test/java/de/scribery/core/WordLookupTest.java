@@ -35,7 +35,7 @@ class WordLookupTest {
         assertEquals(1, found.size());
         assertEquals("πόθεν", found.get(0).greek());
         assertEquals(List.of("whence", "from where"), found.get(0).meanings());
-        assertEquals("Ah, πόθεν, pothen! That means \"whence\", also \"from where\".", WordLookup.say(found));
+        assertEquals("Ah, πόθεν, pothen! That means \"whence\", also \"from where\".", WordLookup.say(found, ScribeLines.OPENERS.get(0)));
     }
 
     @Test
@@ -53,5 +53,17 @@ class WordLookupTest {
         assertEquals(List.of("Peter", "stone, rock"), lookup().find("petros").get(0).meanings());
         assertTrue(lookup().find("qwert").isEmpty());
         assertTrue(lookup().find("").isEmpty());
+    }
+
+    @Test
+    void oneSlipGetsASuggestionButNoAnswer() {
+        WordLookup w = lookup();
+        for (String wrong : new String[] {"pothne", "pothe", "pothenn", "pothan"}) {
+            assertTrue(w.find(wrong).isEmpty(), wrong);
+            assertEquals("pothen", w.suggest(wrong), wrong);
+        }
+        assertNull(w.suggest("pothen"));
+        assertNull(w.suggest("pxtxen"));
+        assertNull(w.suggest("po"));
     }
 }

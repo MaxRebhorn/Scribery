@@ -247,7 +247,7 @@ final class SelfTest {
             var lookup = de.scribery.AskService.words();
             word[0] = "pothen";
             preview.resize(mc, preview.width, preview.height);
-            bubble.say(mc.font, de.scribery.core.WordLookup.say(lookup.find(word[0])));
+            bubble.say(mc.font, de.scribery.core.WordLookup.say(lookup.find(word[0]), de.scribery.core.ScribeLines.OPENERS.get(0)));
         });
         then(60, () -> { });
         shot(mc, "ask-2-answer");

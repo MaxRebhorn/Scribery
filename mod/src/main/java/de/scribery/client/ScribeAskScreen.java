@@ -1,11 +1,11 @@
 package de.scribery.client;
 
-import java.util.List;
 import java.util.Random;
 
 import de.scribery.AskService;
 import de.scribery.ModNetwork;
 import de.scribery.ScribeAskMenu;
+import de.scribery.core.ScribeLines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -25,12 +25,6 @@ public final class ScribeAskScreen extends AbstractContainerScreen<ScribeAskMenu
     private static final ResourceLocation SLOT = ResourceLocation.withDefaultNamespace("container/slot");
     /** Breite des Handelsfensters; das Fragefenster liegt an dessen rechter Kante. */
     private static final int MERCHANT_WIDTH = 276;
-    private static final List<String> GREETINGS = List.of(
-            "Sure, what do you want to know?",
-            "Which word would you like translated?",
-            "You know I don't translate for free, right?",
-            "Ah, a student! One emerald, please.",
-            "Hrmm. Ink is not cheap, you know.");
 
     private final AskBubble bubble = new AskBubble();
     private EditBox input;
@@ -58,7 +52,7 @@ public final class ScribeAskScreen extends AbstractContainerScreen<ScribeAskMenu
                 .bounds(leftPos + 125, topPos + 4, 44, 14).build());
         if (!greeted) {
             greeted = true;
-            bubble.say(font, GREETINGS.get(new Random().nextInt(GREETINGS.size())));
+            bubble.say(font, ScribeLines.GREETINGS.get(new Random().nextInt(ScribeLines.GREETINGS.size())));
         }
         update();
     }
