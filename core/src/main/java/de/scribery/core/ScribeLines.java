@@ -40,5 +40,11 @@ public final class ScribeLines {
             "A slip of the pen? Try %s.",
             "I think you mean %s.");
 
+    /** Easter Egg: die Muetze ist runter. */
+    public static final List<String> HAT_OFF = List.of(
+            "HEY! My beret! Stop staring!",
+            "Do you mind?! Give me a moment.",
+            "Not one word about the shine!");
+
     private ScribeLines() {}
 }

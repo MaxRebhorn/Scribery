@@ -102,6 +102,10 @@ public final class ScribeAskScreen extends AbstractContainerScreen<ScribeAskMenu
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && bubble.onHat(mouseX, mouseY, leftPos, topPos)) {
+            bubble.pokeHat(font);
+            return true;
+        }
         if (bubble.contains(mouseX, mouseY, leftPos, topPos)) {
             bubble.skip();
             return true;

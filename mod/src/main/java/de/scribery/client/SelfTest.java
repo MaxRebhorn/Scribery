@@ -251,6 +251,11 @@ final class SelfTest {
         });
         then(60, () -> { });
         shot(mc, "ask-2-answer");
+        then(2, () -> {
+            for (int i = 0; i < 10; i++) bubble.pokeHat(mc.font);
+        });
+        then(45, () -> { });
+        shot(mc, "ask-3-hat-off");
         then(20, () -> mc.stop());
     }
 

@@ -3,10 +3,13 @@
 Aufruf: python tools/gen_ask_chibi.py
 Ausgabe: mod/src/main/resources/assets/scribery/textures/gui/ask_scribe.png, sechs Bilder nebeneinander (je 56 x 78):
 0 ruhig, 1 Kopf gesenkt (Atmen), 2 blinzelt, 3 schaut zum Fenster, 4 redet (Arme unten), 5 redet (Arme oben, Kopf gesenkt).
+Dazu fuer das Easter Egg (zehnmal auf die Muetze): ask_scribe_bald.png (zwei Bilder 56 x 92, 14 Punkte hoeher),
+ask_scribe_hat.png (das Barett allein, 56 x 16), ask_rays.png (Strahlen) und ask_sparkle.png (Glitzern).
 """
+import math
 import os
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "mod", "src", "main", "resources", "assets", "scribery", "textures", "gui", "ask_scribe.png")
@@ -107,3 +110,76 @@ for i, frame in enumerate(FRAMES):
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 sheet.save(OUT)
 print("ask_scribe.png", sheet.size)
+
+TOP = 14                         # so viel ragt die Glatze ueber das normale Bild
+TEXTURES = os.path.dirname(OUT)
+
+
+def hat():
+    im = Image.new("RGBA", (W, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(14, 0), (42, 0), (52, 4), (52, 9), (4, 11), (2, 7), (6, 2)], fill=HAT, outline=O)
+    d.polygon([(8, 3), (20, 1), (12, 10), (4, 9), (3, 7)], fill=HAT_DARK)
+    d.rectangle([4, 10, 51, 13], fill=O)
+    d.rectangle([6, 10, 49, 11], fill=BAND)
+    d.rectangle([6, 12, 49, 12], fill=BAND_DARK)
+    d.polygon([(46, 11), (45, 7), (48, 3), (51, 0), (55, 0), (54, 5), (52, 6), (54, 7), (50, 9)], fill=CREAM, outline=O)
+    return im
+
+
+def bald(bob=0):
+    """Ohne Barett: glaenzende Kuppel und empoerter Blick (ohne Mund)."""
+    im = Image.new("RGBA", (W, H + TOP), (0, 0, 0, 0))
+    im.alpha_composite(draw(bob=bob), (0, TOP))
+    d = ImageDraw.Draw(im)
+    y = TOP + bob
+    im.paste((0, 0, 0, 0), (0, 0, W, y + 8))
+    d.rounded_rectangle([3, y - 6, 52, y + 24], radius=17, fill=O)
+    d.rounded_rectangle([6, y - 3, 49, y + 22], radius=14, fill=SKIN)
+    d.rectangle([3, y + 12, 52, y + 24], fill=O)
+    d.rectangle([6, y + 11, 25, y + 25], fill=SKIN_SIDE)
+    d.rectangle([26, y + 11, 49, y + 22], fill=SKIN)
+    d.rectangle([48, y + 11, 49, y + 22], fill=SKIN_LIGHT)
+    d.pieslice([6, y - 3, 34, y + 25], 180, 262, fill=SKIN_SIDE)
+    d.rectangle([6, y + 11, 25, y + 14], fill=SKIN_SIDE)
+    d.ellipse([27, y - 1, 45, y + 9], fill=(252, 226, 196))
+    d.ellipse([31, y, 42, y + 6], fill=(255, 246, 232))
+    d.rectangle([35, y + 1, 39, y + 3], fill=(255, 255, 255))
+    d.rectangle([24, y + 6, 25, y + 8], fill=(255, 246, 232))
+    d.rectangle([26, y + 18, 50, y + 34], fill=SKIN)
+    d.line([(27, y + 19), (36, y + 23)], fill=BROW, width=3)
+    d.line([(49, y + 19), (41, y + 23)], fill=BROW, width=3)
+    for eye in (28, 43):
+        d.rectangle([eye - 1, y + 25, eye + 6, y + 34], fill=WHITE, outline=O)
+        d.rectangle([eye + 2, y + 28, eye + 3, y + 31], fill=(20, 60, 10))
+    d.rectangle([33, y + 26, 43, y + 42], fill=O)
+    d.rectangle([34, y + 26, 42, y + 41], fill=NOSE)
+    d.rectangle([34, y + 26, 35, y + 41], fill=NOSE_SIDE)
+    return im
+
+
+def rays(size=256):
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = size / 2
+    for i in range(14):
+        a = i * math.tau / 14
+        width, length = (0.07, c * 0.75) if i % 2 else (0.13, c * 0.98)
+        d.polygon([(c, c), (c + length * math.cos(a - width), c + length * math.sin(a - width)),
+                   (c + length * math.cos(a + width), c + length * math.sin(a + width))], fill=(255, 250, 225, 120))
+    d.ellipse([c * 0.7, c * 0.7, c * 1.3, c * 1.3], fill=(255, 250, 225, 160))
+    return im.filter(ImageFilter.GaussianBlur(4))
+
+
+def sparkle():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    ImageDraw.Draw(im).polygon([(8, 0), (10, 6), (16, 8), (10, 10), (8, 16), (6, 10), (0, 8), (6, 6)], fill=(255, 255, 255, 255))
+    return im
+
+
+bald_sheet = Image.new("RGBA", (W * 2, H + TOP), (0, 0, 0, 0))
+for i in range(2):
+    bald_sheet.paste(bald(bob=i), (i * W, 0))
+for name, image in (("ask_scribe_bald", bald_sheet), ("ask_scribe_hat", hat()), ("ask_rays", rays()), ("ask_sparkle", sparkle())):
+    image.save(os.path.join(TEXTURES, name + ".png"))
+    print(name, image.size)
