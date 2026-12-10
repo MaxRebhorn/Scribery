@@ -72,7 +72,7 @@ final class BookText {
 
     // ------------------------------------------------------------------ Markdown -> Block
 
-    private sealed interface Block permits Heading, Para, Bullet, Table, Picture {}
+    private sealed interface Block permits Heading, Para, Bullet, Table, Picture, Group, Form {}
 
     private record Heading(int level, String text, boolean centered, String anchor) implements Block {}
 
@@ -84,6 +84,12 @@ final class BookText {
 
     /** {@code ![Unterschrift](name)}: ein Bild aus textures/gui/book/name.png. */
     private record Picture(String caption, String name) implements Block {}
+
+    /** {@code >> Name}: Zwischenueberschrift einer Formengruppe. */
+    private record Group(String text) implements Block {}
+
+    /** {@code > Form | Bestimmung}: eine Form pro Zeile, die Bestimmung rechtsbuendig. */
+    private record Form(String form, String parse) implements Block {}
 
     /** Zerlegt den Text in Abschnitte; der erste ist die Titelseite. */
     private static List<List<Block>> sections(String md) {
@@ -100,7 +106,7 @@ final class BookText {
                 cur.add(new Table(new ArrayList<>(table)));
                 table.clear();
             }
-            if (!para.isEmpty() && (line.isEmpty() || line.startsWith("#") || line.startsWith("- ") || line.startsWith("![") || isTable || line.equals("---"))) {
+            if (!para.isEmpty() && (line.isEmpty() || line.startsWith("#") || line.startsWith("- ") || line.startsWith(">") || line.startsWith("![") || isTable || line.equals("---"))) {
                 cur.add(new Para(String.join(" ", para), cover));
                 para.clear();
             }
@@ -126,6 +132,12 @@ final class BookText {
             } else if (line.startsWith("![") && line.contains("](") && line.endsWith(")")) {
                 int close = line.indexOf("](");
                 cur.add(new Picture(line.substring(2, close), line.substring(close + 2, line.length() - 1)));
+            } else if (line.startsWith(">>")) {
+                cur.add(new Group(line.substring(2).strip()));
+            } else if (line.startsWith(">")) {
+                int bar = line.indexOf('|');
+                cur.add(bar < 0 ? new Form(line.substring(1).strip(), "")
+                        : new Form(line.substring(1, bar).strip(), line.substring(bar + 1).strip()));
             } else if (line.startsWith("- ")) {
                 cur.add(new Bullet(line.substring(2).strip()));
             } else if (isTable) {
@@ -208,6 +220,10 @@ final class BookText {
         int y;
         /** Index des ersten Elements der letzten Ueberschrift auf dieser Seite, oder -1. */
         int headStart = -1;
+        /** Das Wort, dessen Formen gerade gesetzt werden; steht auf der Folgeseite noch einmal oben. */
+        String word = "";
+        /** Ob zuletzt eine Form gesetzt wurde: das naechste Wort bekommt dann etwas Abstand. */
+        boolean afterForm;
         /** Wenn wahr, bleiben Absaetze nicht zwingend auf einer Seite. */
         boolean allowSplit;
 
@@ -426,6 +442,8 @@ final class BookText {
         } else if (block instanceof Para p) {
             List<FormattedCharSequence> lines = font.split(inline(p.text(), false, BLACK), WIDTH);
             List<FormattedCharSequence> hover = hasLink(p.text()) ? font.split(inline(p.text(), false, BLACK, true), WIDTH) : null;
+            if (b.afterForm) b.gap(5);
+            b.afterForm = false;
             b.keepTogether(lines.size() * LINE); // ein Absatz bleibt auf einer Seite, wenn er passt
             int start = b.cur.size();
             for (int li = 0; li < lines.size(); li++) {
@@ -436,6 +454,7 @@ final class BookText {
             b.y += 3;
             // Ein Absatz, der mit ":" endet ("Example:"), bleibt mit dem Folgenden zusammen
             if (p.text().strip().endsWith(":") && start < b.cur.size()) b.headStart = start;
+            b.word = p.text().split(" ")[0];
         } else if (block instanceof Bullet bl) {
             List<FormattedCharSequence> lines = font.split(inline(bl.text(), false, BLACK), WIDTH - 8);
             List<FormattedCharSequence> hover = hasLink(bl.text()) ? font.split(inline(bl.text(), false, BLACK, true), WIDTH - 8) : null;
@@ -445,11 +464,44 @@ final class BookText {
                 b.line(8, lines.get(i), BLACK, 1f, LINE, hover != null && i < hover.size() ? hover.get(i) : null, null);
             }
             b.y += 1;
+        } else if (block instanceof Group g) {
+            // Wortkopf und Gruppenname bleiben bei der ersten Form
+            int head = b.headStart >= 0 ? b.headStart : b.cur.size();
+            b.headStart = head;
+            if (b.y + 2 * LINE + 2 > HEIGHT) {
+                b.keepTogether(2 * LINE + 2);
+                head = 0;
+            }
+            if (b.cur.isEmpty()) continued(b);
+            b.gap(2);
+            b.line(0, inline("*" + g.text() + "*", false, SUB).getVisualOrderText(), SUB, 1f, LINE);
+            b.headStart = Math.min(head, b.cur.size() - 1);
+        } else if (block instanceof Form f) {
+            FormattedCharSequence form = inline(f.form(), false, BLACK).getVisualOrderText();
+            FormattedCharSequence parse = inline(f.parse(), false, SUB).getVisualOrderText();
+            int fw = font.width(form), pw = f.parse().isEmpty() ? 0 : font.width(parse);
+            boolean two = pw > 0 && 6 + fw + 6 + pw > WIDTH;
+            int need = two ? 2 * LINE : LINE;
+            if (b.y + need > HEIGHT) {
+                b.keepTogether(need);
+                if (b.cur.isEmpty()) continued(b);
+            }
+            b.headStart = -1;
+            b.afterForm = true;
+            int row = b.y;
+            b.line(6, form, BLACK, 1f, LINE);
+            if (pw > 0) b.cur.add(new Drawn(WIDTH - pw, two ? b.y : row, parse, SUB, 1f, 0));
+            if (two) b.y += LINE;
         } else if (block instanceof Table t) {
             placeTable(b, t);
         } else if (block instanceof Picture pic) {
             placePicture(b, pic);
         }
+    }
+
+    /** Oben auf der Folgeseite: zu welchem Wort die Formen gehoeren. */
+    private static void continued(Builder b) {
+        b.line(0, inline(b.word + " *(continued)*", false, HEAD).getVisualOrderText(), HEAD, 1f, LINE);
     }
 
     /** Groesse einer Bilddatei aus dem PNG-Kopf, oder null, wenn es sie nicht gibt. */

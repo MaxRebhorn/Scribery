@@ -12,6 +12,7 @@ import collections
 import json
 import os
 import re
+import unicodedata
 
 import gen_lexicon as GL
 
@@ -111,25 +112,81 @@ def letter_key(sort_key):
     return next(k for k, _g, ch in GL.LETTERS if ch == sort_key[:1])
 
 
-def entry_paragraph(e, fm):
-    """Ein Absatz: Grundform, Umschrift, Wortart, Bedeutung, dann die Formen mit Bestimmung."""
+TENSE_NAME = {"P": "Present", "I": "Past (imperfect)", "F": "Future", "A": "Aorist (past)", "R": "Perfect (has …)",
+              "L": "Pluperfect (had …)"}
+MOOD_NAME = {"I": "", "S": "subjunctive (may …)", "M": "command", "N": "infinitive (to …)", "P": "participle (-ing)",
+             "O": "wish"}
+VOICE_NAME = {"M": "middle", "P": "passive", "E": "middle/passive"}   # Deponentien haben aktive Bedeutung: ohne Zusatz
+PERSON = {"1S": "I", "2S": "you", "3S": "he/she/it", "1P": "we", "2P": "you (pl)", "3P": "they"}
+
+
+def describe(morph):
+    """(Reihenfolge, Gruppenname, Bestimmung der Zeile, Reihenfolge in der Gruppe) fuer einen Robinson-Code."""
+    code = morph.split()[0]
+    parts = code.split("-")
+    text, key = parse(morph)
+    if parts[0] != "V" or len(parts) < 2 or len(parts[1].lstrip("2")) < 3:
+        return (0, 0, 0), "", text, key
+    t, v, m = parts[1].lstrip("2")[:3]
+    mood = MOOD_NAME.get(m, "")
+    name = TENSE_NAME.get(t, "")
+    name = " ".join(x for x in (name, mood) if x) or "Other forms"
+    if VOICE_NAME.get(v):
+        name += ", " + VOICE_NAME[v]
+    order = ("SMNPO".find(m) + 1 if m != "I" else 0, TENSE_ORDER.find(t), "ADNOMPEQX".find(v) // 4)
+    rest = parts[2] if len(parts) > 2 else ""
+    if m == "P":
+        return order, name, _case_num_gen(rest) or "", key
+    if m == "M" and rest == "3S":
+        return order, name, "let him/her", ("2", rest)
+    person = rest[:2]
+    return order, name, PERSON.get(person, ""), ("SP".find(person[1:]), person[:1])
+
+
+def merge_key(form):
+    """Gleiche Form trotz Grossschreibung, Gravis oder zweitem Akzent (vor einem enklitischen Wort)."""
+    out, accents = [], 0
+    for c in unicodedata.normalize("NFD", form.lower()):
+        if c in "\u0300\u0301\u0342":
+            accents += 1
+            if accents > 1:
+                continue
+            c = "\u0301" if c == "\u0300" else c
+        out.append(c)
+    return "".join(out)
+
+
+def preferred(forms):
+    """Von mehreren Schreibweisen die schlichteste: klein, ohne Gravis, ohne zweiten Akzent."""
+    def rank(f):
+        d = unicodedata.normalize("NFD", f)
+        return (f != f.lower(), "\u0300" in d, sum(c in "\u0300\u0301\u0342" for c in d), f)
+    return min(forms, key=rank)
+
+
+def entry_block(e, fm):
+    """Grundform, Umschrift, Wortart, Bedeutung; darunter nach Gruppen eine Form pro Zeile."""
     _k, lemma, tr, pos, gloss, _n, _s = e
-    parsed = collections.defaultdict(list)
+    groups = {}
     for (g, m), _cnt in fm.items():
-        p, key = parse(m)
-        parsed[g].append((key, p))
-    items = []
-    for g, lst in parsed.items():
-        lst.sort()
-        ps = []
-        for _k2, p2 in lst:
-            if p2 and p2 not in ps:
-                ps.append(p2)
-        items.append((lst[0][0], g, ps))
-    items.sort()
+        order, name, desc, key = describe(m)
+        forms = groups.setdefault((order, name), {})
+        item = forms.setdefault(merge_key(g), {"forms": set(), "descs": set()})
+        item["forms"].add(g)
+        item["descs"].add((str(key), desc))
     pp = f" *{pos}*" if pos else ""
-    body = " · ".join(f"{g} {' / '.join(ps)}".strip() for _k3, g, ps in items)
-    return f"{lemma} **{tr}**{pp} — {gloss}: {body}"
+    lines = [f"{lemma} **{tr}**{pp} — {gloss}"]
+    for (_order, name), forms in sorted(groups.items()):
+        if name:
+            lines.append(f">> {name}")
+        for _first, k in sorted((min(it["descs"]), k) for k, it in forms.items()):
+            descs = []
+            for _s2, d in sorted(forms[k]["descs"]):
+                if d and d not in descs:
+                    descs.append(d)
+            right = " / ".join(descs)
+            lines.append(f"> {preferred(forms[k]['forms'])}" + (f" | {right}" if right else ""))
+    return "\n".join(lines)
 
 
 def main():
@@ -191,7 +248,11 @@ def main():
             cur = letter
             page(letters[letter], "forms-alpha" if first else "forms-" + letter)
             first = False
-        para(entry_paragraph(e, fm))
+            if letter == "eta":     # eigene Seite mit dem Hinweis, dann die Woerter
+                for t in GL.h_hint(lambda k: "forms-alpha" if k == "alpha" else "forms-" + k):
+                    para(t)
+                page(letters[letter])
+        para(entry_block(e, fm))
     page("One Last Word")
     block(T["outro"])
     para(T["signoff"])

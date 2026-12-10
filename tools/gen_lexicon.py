@@ -148,10 +148,26 @@ def paragraphs(book, block):
         book.para(chunk.strip())
 
 
+def h_hint(anchor):
+    """Hinweis am Anfang des Eta-Kapitels: das griechische H ist kein h. anchor(buchstabe) -> Sprungziel."""
+    def go(key, label):
+        return f"[{label}](#{anchor(key)})"
+    return ["**Looking for an H?**",
+            "This is not it. Η is eta, a long *e* in disguise.",
+            "Greek has no letter for *h*, only a tiny hook on the first vowel, as in ὁ. So look under that vowel:",
+            f"**ha** → {go('alpha', 'Α')}   **he** → {go('epsilon', 'Ε')}   **hē** → Η (you're here)",
+            f"**hi** → {go('iota', 'Ι')}   **ho** → {go('omicron', 'Ο')}   **hu** → {go('upsilon', 'Υ')}   **hō** → {go('omega', 'Ω')}",
+            f"Your *humin*? Under {go('upsilon', 'Υ')}. You're welcome."]
+
+
 def letter_pages(book, entries, keys):
     for k, g, _ in LETTERS:
         if k in keys and entries.get(k):
             book.page(g, k)
+            if k == "eta":      # eigene Seite mit dem Hinweis, dann die Woerter
+                for t in h_hint(lambda x: x):
+                    book.para(t)
+                book.page(g)
             refs = [(norm(f), f"{f} **{t}**: see {to}") for f, t, to in SEE if norm(f)[:1] == norm(entries[k][0][1])[:1]]
             for _key, line in sorted([(e[0], entry_line(e)) for e in entries[k]] + refs, key=lambda x: x[0]):
                 book.para(line)
@@ -269,8 +285,13 @@ def main():
         k = GF.letter_key(sk)
         if k != cur:
             cur = k
-            b.page("Forms: " + {kk: gg for kk, gg, _ in LETTERS}[k], "cforms-" + k)
-        b.para(GF.entry_paragraph(e, fm))
+            title = "Forms: " + {kk: gg for kk, gg, _ in LETTERS}[k]
+            b.page(title, "cforms-" + k)
+            if k == "eta":
+                for t in h_hint(lambda x: "cforms-" + x):
+                    b.para(t)
+                b.page(title)
+        b.para(GF.entry_block(e, fm))
     b.page("One Last Word")
     paragraphs(b, T["complete"]["outro"])
     b.para(T["complete"]["signoff"])
