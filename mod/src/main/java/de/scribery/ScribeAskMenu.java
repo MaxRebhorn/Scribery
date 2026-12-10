@@ -1,5 +1,6 @@
 package de.scribery;
 
+import de.scribery.core.ScribePrices;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -11,6 +12,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
 
 /** Den Schreiber nach einem Wort fragen: ein Platz fuer den Smaragd und das eigene Inventar. */
 public class ScribeAskMenu extends AbstractContainerMenu {
@@ -46,6 +49,16 @@ public class ScribeAskMenu extends AbstractContainerMenu {
     void pay() {
         pay.removeItem(0, 1);
         broadcastChanges();
+    }
+
+    /**
+     * Eine Antwort zaehlt wie ein kleiner Handel: Der Schreiber bekommt Erfahrung und steigt damit auf (nach dem
+     * Schliessen des Fensters, wie sonst auch), und es faellt eine Erfahrungskugel ab.
+     */
+    void reward() {
+        if (scribe == null) return;
+        scribe.notifyTrade(new MerchantOffer(new ItemCost(Items.EMERALD), new ItemStack(Items.PAPER), 1,
+                ScribePrices.XP_SMALL, 0f));
     }
 
     void sound(Player player, SoundEvent sound) {

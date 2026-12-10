@@ -71,6 +71,7 @@ public final class AskService {
         var sound = SoundEvents.VILLAGER_YES;
         if (!found.isEmpty()) {
             menu.pay();
+            menu.reward();
             text = WordLookup.say(found, pick(ScribeLines.OPENERS, random));
         } else {
             String meant = words().suggest(p.word());       // Tippfehler kosten nichts, verraten aber auch nichts
