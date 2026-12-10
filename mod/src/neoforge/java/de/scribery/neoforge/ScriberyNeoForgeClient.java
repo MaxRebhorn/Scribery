@@ -3,7 +3,9 @@ package de.scribery.neoforge;
 import de.scribery.ModBlockEntities;
 import de.scribery.ModMenus;
 import de.scribery.Scribery;
+import de.scribery.client.AskButton;
 import de.scribery.client.ClientEvents;
+import de.scribery.client.ScribeAskScreen;
 import de.scribery.client.ClientModEvents;
 import de.scribery.client.MintScreen;
 import de.scribery.client.ScribeBeretEvents;
@@ -18,6 +20,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /** Client-Ereignisse der NeoForge-Fassung. */
 @EventBusSubscriber(modid = Scribery.MODID, value = Dist.CLIENT)
@@ -37,6 +40,13 @@ public final class ScriberyNeoForgeClient {
     @SubscribeEvent
     static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.MINT.get(), MintScreen::new);
+        event.register(ModMenus.ASK.get(), ScribeAskScreen::new);
+    }
+
+    @SubscribeEvent
+    static void onScreenInit(ScreenEvent.Init.Post event) {
+        var ask = AskButton.forScreen(event.getScreen());
+        if (ask != null) event.addListener(ask);
     }
 
     @SubscribeEvent

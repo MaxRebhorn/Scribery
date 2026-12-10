@@ -1,0 +1,135 @@
+package de.scribery.core;
+
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * Das Woerterbuch des Scribe Villagers: Der Spieler tippt ein Wort in lateinischer Schreibweise (oder griechisch) und
+ * bekommt die griechische Form mit allen Bedeutungen, die in den Texten vorkommen.
+ */
+public final class WordLookup {
+    /** So viele Bedeutungen nennt er hoechstens je Form. */
+    public static final int MAX_MEANINGS = 5;
+
+    /** Eine griechische Form mit ihren Bedeutungen, die haeufigste zuerst. */
+    public record Entry(String greek, List<String> meanings) {}
+
+    /** Was ein Name ausser dem Namen noch heisst, nach der englischen Namensform. */
+    private static final Map<String, String> NAMES = Map.of(
+            "peter", "stone, rock", "cephas", "stone, rock (Aramaic)", "thomas", "twin (Aramaic)", "didymus", "twin",
+            "siloam", "sent", "christ", "anointed one", "messiah", "anointed one (Hebrew)",
+            "golgotha", "place of a skull (Aramaic)", "jesus", "the Lord saves (Hebrew)", "rabbi", "my teacher (Hebrew)");
+
+    private static final class Form {
+        final String greek;
+        final Map<String, String> shown = new LinkedHashMap<>();
+        final Map<String, Integer> count = new LinkedHashMap<>();
+        int total;
+
+        Form(String greek) {
+            this.greek = greek;
+        }
+    }
+
+    /** Suchschluessel ohne Laengenzeichen, darunter die Formen nach ihrer griechischen Schreibung. */
+    private final Map<String, Map<String, Form>> byKey = new LinkedHashMap<>();
+
+    /** So viel zaehlt die Bedeutung aus dem Lexikon: sie steht immer vorn. */
+    private static final int HEADWORD_WEIGHT = 100_000;
+
+    /** Eine Grundform mit den Bedeutungen aus dem Lexikon. */
+    public void addHeadword(String greek, List<String> meanings) {
+        Form f = add(greek, meanings);
+        if (f == null) return;
+        for (String m : meanings) f.count.merge(m.strip().toLowerCase(Locale.ROOT), HEADWORD_WEIGHT, Integer::sum);
+    }
+
+    /** Ein Vorkommen eines Wortes im Text mit den Bedeutungen, die dort gelten. */
+    public void addText(String greek, List<String> meanings) {
+        add(greek, meanings);
+    }
+
+    private Form add(String greek, List<String> meanings) {
+        String form = clean(greek);
+        String latin = Translit.word(form);
+        if (latin.isEmpty() || meanings.isEmpty()) return null;
+        Form f = byKey.computeIfAbsent(plain(latin), k -> new LinkedHashMap<>()).computeIfAbsent(form, Form::new);
+        f.total++;
+        for (String m : meanings) {
+            String k = m.strip().toLowerCase(Locale.ROOT);
+            if (k.isEmpty()) continue;
+            f.shown.putIfAbsent(k, m.strip());
+            f.count.merge(k, 1, Integer::sum);
+        }
+        return f;
+    }
+
+    /**
+     * Alle Formen zu einer Eingabe, die haeufigste zuerst. Mit Laengenzeichen (ē, ō) getippt gewinnt die genau passende
+     * Form, ohne sie passen beide.
+     */
+    public List<Entry> find(String input) {
+        String typed = input == null ? "" : input.strip();
+        if (typed.isEmpty() || typed.indexOf(' ') >= 0) return List.of();
+        boolean greek = typed.chars().anyMatch(c -> c >= 0x370 && c < 0x400 || c >= 0x1F00 && c < 0x2000);
+        String latin = greek ? Translit.word(typed) : typed;
+        Map<String, Form> forms = byKey.get(plain(latin));
+        if (forms == null) forms = byKey.get(plain("h" + latin));      // den Hauch vergisst man leicht
+        if (forms == null) return List.of();
+        List<Form> found = new ArrayList<>(forms.values());
+        String exact = latin.toLowerCase(Locale.ROOT);
+        if (exact.indexOf('ē') >= 0 || exact.indexOf('ō') >= 0) {
+            List<Form> same = found.stream().filter(f -> Translit.word(f.greek).toLowerCase(Locale.ROOT).equals(exact)).toList();
+            if (!same.isEmpty()) found = new ArrayList<>(same);
+        }
+        found.sort((a, b) -> b.total - a.total);
+        return found.stream().map(WordLookup::entry).toList();
+    }
+
+    private static Entry entry(Form f) {
+        List<String> keys = new ArrayList<>(f.count.keySet());
+        keys.sort((a, b) -> f.count.get(b) - f.count.get(a));
+        List<String> out = new ArrayList<>();
+        for (String k : keys) if (out.size() < MAX_MEANINGS) out.add(f.shown.get(k));
+        for (String k : keys) {
+            String name = NAMES.get(k);
+            if (name != null && !out.contains(name)) out.add(name);
+        }
+        return new Entry(f.greek, List.copyOf(out));
+    }
+
+    /** Ohne Satzzeichen, klein, Gravis wie Akut: so zaehlt dieselbe Form nur einmal. */
+    static String clean(String greek) {
+        String nfd = Normalizer.normalize(greek, Normalizer.Form.NFD).replace('̀', '́');
+        String s = Normalizer.normalize(nfd, Normalizer.Form.NFC).toLowerCase(Locale.ROOT);
+        return s.replaceAll("[^\\p{L}\\p{M}]", "");
+    }
+
+    /** Suchschluessel: klein, ohne Zeichen; y wie u; Nasal vor Kehllaut (gg) wie ng. */
+    static String plain(String latin) {
+        String s = Normalizer.normalize(latin, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
+        return s.replaceAll("[^a-z]", "").replace('y', 'u').replace("gg", "ng").replace("gk", "nk").replace("gch", "nch");
+    }
+
+    /** Wie man die Form in lateinischen Buchstaben schreibt, so wie in den Lexika. */
+    static String spelled(String greek) {
+        return Translit.word(greek).toLowerCase(Locale.ROOT).replace("gg", "ng").replace("gk", "nk").replace("gch", "nch");
+    }
+
+    /** Was der Schreiber zu den Treffern sagt. */
+    public static String say(List<Entry> found) {
+        StringBuilder sb = new StringBuilder();
+        for (Entry e : found.subList(0, Math.min(3, found.size()))) {
+            String spoken = e.greek() + ", " + spelled(e.greek());
+            sb.append(sb.length() == 0 ? "Ah, " + spoken + "! That means " : " Or " + spoken + ": that is ");
+            sb.append('"').append(e.meanings().get(0)).append('"');
+            for (int i = 1; i < e.meanings().size(); i++) sb.append(i == 1 ? ", also \"" : ", \"").append(e.meanings().get(i)).append('"');
+            sb.append('.');
+        }
+        return sb.toString();
+    }
+}

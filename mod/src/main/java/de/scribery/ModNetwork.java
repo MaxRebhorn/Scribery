@@ -230,6 +230,35 @@ public final class ModNetwork {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** Knopf "Ask" im Handelsfenster des Schreibers: statt der Angebote das Fragefenster oeffnen. */
+    public record OpenAsk() implements CustomPacketPayload {
+        public static final Type<OpenAsk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "open_ask"));
+        public static final StreamCodec<ByteBuf, OpenAsk> CODEC = StreamCodec.unit(new OpenAsk());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Ein getipptes Wort an den Schreiber. */
+    public record AskWord(int containerId, String word) implements CustomPacketPayload {
+        public static final Type<AskWord> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "ask_word"));
+        public static final StreamCodec<ByteBuf, AskWord> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, AskWord::containerId, ByteBufCodecs.STRING_UTF8, AskWord::word, AskWord::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Was der Schreiber antwortet. */
+    public record AskAnswer(int containerId, String text) implements CustomPacketPayload {
+        public static final Type<AskAnswer> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "ask_answer"));
+        public static final StreamCodec<ByteBuf, AskAnswer> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, AskAnswer::containerId, ByteBufCodecs.STRING_UTF8, AskAnswer::text, AskAnswer::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** Laengste Zustandsnachricht, die der Server weiterreicht. */
     private static final int MAX_STATE = 12000;
 
@@ -245,6 +274,9 @@ public final class ModNetwork {
     /** Vom Lader aufgerufen: meldet alle Nachrichten des Mods an. */
     public static void register(Registrar r) {
         r.toClient(SyncArchive.TYPE, SyncArchive.CODEC, p -> de.scribery.client.ClientArchive.set(ArchiveData.fromEntries(p.entries()), p.stored()));
+        r.toServer(OpenAsk.TYPE, OpenAsk.CODEC, (p, player) -> AskService.open(player));
+        r.toServer(AskWord.TYPE, AskWord.CODEC, AskService::ask);
+        r.toClient(AskAnswer.TYPE, AskAnswer.CODEC, p -> de.scribery.client.ScribeAskScreen.answer(p.containerId(), p.text()));
         r.toServer(TakeFragment.TYPE, TakeFragment.CODEC, ModNetwork::takeFragment);
         r.toServer(CommitCabinet.TYPE, CommitCabinet.CODEC, ModNetwork::commit);
         r.toServer(TakeItem.TYPE, TakeItem.CODEC, ModNetwork::take);

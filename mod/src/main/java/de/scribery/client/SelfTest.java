@@ -196,7 +196,69 @@ final class SelfTest {
         then(60, () -> mc.stop());
     }
 
+    /** Das Fragefenster des Schreibers ohne Welt: Rahmen, Texte, Blase und Figur (ohne Inventar und Server). */
+    private static void askWindow(Minecraft mc) {
+        AskBubble bubble = new AskBubble();
+        String[] word = {""};
+        var preview = new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.literal("Ask the Scribe")) {
+            @Override
+            public void tick() {
+                bubble.tick();
+            }
+
+            @Override
+            public void renderBackground(net.minecraft.client.gui.GuiGraphics g, int x, int y, float t) {
+                g.fill(0, 0, width, height, 0xFF30302E);
+                int left = (width - 276) / 2 + 100, top = (height - 166) / 2;
+                ScribeAskScreen.panel(g, left, top, 176, 166);
+                var slot = net.minecraft.resources.ResourceLocation.withDefaultNamespace("container/slot");
+                g.blitSprite(slot, left + 7, top + 30, 18, 18);
+                for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) g.blitSprite(slot, left + 7 + c * 18, top + 83 + r * 18, 18, 18);
+                for (int c = 0; c < 9; c++) g.blitSprite(slot, left + 7 + c * 18, top + 141, 18, 18);
+                g.pose().pushPose();
+                g.pose().translate(left, top, 0);
+                ScribeAskScreen.labels(g, font, title, net.minecraft.network.chat.Component.literal("Inventory"));
+                g.pose().popPose();
+                ScribeAskScreen.ghostEmerald(g, left + 8, top + 31);
+                bubble.render(g, font, left, top, !word[0].isEmpty());
+            }
+
+            @Override
+            protected void init() {
+                int left = (width - 276) / 2 + 100, top = (height - 166) / 2;
+                var input = new net.minecraft.client.gui.components.EditBox(font, left + 29, top + 30, 102, 18, title);
+                input.setHint(net.minecraft.network.chat.Component.literal("e.g. pothen")
+                        .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                input.setValue(word[0]);
+                addRenderableWidget(input);
+                addRenderableWidget(net.minecraft.client.gui.components.Button.builder(
+                        net.minecraft.network.chat.Component.literal("Ask"), b -> { }).bounds(left + 135, top + 30, 34, 18).build());
+                addRenderableWidget(net.minecraft.client.gui.components.Button.builder(
+                        net.minecraft.network.chat.Component.literal("Trades"), b -> { }).bounds(left + 125, top + 4, 44, 14).build());
+            }
+        };
+        then(5, () -> {
+            mc.setScreen(preview);
+            bubble.say(mc.font, "You know I don't translate for free, right?");
+        });
+        then(30, () -> { });
+        shot(mc, "ask-1-greeting");
+        then(5, () -> {
+            var lookup = de.scribery.AskService.words();
+            word[0] = "pothen";
+            preview.resize(mc, preview.width, preview.height);
+            bubble.say(mc.font, de.scribery.core.WordLookup.say(lookup.find(word[0])));
+        });
+        then(60, () -> { });
+        shot(mc, "ask-2-answer");
+        then(20, () -> mc.stop());
+    }
+
     private static void script(Minecraft mc) {
+        if (new java.io.File(mc.gameDirectory, "ask.flag").exists()) {   // nur das Fragefenster
+            askWindow(mc);
+            return;
+        }
         if (new java.io.File(mc.gameDirectory, "lexicon.flag").exists()) {   // nur die Lexika durchblaettern
             lexica(mc);
             return;
