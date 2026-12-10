@@ -161,7 +161,46 @@ final class SelfTest {
         }
     }
 
+    private static final String[] LEXICA = { "greek_lexicon_a_c", "greek_lexicon_d_f", "thematic_greek_lexicon",
+            "greek_forms_grammar_lexicon", "complete_greek_lexicon" };
+
+    /** Jede Doppelseite jedes Lexikons fotografieren und den gezeichneten Text mitschreiben (nach lexdump/). */
+    private static void lexica(Minecraft mc) {
+        for (String id : LEXICA) {
+            var pages = BookText.paginate(mc.font, BookText.read(id));
+            StringBuilder dump = new StringBuilder();
+            for (int p = 0; p < pages.size(); p++) {
+                dump.append("=== ").append(p).append((char) 10);
+                for (BookText.Drawn d : pages.get(p).items()) {
+                    if (d.text() == null) continue;
+                    StringBuilder line = new StringBuilder();
+                    d.text().accept((i, style, cp) -> { line.appendCodePoint(cp); return true; });
+                    dump.append(line).append((char) 10);
+                }
+            }
+            try {
+                var dir = mc.gameDirectory.toPath().resolve("lexdump");
+                java.nio.file.Files.createDirectories(dir);
+                java.nio.file.Files.writeString(dir.resolve(id + ".txt"), dump);
+            } catch (java.io.IOException e) {
+                throw new IllegalStateException(e);
+            }
+            LOG.info("[selftest] Lexikon {}: {} Seiten", id, pages.size());
+            then(0, () -> mc.setScreen(new BookScreen(id, BookText.read(id))));
+            for (int p = 0; p < pages.size(); p += 2) {
+                int page = p;
+                then(0, () -> ((BookScreen) mc.screen).goTo(page));
+                then(2, () -> Screenshot.grab(mc.gameDirectory, String.format("lex-%s-%04d.png", id, page), mc.getMainRenderTarget(), msg -> { }));
+            }
+        }
+        then(60, () -> mc.stop());
+    }
+
     private static void script(Minecraft mc) {
+        if (new java.io.File(mc.gameDirectory, "lexicon.flag").exists()) {   // nur die Lexika durchblaettern
+            lexica(mc);
+            return;
+        }
         shot(mc, "01-start");
 
         // Presse. Ein Bogen: Zeile 1 EN ARCHĒ ĒN, Zeile 2 HO LOGOS. LOGOS zuerst falsch (Z statt S).
