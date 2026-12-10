@@ -361,6 +361,9 @@ public class PressScreen extends StationScreen {
 
     @Override
     protected boolean coopRestore(String snapshot) {
+        // Der eigene, fehlerfreie Abzug wird gerade abgeschlossen: ein aelterer Stand des anderen darf ihn nicht
+        // ueberschreiben, sonst ginge der Bogen verloren.
+        if (animOwner && (finishDelay > 0 || leverAnim > 0 && proof != null && proof.allCorrect())) return false;
         String[] p = snapshot.split(String.valueOf((char) 28), -1);
         if (session == null || p.length != 2 || !p[0].equals(coopHeader()) || !session.loadShared(p[1])) return false;
         remoteFinishing = session.awaitingFinish();
@@ -443,6 +446,7 @@ public class PressScreen extends StationScreen {
                     log.get(i).page(), log.get(i).lines()));
         }
         bench.sheetsSent = log.size();
+        paperUsed = Math.max(paperUsed, sheets.size());   // jeder fertige Bogen hat ein Blatt gekostet
         de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CommitCabinet(
                 bench.cabinetPos, lost, inkUsed, paperUsed, forme, sheets));
         bench.snapshot();

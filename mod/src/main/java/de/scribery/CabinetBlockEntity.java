@@ -64,10 +64,15 @@ public class CabinetBlockEntity extends SyncedBlockEntity {
         lost = lost.clone();
         int[] total = totalLetters();
         int[] inForme = new int[LETTERS];
-        for (char c : newForme.toCharArray()) {
-            int i = de.scribery.core.Translit.ALPHABET.indexOf(c);
-            if (i >= 0) inForme[i]++;
+        // Lettern, die es im Schrank nicht (mehr) gibt, fallen aus der Setzform, statt die Meldung zu verwerfen.
+        char[] kept = newForme.toCharArray();
+        for (int k = 0; k < kept.length; k++) {
+            int i = de.scribery.core.Translit.ALPHABET.indexOf(kept[k]);
+            if (i < 0) continue;
+            if (inForme[i] < total[i]) inForme[i]++;
+            else kept[k] = ' ';
         }
+        newForme = new String(kept);
         int[] newStock = new int[LETTERS];
         for (int i = 0; i < LETTERS; i++) {
             if (lost[i] < 0) return -1;

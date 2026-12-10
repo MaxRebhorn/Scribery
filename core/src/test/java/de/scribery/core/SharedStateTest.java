@@ -85,6 +85,24 @@ class SharedStateTest {
     }
 
     @Test
+    void paperLaidByTheOtherPlayerCountsAgainstTheOwnStock() {
+        List<PressWord> words = List.of(PressWord.of("Ἐν", false), PressWord.of("ἀρχῇ", null));
+        PressSession a = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(1));
+        PressSession b = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(2));
+        a.setPaperStock(10);
+        b.setPaperStock(10);
+        String empty = a.saveShared();
+        assertTrue(a.layPaper());
+
+        assertTrue(b.loadShared(a.saveShared()));
+        assertEquals(9, b.paperStock());          // zieht B den Hebel, meldet B dieses Blatt
+        assertTrue(b.loadShared(a.saveShared()));
+        assertEquals(9, b.paperStock());          // derselbe Stand zaehlt nicht doppelt
+        assertTrue(b.loadShared(empty));
+        assertEquals(10, b.paperStock());         // Blatt wieder weg: zurueck im Vorrat
+    }
+
+    @Test
     void pressSessionRoundTripsTheSheetButNotTheStock() {
         List<PressWord> words = List.of(PressWord.of("Ἐν", false), PressWord.of("ἀρχῇ", null));
         PressSession a = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(1));

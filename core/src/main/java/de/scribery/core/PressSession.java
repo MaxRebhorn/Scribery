@@ -526,8 +526,10 @@ public final class PressSession {
             Paper p = Paper.valueOf(f[4]);
             List<String> sheets = Snap.unlist(f[7]);
             for (String sh : sheets) if (sh == null || sh.length() != slotCount) return false;
+            boolean hadPaper = paper != Paper.NONE;
             pageIndex = page;
             loadPage();
+            paper = Paper.NONE;
             if (!isComplete()) {
                 for (int i = 0; i < slotCount; i++) {
                     char c = f[2].charAt(i);
@@ -537,6 +539,11 @@ public final class PressSession {
                 paper = p;
                 awaitingFinish = f[5].equals("1");
             }
+            // Das Blatt in der Presse gehoert zum Vorrat jedes Spielers: Wer es nur vom anderen sieht, zieht es ab,
+            // damit er den Verbrauch melden kann, falls er selbst den Hebel zieht (sonst gaebe es keinen Bogen).
+            boolean hasPaper = paper != Paper.NONE;
+            if (hasPaper && !hadPaper) paperStock--;
+            if (!hasPaper && hadPaper) paperStock++;
             finishedLines.clear();
             for (String l : Snap.unlist(f[6])) finishedLines.add(l == null ? "" : l);
             printedSheets.clear();
