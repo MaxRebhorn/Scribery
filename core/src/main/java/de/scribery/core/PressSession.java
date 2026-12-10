@@ -77,7 +77,6 @@ public final class PressSession {
     private char[] slots;
     private boolean[] fixed;
     private int[] slotWord;
-    private boolean[] spacer;
     private int[] inkLevel;
     private boolean rollerCharged;
     private Paper paper = Paper.NONE;
@@ -118,7 +117,6 @@ public final class PressSession {
         slots = new char[slotCount];
         fixed = new boolean[slotCount];
         slotWord = new int[slotCount];
-        spacer = new boolean[slotCount];
         inkLevel = new int[slotCount];
         java.util.Arrays.fill(slotWord, -1);
         paper = Paper.NONE;
@@ -137,8 +135,6 @@ public final class PressSession {
                     }
                     pos++;
                 }
-                List<Integer> line = page.get(row);
-                if (wi != line.get(line.size() - 1)) spacer[pos] = true; // Leerstelle zwischen zwei Woertern
                 pos++;
             }
         }
@@ -193,7 +189,6 @@ public final class PressSession {
     /** Slot gehoert zu einem Wort des Bogens. */
     public boolean isWordSlot(int i) { return slotWord[i] >= 0; }
     /** Gesperrte Leerstelle zwischen zwei Woertern einer Zeile. */
-    public boolean isSpacer(int i) { return spacer[i]; }
     public int inkLevel(int i) { return inkLevel[i]; }
 
     /** Griechischer Text des aktuellen Bogens, eine Zeile pro Eintrag. */
@@ -228,10 +223,13 @@ public final class PressSession {
     }
 
     private boolean hasEmptyGap() {
+        // Wo die Lettern liegen, ist egal: es zaehlt, ob schon so viele gesetzt sind, wie der Text braucht
+        int missing = 0;
         for (int i = 0; i < slotCount; i++) {
-            if (slotWord[i] >= 0 && slots[i] == 0) return true;
+            if (slotWord[i] >= 0 && !fixed[i]) missing++;
+            if (slots[i] != 0 && !fixed[i]) missing--;
         }
-        return false;
+        return missing > 0;
     }
 
     /** Der naechste sinnvolle Schritt, fuer die Hinweiszeile. */
@@ -283,7 +281,7 @@ public final class PressSession {
         for (int i = 0; i < Math.min(slotCount, chars.length()); i++) {
             char c = chars.charAt(i);
             if (c == ' ' || !stock.containsKey(c)) continue;
-            if (!fixed[i] && !spacer[i] && slots[i] == 0) slots[i] = c;
+            if (!fixed[i] && slots[i] == 0) slots[i] = c;
             else returnToCase(c);
         }
     }
@@ -311,9 +309,9 @@ public final class PressSession {
 
     // ---- Setzform ----
 
-    /** Setzt eine Letter in einen leeren Slot. Nur die Leerstellen zwischen Woertern sind gesperrt. */
+    /** Setzt eine Letter in einen leeren Slot. Nur die vorgedruckten Woerter sind fest. */
     public boolean place(int slot, char letter) {
-        if (!formeOpen() || spacer[slot] || fixed[slot] || slots[slot] != 0) return false;
+        if (!formeOpen() || fixed[slot] || slots[slot] != 0) return false;
         slots[slot] = letter;
         inkLevel[slot] = 0;
         return true;
@@ -382,34 +380,60 @@ public final class PressSession {
             awaitingFinish = true;
             return new PullResult(null, printed, smudged, true);
         }
-        boolean allCorrect = true;
-        List<List<Integer>> page = pages.get(pageIndex);
-        for (int row = 0; row < page.size(); row++) {
-            int pos = row * lineSlots;
-            for (int wi : page.get(row)) {
-                String target = words.get(wi).latin();
-                boolean ok = true;
-                for (int k = 0; k < target.length(); k++) {
-                    if (slots[pos + k] != target.charAt(k)) ok = false;
-                }
-                if (!ok) {
-                    allCorrect = false;
-                    for (int k = 0; k < target.length(); k++) smudged[pos + k] = true;
-                }
-                pos += target.length() + 1;
-            }
-        }
-        // Eine Letter, wo kein Wort hingehoert, wird mitgedruckt und ist falsch.
-        for (int i = 0; i < slotCount; i++) {
-            if (slotWord[i] < 0 && slots[i] != 0) {
-                smudged[i] = true;
-                allCorrect = false;
-            }
-        }
+        boolean allCorrect = check(smudged);
         paper = Paper.NONE;
         java.util.Arrays.fill(inkLevel, 0);
         awaitingFinish = allCorrect;
         return new PullResult(null, printed, smudged, allCorrect);
+    }
+
+    /**
+     * Prueft den gesetzten Bogen. Es zaehlen nur die Woerter und ihre Reihenfolge: in welcher Zeile und an welcher Stelle
+     * sie stehen, ist egal. Leere Felder und ein Zeilenende trennen die Woerter. Falsche oder ueberzaehlige Woerter werden
+     * in {@code smudged} markiert; fehlt ein Wort ganz, werden seine vorgesehenen leeren Felder markiert.
+     */
+    private boolean check(boolean[] smudged) {
+        List<int[]> set = new ArrayList<>(); // {erstes Feld, Laenge}
+        List<String> texts = new ArrayList<>();
+        for (int i = 0; i < slotCount; i++) {
+            if (slots[i] == 0) continue;
+            int from = i;
+            StringBuilder text = new StringBuilder().append(slots[i]);
+            while ((i + 1) % lineSlots != 0 && slots[i + 1] != 0) text.append(slots[++i]);
+            set.add(new int[] { from, text.length() });
+            texts.add(text.toString());
+        }
+        List<Integer> targets = pages.get(pageIndex).stream().flatMap(List::stream).toList();
+        int n = texts.size(), m = targets.size();
+        // Laengste gemeinsame Folge: ein vergessenes Wort macht nicht alle folgenden falsch
+        int[][] lcs = new int[n + 1][m + 1];
+        for (int i = n - 1; i >= 0; i--) {
+            for (int j = m - 1; j >= 0; j--) {
+                lcs[i][j] = texts.get(i).equals(words.get(targets.get(j)).latin()) ? lcs[i + 1][j + 1] + 1
+                        : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+            }
+        }
+        boolean[] found = new boolean[n], placed = new boolean[m];
+        for (int i = 0, j = 0; i < n && j < m;) {
+            if (texts.get(i).equals(words.get(targets.get(j)).latin())) {
+                found[i++] = true;
+                placed[j++] = true;
+            } else if (lcs[i + 1][j] >= lcs[i][j + 1]) {
+                i++;
+            } else {
+                j++;
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            if (!found[i]) java.util.Arrays.fill(smudged, set.get(i)[0], set.get(i)[0] + set.get(i)[1], true);
+        }
+        for (int j = 0; j < m; j++) {
+            if (placed[j]) continue;
+            for (int i = 0; i < slotCount; i++) {
+                if (slotWord[i] == targets.get(j) && slots[i] == 0) smudged[i] = true;
+            }
+        }
+        return lcs[0][0] == n && n == m;
     }
 
     /**

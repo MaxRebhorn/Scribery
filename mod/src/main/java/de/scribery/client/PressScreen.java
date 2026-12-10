@@ -554,8 +554,6 @@ public class PressScreen extends StationScreen {
             char c = session.slot(i);
             if (c != 0) {
                 drawSort(g, x, y, c, session.inkLevel(i), session.isFixed(i));
-            } else if (session.isSpacer(i)) {
-                fill(g, x, y + 1, ui.sortW, ui.sortH - 2, 0xFF4A4D54);
             } else {
                 fill(g, x, y + ui.sortH - 1, ui.sortW, 1, col("lead_3"));
             }

@@ -89,10 +89,9 @@ class CoreTest {
     }
 
     @Test
-    void cannotPlaceOnFixedSpacerOrOccupiedSlot() {
+    void cannotPlaceOnFixedOrOccupiedSlot() {
         PressSession s = session();
         assertFalse(s.place(0, 'A'));
-        assertFalse(s.place(2, 'A'));
         assertTrue(s.place(3, 'A'));
         assertFalse(s.place(3, 'B'));
         assertEquals(0, s.pickUp(0));
@@ -137,7 +136,6 @@ class CoreTest {
         assertEquals(List.of("Ἐν ἀρχῇ ἦν ὁ", "λόγος"), s.currentGreekLines());
         assertTrue(s.isWordSlot(16), "LOGOS beginnt in der zweiten Zeile");
         for (int i = 32; i < 48; i++) assertFalse(s.isWordSlot(i), "dritte Zeile traegt keinen Text");
-        assertFalse(s.place(2, 'A'), "Leerstelle zwischen Woertern ist gesperrt");
         assertTrue(s.place(14, 'A'), "Zeilenrest ist frei");
         assertEquals('A', s.pickUp(14));
         set(s, 32, "A"); // freie Zeile: setzen geht, gehoert aber nicht in den Text
@@ -199,6 +197,37 @@ class CoreTest {
         s.layPaper();
         assertNull(s.crank());
         assertFalse(s.pull().allCorrect());
+    }
+
+    /** Die Zeilenaufteilung ist frei: es zaehlen Reihenfolge und Wortgrenzen, ein Zeilenende trennt wie ein Leerfeld. */
+    @Test
+    void onlyOrderAndGapsCountNotThePosition() {
+        // EN und ĒN HO stehen fest in Zeile 1; ARCHĒ darf in seiner Luecke an jeder Stelle stehen, solange sie getrennt bleibt
+        PressSession split = new PressSession(P1, 16, 3, 4, 4, 8, 24, new Random(1));
+        set(split, 3, "ARCHĒ");
+        set(split, 25, "LOGOS"); // nicht am Zeilenanfang, wo die Presse es vorsieht
+        inkAll(split);
+        split.layPaper();
+        split.crank();
+        assertTrue(split.pull().allCorrect());
+
+        var two = List.of(new PressWord("a", "LOGOS", false), new PressWord("b", "THEOS", false));
+        for (boolean swapped : new boolean[] { false, true }) {
+            PressSession s = new PressSession(two, 16, 3, 4, 4, 8, 24, new Random(1));
+            set(s, 18, swapped ? "THEOS" : "LOGOS"); // zweite Zeile statt erste
+            set(s, 40, swapped ? "LOGOS" : "THEOS"); // dritte Zeile
+            inkAll(s);
+            s.layPaper();
+            s.crank();
+            assertEquals(!swapped, s.pull().allCorrect());
+        }
+
+        PressSession glued = session();
+        set(glued, 2, "ARCHĒ"); // klebt an EN
+        inkAll(glued);
+        glued.layPaper();
+        glued.crank();
+        assertFalse(glued.pull().allCorrect());
     }
 
     @Test
