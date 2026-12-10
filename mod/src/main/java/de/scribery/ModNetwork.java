@@ -337,7 +337,7 @@ public final class ModNetwork {
     private static void takeFragment(TakeFragment p, ServerPlayer player) {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
         if (!(player.level().getBlockState(p.pos()).getBlock() instanceof ArchiveBlock)) return;
-        var out = ArchiveService.takeOutFragment(player, p.id());
+        var out = ArchiveService.takeOut(player, p.id());
         if (out == null) return;
         if (!player.getInventory().add(out)) player.drop(out, false);
         player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 0.8f);

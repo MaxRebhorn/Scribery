@@ -42,13 +42,87 @@ public final class ArchiveService {
         if (sheet.fragment() < 0 || sheet.fragment() >= all.size() || sheet.page() < 0
                 || sheet.page() >= ArchiveProgress.MAX_PAGES) return Result.NOT_ACCEPTED;
         String id = all.get(sheet.fragment()).id();
+        restoreOldSheets(player);   // vor der Aenderung, sonst gaebe es diesen Bogen doppelt
         ArchiveProgress now = data(player).get(id);
         boolean already = translated ? now.isTranslated(sheet.page()) : now.isPrinted(sheet.page());
         if (already) return Result.ALREADY_THERE;
         ArchiveProgress next = now.withPrinted(sheet.page());
         if (translated) next = next.withTranslated(sheet.page());
+        storeSheet(player, sheet);
         store(player, id, next);
         return Result.ADDED;
+    }
+
+    /** Kennung eines Bogens im Archiv, z. B. "P7#0t" (uebersetzt) oder "P7#0p" (gedruckt). */
+    public static String sheetKey(String id, int page, boolean translated) {
+        return id + "#" + page + (translated ? "t" : "p");
+    }
+
+    private static String sheetKey(SheetData s) {
+        return sheetKey(Manuscripts.load().get(s.fragment()).id(), s.page(), !s.english().isEmpty());
+    }
+
+    public static boolean isSheetStored(ServerPlayer player, SheetData sheet) {
+        return ModAttachments.STORED_SHEETS.get(player).stream().anyMatch(s -> sheetKey(s).equals(sheetKey(sheet)));
+    }
+
+    /** Den Bogen aufbewahren, wenn von dieser Art noch keiner da liegt. */
+    public static void storeSheet(ServerPlayer player, SheetData sheet) {
+        if (isSheetStored(player, sheet)) return;
+        var list = new java.util.ArrayList<>(ModAttachments.STORED_SHEETS.get(player));
+        list.add(sheet);
+        ModAttachments.STORED_SHEETS.set(player, List.copyOf(list));
+        sync(player);
+    }
+
+    /**
+     * Frueher wurden Boegen beim Ablegen verbraucht. Einmal je Spieler wird fuer jeden eingetragenen Bogen wieder einer
+     * ins Archiv gelegt (ein uebersetzter, wenn die Seite uebersetzt ist, sonst ein gedruckter).
+     */
+    private static void restoreOldSheets(ServerPlayer player) {
+        if (ModAttachments.SHEETS_RESTORED.get(player)) return;
+        var list = new java.util.ArrayList<>(ModAttachments.STORED_SHEETS.get(player));
+        var all = Manuscripts.load();
+        var layout = de.scribery.client.UiLayout.get();   // reines Java, auch auf dem Server
+        for (int i = 0; i < all.size(); i++) {
+            var f = all.get(i);
+            ArchiveProgress p = data(player).get(f.id());
+            if (p.printed() == 0L && p.translated() == 0L) continue;
+            var lines = de.scribery.core.LineBreaker.breakLines(
+                    f.words().stream().map(w -> w.latin().length()).toList(), layout.lineSlots, layout.maxWordsPerLine);
+            for (int page = 0; page * layout.rows < lines.size(); page++) {
+                boolean translated = p.isTranslated(page);
+                if (!translated && !p.isPrinted(page)) continue;
+                var text = new java.util.ArrayList<String>();
+                var english = new java.util.ArrayList<String>();
+                for (var line : lines.subList(page * layout.rows, Math.min(lines.size(), (page + 1) * layout.rows))) {
+                    text.add(String.join(" ", line.stream().map(w -> f.words().get(w).latin()).toList()));
+                    if (!translated) continue;
+                    for (int w : line) {
+                        var ok = f.tileWords().get(w).ok();
+                        english.add(ok.isEmpty() ? "?" : ok.get(0));
+                    }
+                }
+                list.add(new SheetData(i, page, List.copyOf(text), List.copyOf(english)));
+            }
+        }
+        ModAttachments.STORED_SHEETS.set(player, List.copyOf(list));
+        ModAttachments.SHEETS_RESTORED.set(player, true);
+    }
+
+    /** Fragment oder Bogen herausnehmen (Kennung mit "#" = Bogen); null, wenn nichts davon im Archiv liegt. */
+    public static ItemStack takeOut(ServerPlayer player, String key) {
+        if (key.indexOf('#') < 0) return takeOutFragment(player, key);
+        var list = new java.util.ArrayList<>(ModAttachments.STORED_SHEETS.get(player));
+        for (int i = 0; i < list.size(); i++) {
+            SheetData s = list.get(i);
+            if (!sheetKey(s).equals(key)) continue;
+            list.remove(i);
+            ModAttachments.STORED_SHEETS.set(player, List.copyOf(list));
+            sync(player);
+            return SheetItem.of(s.english().isEmpty() ? ModItems.PRINTED_SHEET.get() : ModItems.TRANSLATED_SHEET.get(), s);
+        }
+        return null;
     }
 
     /** Ein Fragment ablegen: das Item wird im Archiv aufbewahrt (bleibt herausnehmbar). */
@@ -87,7 +161,10 @@ public final class ArchiveService {
 
     /** Die ganze Sammlung zum Client schicken (bis zu 1.540 kurze Eintraege). */
     public static void sync(ServerPlayer player) {
-        Platform.get().sendToPlayer(player, new ModNetwork.SyncArchive(data(player).toEntries(), ModAttachments.STORED.get(player)));
+        restoreOldSheets(player);
+        var stored = new java.util.ArrayList<>(ModAttachments.STORED.get(player));
+        for (SheetData s : ModAttachments.STORED_SHEETS.get(player)) stored.add(sheetKey(s));
+        Platform.get().sendToPlayer(player, new ModNetwork.SyncArchive(data(player).toEntries(), stored));
     }
 
     public static void message(Player player, String text) {

@@ -16,6 +16,14 @@ public final class ModAttachments {
     public static final PlayerData<List<String>> STORED =
             Platform.get().playerData("stored_fragments", () -> List.<String>of(), Codec.STRING.listOf());
 
+    /** Im Archiv abgelegte Boegen, je Manuskript, Bogen und Art hoechstens einer; man kann sie wieder herausnehmen. */
+    public static final PlayerData<List<SheetData>> STORED_SHEETS =
+            Platform.get().playerData("stored_sheets", () -> List.<SheetData>of(), SheetData.CODEC.listOf());
+
+    /** Ob die vor beta.46 eingetragenen (damals verbrauchten) Boegen schon zurueckgelegt wurden. */
+    public static final PlayerData<Boolean> SHEETS_RESTORED =
+            Platform.get().playerData("sheets_restored", () -> false, Codec.BOOL);
+
     /** Ob der Spieler das Handbuch schon bekommen hat (einmal beim ersten Beitritt). Bleibt nach dem Tod erhalten. */
     public static final PlayerData<Boolean> GOT_HANDBOOK =
             Platform.get().playerData("got_handbook", () -> false, Codec.BOOL);

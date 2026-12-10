@@ -364,26 +364,37 @@ final class ArchiveScreen extends Screen {
         layout();
     }
 
-    /** Zeile unter der Maus, wenn sie auf der griechischen Bahn liegt; sonst -1. */
-    private int greekRowAt(double mx, double my) {
+    /** Zeile unter der Maus, wenn sie in dieser Bahn auf Text liegt; sonst -1. */
+    private int rowAt(int lane, double mx, double my) {
         if (mx < viewX0 || mx >= mapX0 - 2 || my < viewY0 || my >= viewY1 || rows.isEmpty()) return -1;
         double tx = (mx - viewX0) / zoom, ty = (my - viewY0) / zoom + scroll;
-        if (tx < laneX[0] || tx >= laneX[0] + laneW) return -1;
+        if (tx < laneX[lane] || tx >= laneX[lane] + laneW) return -1;
         for (int r = firstVisibleRow(); r < rows.size(); r++) {
             if (rowTop[r] > ty) break;
-            if (ty < rowTop[r + 1] && !rows.get(r).header && present[0].length > r && present[0][r]) return r;
+            if (ty < rowTop[r + 1] && !rows.get(r).header && present[lane].length > r && present[lane][r]) return r;
         }
         return -1;
     }
 
+    /** Was ein Klick auf diese Bahn herausnimmt: das Fragment oder den gedruckten bzw. uebersetzten Bogen der Zeile. */
+    private String takeKey(int lane, Row row) {
+        String id = all.get(row.mi).id();
+        return lane == 0 ? id : de.scribery.ArchiveService.sheetKey(id, row.page, lane == 2);
+    }
+
     private void drawTakeHover(GuiGraphics g, int mx, int my) {
-        int r = greekRowAt(mx, my);
-        if (r < 0) return;
-        var f = all.get(rows.get(r).mi);
-        int n = ClientArchive.stored(f.id());
-        g.renderTooltip(font, Component.literal(n > 0
-                ? shortRef(f.ref()) + " (" + f.id() + "): click to take the fragment out" + (n > 1 ? " (" + n + " stored)" : "")
-                : shortRef(f.ref()) + " (" + f.id() + "): filed, the fragment itself is not stored here"), mx, my);
+        for (int lane = 0; lane < 3; lane++) {
+            int r = rowAt(lane, mx, my);
+            if (r < 0) continue;
+            Row row = rows.get(r);
+            var f = all.get(row.mi);
+            int n = ClientArchive.stored(takeKey(lane, row));
+            String name = shortRef(f.ref()) + " (" + f.id() + (lane == 0 ? "" : ", sheet " + (row.page + 1)) + "): ";
+            String what = lane == 0 ? "fragment" : lane == 1 ? "printed sheet" : "translated sheet";
+            g.renderTooltip(font, Component.literal(n > 0
+                    ? name + "click to take the " + what + " out" + (n > 1 ? " (" + n + " stored)" : "")
+                    : name + "filed, the " + what + " itself is not stored here"), mx, my);
+        }
     }
 
     private int firstVisibleRow() {
@@ -628,11 +639,12 @@ final class ArchiveScreen extends Screen {
             setFoundOnly(!foundOnly);
             return true;
         }
-        int r = greekRowAt(mx, my);
-        if (r >= 0 && archivePos != null) {
-            String id = all.get(rows.get(r).mi).id();
-            if (ClientArchive.stored(id) > 0) {
-                de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.TakeFragment(archivePos, id));
+        for (int lane = 0; lane < 3 && archivePos != null; lane++) {
+            int r = rowAt(lane, mx, my);
+            if (r < 0) continue;
+            String key = takeKey(lane, rows.get(r));
+            if (ClientArchive.stored(key) > 0) {
+                de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.TakeFragment(archivePos, key));
                 return true;
             }
         }

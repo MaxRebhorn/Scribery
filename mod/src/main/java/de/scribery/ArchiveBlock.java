@@ -58,6 +58,14 @@ public class ArchiveBlock extends FacingBlock {
             ArchiveService.message(player, "Put back into the archive.");
             return ItemInteractionResult.CONSUME;
         }
+        SheetData filed = fragment ? null : held.get(ModComponents.SHEET.get());
+        if (result == ArchiveService.Result.ALREADY_THERE && filed != null && !ArchiveService.isSheetStored(sp, filed)) {
+            ArchiveService.storeSheet(sp, filed);
+            if (!player.getAbilities().instabuild) held.shrink(1);
+            level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
+            ArchiveService.message(player, "Put back into the archive.");
+            return ItemInteractionResult.CONSUME;
+        }
         switch (result) {
             case ADDED -> {
                 if (fragment) {
@@ -66,8 +74,8 @@ public class ArchiveBlock extends FacingBlock {
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
                 ArchiveService.message(player, fragment ? "Filed in the archive: the Greek text is now in your collection. Click its Greek text in the archive to take it out again."
-                        : translated ? "Filed in the archive: the translation is now in your collection"
-                        : "Filed in the archive: the transliteration is now in your collection");
+                        : translated ? "Filed in the archive: the translation is now in your collection. Click it there to take the sheet out again."
+                        : "Filed in the archive: the transliteration is now in your collection. Click it there to take the sheet out again.");
             }
             case ALREADY_THERE -> ArchiveService.message(player, fragment
                     ? "The archive already has this one. Keep it as a duplicate: the Scribe takes loose fragments."
