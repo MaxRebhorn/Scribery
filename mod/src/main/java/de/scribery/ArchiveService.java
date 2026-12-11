@@ -39,8 +39,8 @@ public final class ArchiveService {
      */
     public static Result registerSheet(ServerPlayer player, SheetData sheet, boolean translated) {
         var all = Manuscripts.load();
-        if (sheet.fragment() < 0 || sheet.fragment() >= all.size() || sheet.page() < 0
-                || sheet.page() >= ArchiveProgress.MAX_PAGES) return Result.NOT_ACCEPTED;
+        if (sheet.fragment() < 0 || sheet.fragment() >= all.size() || sheet.page() >= ArchiveProgress.MAX_PAGES
+                || !Translation.matchesPage(sheet)) return Result.NOT_ACCEPTED;
         String id = all.get(sheet.fragment()).id();
         restoreOldSheets(player);   // vor der Aenderung, sonst gaebe es diesen Bogen doppelt
         ArchiveProgress now = data(player).get(id);
@@ -83,27 +83,25 @@ public final class ArchiveService {
         if (ModAttachments.SHEETS_RESTORED.get(player)) return;
         var list = new java.util.ArrayList<>(ModAttachments.STORED_SHEETS.get(player));
         var all = Manuscripts.load();
-        var layout = de.scribery.client.UiLayout.get();   // reines Java, auch auf dem Server
         for (int i = 0; i < all.size(); i++) {
             var f = all.get(i);
             ArchiveProgress p = data(player).get(f.id());
             if (p.printed() == 0L && p.translated() == 0L) continue;
-            var lines = de.scribery.core.LineBreaker.breakLines(
-                    f.words().stream().map(w -> w.latin().length()).toList(), layout.lineSlots, layout.maxWordsPerLine);
-            for (int page = 0; page * layout.rows < lines.size(); page++) {
+            int first = 0;   // Index des ersten Wortes dieser Seite
+            for (int page = 0; ; page++) {
+                var text = Translation.pageLines(i, page);
+                if (text.isEmpty()) break;
+                int words = de.scribery.core.PageText.words(text).size();
+                int from = first;
+                first += words;
                 boolean translated = p.isTranslated(page);
                 if (!translated && !p.isPrinted(page)) continue;
-                var text = new java.util.ArrayList<String>();
                 var english = new java.util.ArrayList<String>();
-                for (var line : lines.subList(page * layout.rows, Math.min(lines.size(), (page + 1) * layout.rows))) {
-                    text.add(String.join(" ", line.stream().map(w -> f.words().get(w).latin()).toList()));
-                    if (!translated) continue;
-                    for (int w : line) {
-                        var ok = f.tileWords().get(w).ok();
-                        english.add(ok.isEmpty() ? "?" : ok.get(0));
-                    }
+                for (int w = from; translated && w < from + words; w++) {
+                    var ok = f.tileWords().get(w).ok();
+                    english.add(ok.isEmpty() ? "?" : ok.get(0));
                 }
-                list.add(new SheetData(i, page, List.copyOf(text), List.copyOf(english)));
+                list.add(new SheetData(i, page, text, List.copyOf(english)));
             }
         }
         ModAttachments.STORED_SHEETS.set(player, List.copyOf(list));

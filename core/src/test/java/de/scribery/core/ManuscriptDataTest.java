@@ -31,6 +31,22 @@ class ManuscriptDataTest {
     private static final int LINE_SLOTS = 17, MAX_WORDS_PER_LINE = 3, ROWS = 4;
     private static final Set<String> KNOWN_TOO_LONG = Set.of();
 
+    /** Der Server erwartet auf jedem Bogen genau das, was die Presse druckt; sonst wuerde ein ehrlicher Druck abgelehnt. */
+    @Test
+    void serverPagesMatchThePress() throws IOException {
+        for (JsonObject f : fragments()) {
+            List<PressWord> words = new ArrayList<>();
+            for (JsonElement w : f.getAsJsonArray("words")) words.add(PressWord.of(w.getAsJsonObject().get("greek").getAsString(), null));
+            List<String> latin = words.stream().map(PressWord::latin).toList();
+            var press = new PressSession(words, LINE_SLOTS, ROWS, MAX_WORDS_PER_LINE, 16, 8, 0, new java.util.Random(1));
+            for (int page = 0; page < press.pageCount(); page++) {
+                assertEquals(press.sheets().get(page).stream().map(latin::get).toList(),
+                        PageText.words(PageText.lines(latin, page, LINE_SLOTS, ROWS, MAX_WORDS_PER_LINE)), f.get("id") + " " + page);
+            }
+            assertTrue(PageText.lines(latin, press.pageCount(), LINE_SLOTS, ROWS, MAX_WORDS_PER_LINE).isEmpty(), f.get("id").toString());
+        }
+    }
+
     /** Jedes Kapitel der Manuskripte hat einen Titel und ein Icon (tools/data/chapters.json) fuer die Creative-Tabs. */
     @Test
     void everyChapterHasATabTitleAndIcon() throws IOException {

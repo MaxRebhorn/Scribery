@@ -321,9 +321,8 @@ public final class ModNetwork {
         }
         if (p.english().isEmpty()) return;
         if (direct) {
-            // Aus dem Original uebersetzt: Der Bogen entsteht hier, seine Zeilen kommen vom Client und werden gegen das Manuskript geprueft.
-            if (p.lines().size() > 16 || p.lines().stream().anyMatch(l -> l.length() > 64)) return;
-            sheet = new SheetData(be.manuscriptIndex(), Math.max(0, p.page()), p.lines(), List.of());
+            // Aus dem Original uebersetzt: Der Bogen entsteht hier, mit den Zeilen, die der Server selbst ausrechnet.
+            sheet = new SheetData(be.manuscriptIndex(), p.page(), Translation.pageLines(be.manuscriptIndex(), p.page()), List.of());
         }
         if (sheet == null || !sheet.translatable()) return;
         if (!Translation.isCorrect(sheet, p.english()) || !be.usePaper()) return;
@@ -404,7 +403,14 @@ public final class ModNetwork {
         for (SheetOut s : p.sheets()) {
             if (allowed-- <= 0) break;
             if (s.lines().size() > 16 || s.lines().stream().anyMatch(l -> l.length() > 64)) continue;
-            var stack = SheetItem.of(ModItems.PRINTED_SHEET.get(), new SheetData(s.fragment(), s.page(), s.lines(), List.of()));
+            var printed = new SheetData(s.fragment(), s.page(), s.lines(), List.of());
+            // Freier Druck (Fragment -1) darf alles sein: er laesst sich weder uebersetzen noch ablegen.
+            if (s.fragment() != -1 && !Translation.matchesPage(printed)) {
+                com.mojang.logging.LogUtils.getLogger().warn("[scribery] Bogen von {} passt nicht zum Manuskript {} Seite {}",
+                        player.getGameProfile().getName(), s.fragment(), s.page());
+                continue;
+            }
+            var stack = SheetItem.of(ModItems.PRINTED_SHEET.get(), printed);
             if (!player.getInventory().add(stack)) player.drop(stack, false);
         }
     }
