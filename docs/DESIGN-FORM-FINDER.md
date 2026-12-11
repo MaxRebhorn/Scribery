@@ -1,0 +1,30 @@
+# Design: Form Finder Potion
+
+Status: Vorschlag, noch nichts gebaut.
+
+![Mockup](images/design-form-finder.png)
+
+## Idee
+Wer den Trank trinkt, sieht 3 Minuten lang die Grammatik eines Wortes, sobald der Zeiger darüber steht.
+
+## Brauen
+Braustand: **Wasserflasche + Papyrus Scrap** → **Form Finder Potion** (3:00).
+Papyrus Scrap ist bisher nur Brennstoff und bekommt damit einen Zweck.
+
+## Wirkung
+- Eigener Statuseffekt "Form Sight" mit Anzeige und Restzeit wie bei Vanilla-Effekten.
+- Tooltip über einem Wort: Wortart und Grundform, dann Zeitform mit kurzer Erklärung, Genus verbi und Modus, Person und Zahl.
+  Bei Nomen, Adjektiven und Artikeln: Fall, Zahl, Geschlecht.
+- **Koop:** Hat eine Person am selben Tisch den Effekt, sehen alle dort die Tooltips.
+- Wo: zuerst Übersetzertisch, Pult und Presse (griechische Vorlage). Archiv als zweiter Schritt.
+
+## Technik
+- Die Formcodes liegen schon in den Manuskripten (`morph`, z. B. `V-IAI-3S`, 537 verschiedene). Ein kleiner Decoder in `core`
+  macht daraus die Zeilen, mit einem Test über alle Codes.
+- Grundform (z. B. "eimi, to be") steht bisher nicht je Wort in den Daten; sie müsste beim Erzeugen aus STEPBible ergänzt werden.
+- Effekt, Trank und Braurezept für NeoForge und Fabric; im Koop meldet der Client den Effekt im Cursor-Paket mit.
+
+## Offene Fragen
+1. Reicht ein Papyrus Scrap je Flasche, oder soll der Trank teurer sein?
+2. Soll Redstone ihn wie bei Vanilla auf 8 Minuten verlängern?
+3. Sollen die Erklärungen auf Englisch bleiben, wie der Rest des Mods?
