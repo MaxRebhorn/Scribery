@@ -29,6 +29,14 @@ It is built on the **Gospel of John**, because compared to the rest of the New T
 
 You learn the letters, the words and the endings by doing the same small steps again and again. Every mistake costs paper, ink or a wooden tablet, so looking things up pays off.
 
+## Translate together
+
+Several players can work at the same Translator's Desk or Printing Press. You see each other's cursor and name, and every word appears on all screens.
+
+<p align="center">
+  <img src="docs/images/translate-together.png" alt="Two players translating a sheet together at the translator's desk" width="80%">
+</p>
+
 ## What is in the mod
 
 - **Stations:** Scribe's Lectern, Printing Press, Letter Cabinet, Minting Table (casts letter types from iron nuggets), Translator's Desk, Manuscript Archive.
