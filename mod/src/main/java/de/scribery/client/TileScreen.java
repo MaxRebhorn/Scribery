@@ -398,14 +398,6 @@ public class TileScreen extends StationScreen {
         return flowWords(pageWords(false), r[0] + 6, r[1] + 6, r[2] - 12, LATIN_LINE);
     }
 
-    private static int wordAt(int[][] rects, double x, double y) {
-        for (int i = 0; i < rects.length; i++) {
-            int[] r = rects[i];
-            if (x >= r[0] - 1 && x < r[0] + r[2] + 1 && y >= r[1] - 1 && y < r[1] + 9) return i;
-        }
-        return -1;
-    }
-
     private int cellX(int slot) {
         return ui.cellsX + (slot % ui.cellCols) * ui.sheetCellW;
     }
@@ -710,6 +702,22 @@ public class TileScreen extends StationScreen {
         g.pose().scale(k, k, 1f);
         g.drawString(font, text, 0, 0, color, false);
         g.pose().popPose();
+    }
+
+    /** Form des Wortes unter dem Zeiger: auf dem Manuskript, auf dem Druck oder ueber einem Feld des Blattes. */
+    @Override
+    protected String morphAt(int cx, int cy) {
+        if (session.isComplete()) return null;
+        int slot = bench.manuscript ? wordAt(lecternWordRects(pageWords(true)), cx, cy) : -1;
+        if (slot < 0 && printed() && !bench.direct) slot = wordAt(latinWordRects(), cx, cy);
+        if (slot < 0) {
+            int cell = slotAt(cx, cy);
+            if (cell >= 0 && cell < session.slotCount() && session.isRevealed(cell)) slot = cell;
+        }
+        if (slot < 0) return null;
+        var words = bench.fragment.tileWords();
+        for (int i = 0; i < words.size(); i++) if (words.get(i) == session.word(slot)) return bench.fragment.morph().get(i);
+        return null;
     }
 
     @Override

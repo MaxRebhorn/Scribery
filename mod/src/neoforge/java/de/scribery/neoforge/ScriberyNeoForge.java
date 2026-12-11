@@ -46,6 +46,8 @@ public final class ScriberyNeoForge {
         Scribery.init();
         modBus.addListener(ScriberyNeoForge::onRegister);
         modBus.addListener(ScriberyNeoForge::onPayloads);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent e) -> de.scribery.ModPotions.addBrewing(e.getBuilder()));
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

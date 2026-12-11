@@ -86,8 +86,12 @@ public abstract class StationScreen extends Screen {
         final int tx, ty;
         final String hold;
         float dx, dy;   // gezeichnete Position: gleitet zum Ziel, damit es trotz 20 Paketen pro Sekunde nicht ruckelt
-        RemoteCursor(int x, int y, String hold, RemoteCursor old) {
-            tx = x; ty = y; this.hold = hold;
+        final boolean sight;   // hat den Form-Finder-Trank getrunken
+
+        RemoteCursor(int x, int y, String held, RemoteCursor old) {
+            tx = x; ty = y;
+            sight = held.endsWith(SIGHT);
+            this.hold = sight ? held.substring(0, held.length() - SIGHT.length()) : held;
             dx = old != null ? old.dx : x;
             dy = old != null ? old.dy : y;
         }
@@ -95,6 +99,9 @@ public abstract class StationScreen extends Screen {
         int x() { return Math.round(dx); }
         int y() { return Math.round(dy); }
     }
+
+    /** Haengt am Inhalt der Hand im Zeiger-Paket: dieser Spieler sieht Wortformen, also sehen sie alle am Tisch. */
+    private static final String SIGHT = "|sight";
 
     private static final int[] COOP_COLORS = { 0xFF55FFFF, 0xFFFFAA00, 0xFFFF55FF, 0xFF55FF55 };
 
@@ -209,7 +216,7 @@ public abstract class StationScreen extends Screen {
             coopSend(s);
         }
         {
-            String hold = coopHold();
+            String hold = coopHold() + (ownSight() ? SIGHT : "");
             if (mouseCX != coopSentX || mouseCY != coopSentY || !hold.equals(coopSentHold)) {
                 coopSentX = mouseCX;
                 coopSentY = mouseCY;
@@ -416,9 +423,45 @@ public abstract class StationScreen extends Screen {
 
         g.pose().popPose();
         if (!busy()) {
+            String code = formSight() ? morphAt(mouseCX, mouseCY) : null;
+            if (code != null) {
+                g.renderComponentTooltip(font, formLines(code), mouseX, mouseY);
+                return;
+            }
             net.minecraft.network.chat.Component tip = tooltipAt(mouseCX, mouseCY);
             if (tip != null) g.renderTooltip(font, font.split(tip, 160), mouseX, mouseY);   // umbrechen wie bei Gegenstaenden
         }
+    }
+
+    private boolean ownSight() {
+        return minecraft != null && minecraft.player != null && minecraft.player.hasEffect(de.scribery.ModPotions.formSight());
+    }
+
+    /** Hat jemand an diesem Tisch den Form-Finder-Trank getrunken? */
+    private boolean formSight() {
+        return ownSight() || remotes.entrySet().stream().anyMatch(e -> coopRoster.containsKey(e.getKey()) && e.getValue().sight);
+    }
+
+    /** Formcode des griechischen oder umschriebenen Wortes unter dem Zeiger (Leinwand-Pixel), sonst null. */
+    protected String morphAt(int cx, int cy) { return null; }
+
+    /** Wort, in dessen Rechteck der Punkt liegt, oder -1. */
+    protected static int wordAt(int[][] rects, double x, double y) {
+        for (int i = 0; i < rects.length; i++) {
+            int[] r = rects[i];
+            if (x >= r[0] - 1 && x < r[0] + r[2] + 1 && y >= r[1] - 1 && y < r[1] + 9) return i;
+        }
+        return -1;
+    }
+
+    private static java.util.List<net.minecraft.network.chat.Component> formLines(String code) {
+        var out = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+        for (String line : de.scribery.core.MorphText.describe(code)) {
+            var style = out.isEmpty() ? net.minecraft.ChatFormatting.WHITE
+                    : out.size() == 1 ? net.minecraft.ChatFormatting.AQUA : net.minecraft.ChatFormatting.GRAY;
+            out.add(net.minecraft.network.chat.Component.literal(line).withStyle(style));
+        }
+        return out;
     }
 
     /** Erklaert, was unter dem Zeiger (Leinwand-Pixel) ist; null, wenn nichts. Wird nur gezeigt, solange nichts laeuft. */

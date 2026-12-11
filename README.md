@@ -29,6 +29,14 @@ It is built on the **Gospel of John**, because compared to the rest of the New T
 
 You learn the letters, the words and the endings by doing the same small steps again and again. Every mistake costs paper, ink or a wooden tablet, so looking things up pays off.
 
+## New: Form Finder Potion
+
+![Form Finder Potion: water bottle and papyrus scrap in the brewing stand](docs/images/form-finder-recipe.png)
+
+Brew a water bottle with a papyrus scrap. For three minutes, hovering a Greek word at the lectern, press or Translator's Desk
+shows its grammatical form, for example *Verb, Imperfect, Active, 3rd person singular*. It does not tell you what the word
+means: that part is still yours to work out. Working together, one drinker is enough for everyone at the same station.
+
 ## Translate together
 
 Work on the same document at once, at the Translator's Desk or the Printing Press. You see each other's cursor and every change as it happens, so you can help each other with a hard word, or split the job: one sets the letters while the other inks and pulls the lever.

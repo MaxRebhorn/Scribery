@@ -300,6 +300,14 @@ public class PressScreen extends StationScreen {
     }
 
     @Override
+    protected String morphAt(int cx, int cy) {
+        if (bench.fragment == null || session.isComplete()) return null;
+        var page = session.sheets().get(session.pageIndex());
+        int i = wordAt(lecternWordRects(page.stream().map(w -> bench.fragment.words().get(w).greek()).toList()), cx, cy);
+        return i < 0 ? null : bench.fragment.morph().get(page.get(i));
+    }
+
+    @Override
     protected net.minecraft.network.chat.Component tooltipAt(int cx, int cy) {
         String t = null;
         if (hasCabinet() && over(ui.rect("barrel"), cx, cy)) t = "Ink: " + session.ink() + ". Click for the roller";

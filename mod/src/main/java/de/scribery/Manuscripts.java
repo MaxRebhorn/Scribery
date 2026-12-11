@@ -30,7 +30,8 @@ public final class Manuscripts {
     private static final String OSTRAKA_FILE = "/assets/scribery/data/ostraka.json";
     private static List<Fragment> ostrakaCache;
 
-    public record Fragment(String id, String ref, int chapter, List<PressWord> words, List<TileSession.Word> tileWords) {
+    public record Fragment(String id, String ref, int chapter, List<PressWord> words, List<TileSession.Word> tileWords,
+            List<String> morph) {
         public String greekText() {
             StringBuilder sb = new StringBuilder();
             for (PressWord w : words) {
@@ -133,17 +134,19 @@ public final class Manuscripts {
                 JsonObject f = fe.getAsJsonObject();
                 List<PressWord> words = new ArrayList<>();
                 List<TileSession.Word> tileWords = new ArrayList<>();
+                List<String> morph = new ArrayList<>();
                 for (JsonElement we : f.getAsJsonArray("words")) {
                     JsonObject w = we.getAsJsonObject();
                     Boolean set = w.has("set") ? w.get("set").getAsBoolean() : null;
                     PressWord pw = PressWord.of(w.get("greek").getAsString(), set);
                     words.add(pw);
                     JsonObject gloss = w.getAsJsonObject("gloss");
+                    morph.add(w.get("morph").getAsString());
                     tileWords.add(new TileSession.Word(pw.greek(), pw.latin(), strings(gloss, "ok"),
                             strings(gloss, "wrong"), boxOf(w.get("morph").getAsString())));
                 }
                 int chapter = f.has("chapter") ? f.get("chapter").getAsInt() : 1;
-                out.add(new Fragment(f.get("id").getAsString(), f.get("ref").getAsString(), chapter, words, tileWords));
+                out.add(new Fragment(f.get("id").getAsString(), f.get("ref").getAsString(), chapter, words, tileWords, morph));
             }
         } catch (java.io.IOException e) {
             throw new IllegalStateException(e);

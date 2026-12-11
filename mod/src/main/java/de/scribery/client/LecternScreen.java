@@ -50,6 +50,16 @@ final class LecternScreen extends StationScreen {
         if (bench.lecternPos != null) drawButton(g, takeRect(), TAKE);
     }
 
+    @Override
+    protected String morphAt(int cx, int cy) {
+        if (bench.fragment == null) return null;
+        int[] f = ui.rect("fragment");   // wie oben gezeichnet: doppelt gross und mittig
+        double x = (cx - (ui.canvasW - 2 * f[2]) / 2.0) / 2, y = (cy - (ui.canvasH - 2 * f[3]) / 2.0) / 2;
+        List<String> words = bench.fragment.words().stream().map(w -> w.greek()).toList();
+        int i = wordAt(FragmentLayout.fit(font, words, new int[] { 0, 0, f[2], f[3] }).words(), x, y);
+        return i < 0 ? null : bench.fragment.morph().get(i);
+    }
+
     private static final String TAKE = "Take manuscript";
 
     private int[] takeRect() {

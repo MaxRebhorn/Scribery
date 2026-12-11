@@ -17,6 +17,7 @@ public final class Scribery {
         ModRules.init();
         ModComponents.init();
         ModItems.init();
+        ModPotions.init();
         ModLoot.init();
         ModRecipes.init();
         ModMenus.init();

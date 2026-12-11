@@ -72,6 +72,7 @@ public final class ScriberyFabric implements ModInitializer {
         registerNetwork();
         registerEvents();
         registerFuel();
+        net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder.BUILD.register(de.scribery.ModPotions::addBrewing);
         registerBiomeModifiers();
     }
 

@@ -1,6 +1,6 @@
 # Design: Form Finder Potion
 
-Status: Vorschlag, noch nichts gebaut.
+Status: gebaut in 1.1.0-beta.51 (ein Papyrus Scrap je Flasche, 3:00, keine Redstone-Verlängerung). Das Mockup zeigt den Entwurf.
 
 ![Mockup](images/design-form-finder.png)
 

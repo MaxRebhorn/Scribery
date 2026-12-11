@@ -269,6 +269,16 @@ final class SelfTest {
             press.debugRemote("Sam", f[0] + f[2] * 3 / 4, f[1] + f[3] + 30, "sort:E");
         });
         shot(mc, "coop-hands");
+        then(0, () -> {
+            var bench = new Workbench(0);
+            var press = new PressScreen(bench);
+            mc.setScreen(press);
+            var greek = bench.press.sheets().get(0).stream().map(w -> bench.fragment.words().get(w).greek()).toList();
+            int[] w = FragmentLayout.fit(mc.font, greek, UiLayout.get().rect("fragment")).words()[Math.min(2, greek.size() - 1)];
+            press.debugMouse(w[0] + w[2] / 2, w[1] + 4);
+            press.debugRemote("Alex", 0, 0, "|sight");   // der Mitspieler hat getrunken
+        });
+        shot(mc, "form-finder");
         then(20, () -> mc.stop());
     }
 

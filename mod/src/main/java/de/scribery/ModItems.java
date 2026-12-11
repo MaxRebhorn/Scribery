@@ -23,6 +23,8 @@ public final class ModItems {
 
     public static final Supplier<Item> MANUSCRIPT_FRAGMENT = ITEMS.registerItem("manuscript_fragment", ManuscriptFragmentItem::new);
 
+    public static final Supplier<Item> PAPYRUS_SCRAP = ITEMS.registerSimpleItem("papyrus_scrap");
+
     private static Supplier<Item> simple(String id) {
         Supplier<Item> s = ITEMS.registerSimpleItem(id);
         ALL.add(s);
@@ -139,7 +141,7 @@ public final class ModItems {
         ALL.add(DILUTED_INK);
         ALL.add(TALLOW);
         // Papyrusfetzen: nur Brennstoff (data/neoforge/data_maps/item/furnace_fuels.json), sonst zu nichts zu gebrauchen
-        ALL.add(ITEMS.registerSimpleItem("papyrus_scrap"));
+        ALL.add(PAPYRUS_SCRAP);
         // Scherbe: Beifund aus Amphoren und Scherbenhaufen
         ALL.add(ITEMS.registerSimpleItem("amphora_shard"));
         // Bauteile des Minting Table (Rezepte siehe docs/DESIGN-RECIPES, Funktion im Block)
