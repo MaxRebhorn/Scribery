@@ -279,6 +279,14 @@ final class SelfTest {
             press.debugRemote("Alex", 0, 0, "|sight");   // der Mitspieler hat getrunken
         });
         shot(mc, "form-finder");
+        then(0, () -> { StationScreen.debugTray = 2; });
+        shot(mc, "tray-press");
+        then(0, () -> {
+            var bench = new Workbench(0);
+            mc.setScreen(new TileScreen(bench));
+        });
+        shot(mc, "tray-desk");
+        then(0, () -> { StationScreen.debugTray = -1; });
         then(20, () -> mc.stop());
     }
 

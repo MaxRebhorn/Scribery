@@ -26,6 +26,10 @@ public final class ModBlockEntities {
             TYPES.register("minting_table", () -> BlockEntityType.Builder
                     .of(MintBlockEntity::new, ModBlocks.MINTING_TABLE.get()).build(null));
 
+    public static final Reg.Entry<BlockEntityType<PressBlockEntity>> PRESS =
+            TYPES.register("printing_press", () -> BlockEntityType.Builder
+                    .of(PressBlockEntity::new, ModBlocks.PRINTING_PRESS.get()).build(null));
+
     /** Erzwingt das Laden der Klasse (die Registrierung geschieht beim Laden). */
     public static void init() {}
 

@@ -353,6 +353,7 @@ public abstract class StationScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         updateTransform();
         double x = (mouseX - originX) / scale, y = (mouseY - originY) / scale;
+        if (button == 0 && clickTray(x, y)) return true;
         clickCanvas(x, y, button);
         return true;
     }
@@ -417,6 +418,7 @@ public abstract class StationScreen extends Screen {
         drawBackdrop(g);
         drawCandle(g);
         drawStation(g);
+        drawTray(g);
         g.pose().translate(0, 0, 200);   // das Gehaltene liegt ueber den Gegenstands-Bildern
         drawHand(g);
         drawRemoteCursors(g);
@@ -440,6 +442,54 @@ public abstract class StationScreen extends Screen {
     /** Hat jemand an diesem Tisch den Form-Finder-Trank getrunken? */
     private boolean formSight() {
         return ownSight() || remotes.entrySet().stream().anyMatch(e -> coopRoster.containsKey(e.getKey()) && e.getValue().sight);
+    }
+
+    // ------------------------------------------------------------------ Ablage fuer fertige Blaetter
+
+    /** Block, dessen Ablage diese Oberflaeche zeigt (Tisch oder Presse), oder null. */
+    protected net.minecraft.core.BlockPos trayPos() { return null; }
+
+    /** Nur fuer den Selbsttest: so viele Blaetter liegen in der Ablage. */
+    static int debugTray = -1;
+
+    private int trayCount() {
+        if (debugTray >= 0) return debugTray;
+        var pos = trayPos();
+        if (pos == null || minecraft == null || minecraft.level == null) return 0;
+        return minecraft.level.getBlockEntity(pos) instanceof de.scribery.TrayBlockEntity be ? be.tray().size() : 0;
+    }
+
+    private net.minecraft.world.item.ItemStack trayIcon() {
+        var pos = trayPos();
+        if (debugTray < 0 && pos != null && minecraft.level.getBlockEntity(pos) instanceof de.scribery.TrayBlockEntity be) {
+            return be.tray().get(be.tray().size() - 1);
+        }
+        return new net.minecraft.world.item.ItemStack(de.scribery.ModItems.TRANSLATED_SHEET.get());
+    }
+
+    private static final String TRAY_LABEL = "Take";
+
+    /** Die Ablage: ein Inventarfach mit dem Blatt, links unten. Nur da, wenn etwas drin liegt. */
+    protected int[] trayRect() {
+        return new int[] { 176, 193, 20 + font.width(TRAY_LABEL) + 8, 18 };
+    }
+
+    private void drawTray(GuiGraphics g) {
+        int n = trayCount();
+        if (n <= 0) return;
+        int[] r = trayRect();
+        boolean hover = in(r, mouseCX, mouseCY, 0);
+        panel(g, r, hover ? 0xFFD8D8D8 : col("gui_face"), col("gui_light"), col("gui_shadow"));
+        var icon = trayIcon();
+        g.renderItem(icon, r[0] + 2, r[1] + 1);
+        g.renderItemDecorations(font, icon.copyWithCount(1), r[0] + 2, r[1] + 1, n > 1 ? String.valueOf(n) : null);
+        g.drawString(font, TRAY_LABEL, r[0] + 22, r[1] + 5, col("gui_shadow"), false);
+    }
+
+    private boolean clickTray(double x, double y) {
+        if (trayCount() <= 0 || trayPos() == null || !in(trayRect(), x, y, 0)) return false;
+        de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.TakeOutput(trayPos()));
+        return true;
     }
 
     /** Formcode des griechischen oder umschriebenen Wortes unter dem Zeiger (Leinwand-Pixel), sonst null. */

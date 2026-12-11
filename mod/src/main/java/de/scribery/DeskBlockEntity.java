@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Der Uebersetzungstisch: haelt den aufgelegten Bogen sowie Tinte, Papier und Holztaefelchen. */
-public class DeskBlockEntity extends SyncedBlockEntity {
+public class DeskBlockEntity extends TrayBlockEntity {
     private ItemStack sheet = ItemStack.EMPTY;
     /** Ein Manuskript (oder Ostrakon), direkt auf den Tisch gelegt: Uebersetzen aus dem griechischen Original, ohne Druck. */
     private ItemStack manuscript = ItemStack.EMPTY;

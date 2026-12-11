@@ -300,6 +300,12 @@ public class PressScreen extends StationScreen {
     }
 
     @Override
+    protected net.minecraft.core.BlockPos trayPos() {
+        if (bench.cabinetPos == null || minecraft == null || minecraft.level == null) return null;
+        return de.scribery.PressBlockEntity.find(minecraft.level, bench.cabinetPos);
+    }
+
+    @Override
     protected String morphAt(int cx, int cy) {
         if (bench.fragment == null || session.isComplete()) return null;
         var page = session.sheets().get(session.pageIndex());

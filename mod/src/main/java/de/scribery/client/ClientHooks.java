@@ -105,4 +105,9 @@ public final class ClientHooks {
 
         mc.setScreen(start == Stations.Kind.LECTERN ? new LecternScreen(bench) : new PressScreen(bench));
     }
+
+    /** Der Server hat ein uebersetztes Blatt abgelehnt. */
+    public static void deskRejected(BlockPos pos, String reason) {
+        if (Minecraft.getInstance().screen instanceof TileScreen screen && pos.equals(screen.deskPos())) screen.rejected(reason);
+    }
 }

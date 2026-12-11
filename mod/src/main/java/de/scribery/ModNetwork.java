@@ -80,6 +80,29 @@ public final class ModNetwork {
         }
     }
 
+    /** Die Ablage eines Tisches oder einer Presse leeren. */
+    public record TakeOutput(BlockPos pos) implements CustomPacketPayload {
+        public static final Type<TakeOutput> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "take_output"));
+        public static final StreamCodec<ByteBuf, TakeOutput> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, TakeOutput::pos, TakeOutput::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server an Client: das fertige Blatt wurde nicht angenommen. */
+    public record DeskRejected(BlockPos pos, String reason) implements CustomPacketPayload {
+        public static final Type<DeskRejected> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "desk_rejected"));
+        public static final StreamCodec<ByteBuf, DeskRejected> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, DeskRejected::pos, ByteBufCodecs.STRING_UTF8, DeskRejected::reason, DeskRejected::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** Stand des Uebersetzungstisches: Tinte, Taefelchen und, wenn fertig, die Uebersetzung (ein Wort pro Eintrag). */
     public record CommitDesk(BlockPos pos, int ink, int tablets, List<String> english, List<String> lines, int page) implements CustomPacketPayload {
         public static final Type<CommitDesk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "commit_desk"));
@@ -283,6 +306,8 @@ public final class ModNetwork {
         r.toServer(Refill.TYPE, Refill.CODEC, ModNetwork::refill);
         r.toServer(CommitDesk.TYPE, CommitDesk.CODEC, ModNetwork::commitDesk);
         r.toServer(SaveDesk.TYPE, SaveDesk.CODEC, ModNetwork::saveDesk);
+        r.toServer(TakeOutput.TYPE, TakeOutput.CODEC, ModNetwork::takeOutput);
+        r.toClient(DeskRejected.TYPE, DeskRejected.CODEC, p -> de.scribery.client.ClientHooks.deskRejected(p.pos(), p.reason()));
         r.toServer(CoopJoin.TYPE, CoopJoin.CODEC, (p, player) -> CoopRooms.join(player, p.pos(), p.join()));
         r.toServer(CoopStateIn.TYPE, CoopStateIn.CODEC, (p, player) -> {
             if (p.payload().length() <= MAX_STATE) CoopRooms.state(player, p.pos(), p.seq(), p.payload());
@@ -310,26 +335,60 @@ public final class ModNetwork {
     }
 
     private static void commitDesk(CommitDesk p, ServerPlayer player) {
-        if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
-        if (!(player.level().getBlockEntity(p.pos()) instanceof DeskBlockEntity be)) return;
+        boolean finished = !p.english().isEmpty();
+        if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR
+                || !(player.level().getBlockEntity(p.pos()) instanceof DeskBlockEntity be)) {
+            if (finished) reject(player, p.pos(), "The desk is out of reach");
+            return;
+        }
         SheetData sheet = be.sheetData();
         boolean direct = sheet == null && be.manuscriptIndex() >= 0;
+        if (finished) {
+            // Erst alles pruefen, dann verbrauchen: eine abgelehnte Arbeit kostet nichts
+            if (direct) {
+                // Aus dem Original uebersetzt: Der Bogen entsteht hier, mit den Zeilen, die der Server selbst ausrechnet.
+                sheet = new SheetData(be.manuscriptIndex(), p.page(), Translation.pageLines(be.manuscriptIndex(), p.page()), List.of());
+            }
+            if (sheet == null || !sheet.translatable()) {
+                reject(player, p.pos(), "There is no sheet on the desk anymore");
+                return;
+            }
+            if (!Translation.isCorrect(sheet, p.english())) {
+                reject(player, p.pos(), "The translation does not match the sheet");
+                return;
+            }
+            if (be.paper() <= 0) {
+                reject(player, p.pos(), "No paper on the desk");
+                return;
+            }
+        }
         if (!be.commit(p.ink(), p.tablets())) {
             com.mojang.logging.LogUtils.getLogger().warn("[scribery] Tisch {} lehnt Meldung von {} ab: Tinte {} Taefelchen {} (Tisch hat {} und {})",
                     p.pos(), player.getGameProfile().getName(), p.ink(), p.tablets(), be.ink(), be.tablets());
+            if (finished) reject(player, p.pos(), "The desk's ink or tablets changed, write again");
             return;
         }
-        if (p.english().isEmpty()) return;
-        if (direct) {
-            // Aus dem Original uebersetzt: Der Bogen entsteht hier, mit den Zeilen, die der Server selbst ausrechnet.
-            sheet = new SheetData(be.manuscriptIndex(), p.page(), Translation.pageLines(be.manuscriptIndex(), p.page()), List.of());
-        }
-        if (sheet == null || !sheet.translatable()) return;
-        if (!Translation.isCorrect(sheet, p.english()) || !be.usePaper()) return;
+        if (!finished) return;
+        be.usePaper();
         if (!direct) be.setSheet(net.minecraft.world.item.ItemStack.EMPTY);
-        var out = SheetItem.of(ModItems.TRANSLATED_SHEET.get(), new SheetData(sheet.fragment(), sheet.page(), sheet.lines(), p.english()));
-        if (!player.getInventory().add(out)) player.drop(out, false);
+        be.putInTray(SheetItem.of(ModItems.TRANSLATED_SHEET.get(),
+                new SheetData(sheet.fragment(), sheet.page(), sheet.lines(), p.english())));
         player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
+    }
+
+    /** Sagt dem Spieler, warum sein Blatt nicht entstanden ist; der Tisch-Bildschirm nimmt das Schreiben zurueck. */
+    private static void reject(ServerPlayer player, BlockPos pos, String reason) {
+        com.mojang.logging.LogUtils.getLogger().warn("[scribery] Tisch {}: Blatt von {} abgelehnt: {}",
+                pos, player.getGameProfile().getName(), reason);
+        player.displayClientMessage(net.minecraft.network.chat.Component.literal(reason), false);
+        Platform.get().sendToPlayer(player, new DeskRejected(pos, reason));
+    }
+
+    private static void takeOutput(TakeOutput p, ServerPlayer player) {
+        if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
+        if (player.level().getBlockEntity(p.pos()) instanceof TrayBlockEntity be && be.giveTray(player)) {
+            player.level().playSound(null, p.pos(), SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.6f, 1.2f);
+        }
     }
 
     /** Der Server gibt nur heraus, was wirklich eingelagert ist, und nimmt es dabei aus der Liste (kein Verdoppeln). */
@@ -411,7 +470,10 @@ public final class ModNetwork {
                 continue;
             }
             var stack = SheetItem.of(ModItems.PRINTED_SHEET.get(), printed);
-            if (!player.getInventory().add(stack)) player.drop(stack, false);
+            // Der Bogen bleibt auf der Presse liegen, bis ihn jemand nimmt
+            var pressPos = PressBlockEntity.find(player.level(), p.pos());
+            if (pressPos != null && player.level().getBlockEntity(pressPos) instanceof PressBlockEntity press) press.putInTray(stack);
+            else if (!player.getInventory().add(stack)) player.drop(stack, false);
         }
     }
 }

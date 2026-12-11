@@ -53,6 +53,7 @@ public class TileScreen extends StationScreen {
     private int[] writeTileIds = new int[0];
     private WriteResult writeResult;
     private int finishDelay;
+    private String beforeWrite;
     /** Die Animation laeuft, weil dieser Spieler geschrieben hat (er schliesst das Blatt ab); sonst spielt sie nur nach, was ein anderer tat. */
     private boolean writeOwner = true;
 
@@ -96,6 +97,8 @@ public class TileScreen extends StationScreen {
         if (session.pageDone() && !session.isComplete()) {
             writeOwner = true;
             finishDelay = FINISH_TICKS;
+            // Liegt der Bogen noch auf dem Tisch, ist er nie angekommen (Stand von frueher): jetzt melden
+            if (!bench.direct) report();
         }
     }
 
@@ -176,25 +179,9 @@ public class TileScreen extends StationScreen {
                 }
             }
         } else if (finishDelay > 0 && --finishDelay == 0) {
-            java.util.List<String> english = new java.util.ArrayList<>();
-            java.util.List<String> lines = new java.util.ArrayList<>();
-            int page = session.pageIndex();
-            if (bench.deskPos != null) {
-                StringBuilder line = new StringBuilder();
-                for (int i = 0; i < session.slotCount(); i++) {
-                    english.add(session.written(i));
-                    String w = session.word(i).latin();
-                    if (line.length() > 0 && line.length() + 1 + w.length() > 60) {
-                        lines.add(line.toString());
-                        line.setLength(0);
-                    }
-                    if (line.length() > 0) line.append(' ');
-                    line.append(w);
-                }
-                if (line.length() > 0) lines.add(line.toString());
-            }
             session.finishPage();
-            if (bench.deskPos != null) commit(english, bench.direct ? lines : java.util.List.of(), page);
+            // Gemeldet wurde schon beim Schreiben; hier nur noch den neuen Stand merken
+            if (bench.deskPos != null) commit(java.util.List.of(), java.util.List.of(), 0);
             sound(SoundEvents.BOOK_PAGE_TURN, 1f, 0.6f);
         }
     }
@@ -229,6 +216,44 @@ public class TileScreen extends StationScreen {
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    /** Das fertige Blatt an den Server: er legt es in die Ablage des Tisches. */
+    private void report() {
+        java.util.List<String> english = new java.util.ArrayList<>();
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        StringBuilder line = new StringBuilder();
+        for (int i = 0; i < session.slotCount(); i++) {
+            english.add(session.written(i));
+            String w = session.word(i).latin();
+            if (line.length() > 0 && line.length() + 1 + w.length() > 60) {
+                lines.add(line.toString());
+                line.setLength(0);
+            }
+            if (line.length() > 0) line.append(' ');
+            line.append(w);
+        }
+        if (line.length() > 0) lines.add(line.toString());
+        commit(english, bench.direct ? lines : java.util.List.of(), session.pageIndex());
+    }
+
+    net.minecraft.core.BlockPos deskPos() {
+        return bench.deskPos;
+    }
+
+    /** Der Server hat das Blatt nicht angenommen: zurueck auf den Stand vor dem Schreiben. */
+    void rejected(String reason) {
+        writeTick = -1;
+        finishDelay = 0;
+        if (beforeWrite != null) coopRestore(beforeWrite);
+        beforeWrite = null;
+        if (minecraft != null && minecraft.level != null
+                && minecraft.level.getBlockEntity(bench.deskPos) instanceof de.scribery.DeskBlockEntity be) {
+            session.setInk(be.ink());
+            session.setTablets(be.tablets());
+        }
+        commit(java.util.List.of(), java.util.List.of(), 0);
+        flash(reason);
     }
 
     /** Meldet dem Server Tinte und Taefelchen, bei fertiger Uebersetzung auch den Text. Ohne Tisch (Debug) passiert nichts. */
@@ -371,7 +396,13 @@ public class TileScreen extends StationScreen {
 
     @Override
     public void removed() {
-        if (bench.deskPos != null && !session.isComplete()) commit(java.util.List.of(), java.util.List.of(), 0);
+        if (bench.deskPos != null && !session.isComplete()) {
+            // Das Blatt ist schon gemeldet: den Stand danach merken. Wer nur zugesehen hat, meldet nichts.
+            if (!session.pageDone() || writeOwner) {
+                if (session.pageDone()) session.finishPage();
+                commit(java.util.List.of(), java.util.List.of(), 0);
+            }
+        }
         super.removed();
     }
 
@@ -577,6 +608,7 @@ public class TileScreen extends StationScreen {
             faces[i] = t == null ? session.typed(i) : t.face();
             ids[i] = t == null ? -1 : t.id();
         }
+        String before = coopSnapshot();   // fuer den Fall, dass der Server das Blatt nicht annimmt
         WriteResult r = session.write();
         if (r.refusal() != null) {
             flash(refusalText(r.refusal()));
@@ -590,6 +622,10 @@ public class TileScreen extends StationScreen {
         writeOrder = order;
         writeTick = 0;
         writeOwner = true;
+        if (r.allCorrect() && bench.deskPos != null) {
+            beforeWrite = before;
+            report();   // sofort, nicht erst nach der Animation: Schliessen verliert so nichts
+        }
         coopEmit("W" + PART + csv(order) + PART + bits(r.attempted()) + PART + bits(r.wrong()) + PART + (r.allCorrect() ? 1 : 0)
                 + PART + csv(java.util.Arrays.stream(ids).boxed().toList()) + PART + String.join(String.valueOf(ITEM),
                         java.util.Arrays.stream(faces).map(f -> f == null ? "" : f).toList()));
@@ -705,6 +741,11 @@ public class TileScreen extends StationScreen {
     }
 
     /** Form des Wortes unter dem Zeiger: auf dem Manuskript, auf dem Druck oder ueber einem Feld des Blattes. */
+    @Override
+    protected net.minecraft.core.BlockPos trayPos() {
+        return bench.deskPos;
+    }
+
     @Override
     protected String morphAt(int cx, int cy) {
         if (session.isComplete()) return null;

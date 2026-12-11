@@ -79,8 +79,14 @@ public class DeskBlock extends FacingBlock implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof DeskBlockEntity be)) return InteractionResult.PASS;
+        // Nur noch fertige Blaetter auf dem Tisch: ein Klick nimmt sie
+        if (!player.isShiftKeyDown() && be.sheet().isEmpty() && be.manuscript().isEmpty() && !be.tray().isEmpty()) {
+            if (!level.isClientSide) be.giveTray(player);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide) {
+                be.giveTray(player);
                 if (!be.sheet().isEmpty()) {
                     ItemStack back = be.sheet();
                     be.setSheet(ItemStack.EMPTY);
@@ -112,6 +118,7 @@ public class DeskBlock extends FacingBlock implements EntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && !level.isClientSide && level.getBlockEntity(pos) instanceof DeskBlockEntity be) {
             double x = pos.getX() + .5, y = pos.getY() + .5, z = pos.getZ() + .5;
+            be.dropTray(level, pos);
             Containers.dropItemStack(level, x, y, z, be.sheet());
             Containers.dropItemStack(level, x, y, z, be.manuscript());
             drop(level, x, y, z, ModItems.DILUTED_INK.get(), be.ink() / Ink.PER_DILUTED);
