@@ -38,6 +38,7 @@ public class PressScreen extends StationScreen {
     private RollerSound rollerSound;
 
     private int crankAnim, leverAnim, finishDelay;
+    private int remoteRollerX = Integer.MIN_VALUE;
     private PullResult proof;
     /** Hebel und Kurbel laufen, weil dieser Spieler sie bedient hat (er schliesst den Bogen ab); sonst spielen sie nur nach. */
     private boolean animOwner = true;
@@ -105,6 +106,7 @@ public class PressScreen extends StationScreen {
 
     @Override
     protected void stationTick() {
+        hearRemoteRollers();
         // Der Schrank kann sich von aussen aendern (Auffuellen, Entnehmen): Differenz in die Presse uebernehmen.
         if (bench.cabinetPos != null && minecraft != null && minecraft.level != null
                 && minecraft.level.getBlockEntity(bench.cabinetPos) instanceof de.scribery.CabinetBlockEntity be) {
@@ -405,13 +407,54 @@ public class PressScreen extends StationScreen {
 
     @Override
     protected void drawRemoteHold(GuiGraphics g, String hold, int x, int y, int color) {
-        String text = hold.startsWith("sort:") ? hold.substring(5) : hold.equals("roller") ? "ink roller" : hold.equals("paper") ? "paper" : "";
-        if (text.isEmpty()) return;
-        int w = font.width(text) + 6;
-        fill(g, x - w / 2, y - 6, w, 12, col("wood_4"));
-        fill(g, x - w / 2, y - 6, w, 1, color);
-        fill(g, x - w / 2, y + 5, w, 1, color);
-        g.drawString(font, text, x - w / 2 + 3, y - 4, col("ink_0"), false);
+        // Man sieht dasselbe Ding wie beim eigenen Zeiger; ein Rahmen in der Farbe des Spielers sagt, wem es gehoert
+        if (hold.equals("roller")) {
+            fill(g, x - 5, y - ROLLER_REACH - 1, 10, 2 * ROLLER_REACH + 2, color);
+            drawRoller(g, x, y);
+        } else if (hold.startsWith("sort:") && hold.length() > 5) {
+            fill(g, x - ui.sortW / 2 - 1, y - ui.sortH / 2 - 1, ui.sortW + 2, ui.sortH + 2, color);
+            drawSort(g, x - ui.sortW / 2, y - ui.sortH / 2, hold.charAt(5), 0, false);
+        } else if (hold.equals("paper")) {
+            fill(g, x - 21, y - 5, 42, 10, color);
+            drawLoosePaper(g, x, y);
+        }
+    }
+
+    /** Die Walze in der Hand, stehend mit dem Griff nach unten. Die Streifen wandern beim Fahren: so sieht man sie rollen. */
+    private void drawRoller(GuiGraphics g, int x, int y) {
+        fill(g, x - 4, y - ROLLER_REACH, 8, 2 * ROLLER_REACH, col("ink_1"));
+        int turn = Math.floorMod(x, 8);
+        fill(g, x - 4 + turn, y - ROLLER_REACH, 2 - turn / 7, 2 * ROLLER_REACH, col("lead_2"));
+        fill(g, x - 4 + (turn + 4) % 8, y - ROLLER_REACH, 1, 2 * ROLLER_REACH, col("ink_0"));
+        fill(g, x - 1, y + ROLLER_REACH, 2, 4, col("lead_3"));
+        fill(g, x - 2, y + ROLLER_REACH + 4, 4, 10, col("wood_4"));
+    }
+
+    private void drawLoosePaper(GuiGraphics g, int x, int y) {
+        fill(g, x - 20, y - 4, 40, 8, col("parchment_3"));
+        fill(g, x - 20, y + 3, 40, 1, col("parchment_0"));
+    }
+
+    /** Rollt die Walze eines anderen ueber die Setzform, hoert man es auch hier. */
+    private void hearRemoteRollers() {
+        var rollers = remoteHolding("roller");
+        if (rollers.isEmpty()) {
+            remoteRollerX = Integer.MIN_VALUE;
+            return;
+        }
+        int x = rollers.get(0)[0];
+        if (remoteRollerX != Integer.MIN_VALUE && x != remoteRollerX && in(ui.rect("forme"), x, rollers.get(0)[1], 8)) {
+            keepRollingSound();
+        }
+        remoteRollerX = x;
+    }
+
+    private void keepRollingSound() {
+        if (rollerSound == null || rollerSound.isStopped()) {
+            rollerSound = new RollerSound();
+            if (minecraft != null) minecraft.getSoundManager().play(rollerSound);
+        }
+        rollerSound.keepRolling();
     }
 
     @Override
@@ -471,11 +514,7 @@ public class PressScreen extends StationScreen {
             }
             // Rollgeraeusch, solange sich die Walze ueber der Setzform bewegt
             if (x != lastRollerX && in(ui.rect("forme"), x, y, 8)) {
-                if (rollerSound == null || rollerSound.isStopped()) {
-                    rollerSound = new RollerSound();
-                    if (minecraft != null) minecraft.getSoundManager().play(rollerSound);
-                }
-                rollerSound.keepRolling();
+                keepRollingSound();
             }
         }
         lastRollerX = x;
@@ -665,7 +704,7 @@ public class PressScreen extends StationScreen {
         int ink = session.ink();
         String level = ink >= 6 ? "barrel_full" : ink >= 3 ? "barrel_two_thirds" : ink >= 1 ? "barrel_one_third" : "barrel_empty";
         fill(g, b[0] + 4, b[1] + 12, b[2] - 8, b[3] - 24, col(level));
-        if (hand != Hand.ROLLER) {
+        if (hand != Hand.ROLLER && remoteHolding("roller").isEmpty()) {   // nimmt sie ein anderer, ist die Ablage leer
             int[] r = ui.rect("roller_rest");
             fill(g, r[0], r[1] + 2, r[2] - 8, r[3] - 4, col("lead_3"));
             fill(g, r[0], r[1] + r[3] - 3, r[2] - 8, 1, col("lead_1"));
@@ -725,17 +764,8 @@ public class PressScreen extends StationScreen {
     protected void drawHand(GuiGraphics g) {
         switch (hand) {
             case SORT -> drawSort(g, mouseCX - ui.sortW / 2, mouseCY - ui.sortH / 2, handSort, 0, false);
-            case ROLLER -> {
-                // am Cursor groesser gezeichnet: Walze stehend, Griff nach unten
-                fill(g, mouseCX - 4, mouseCY - ROLLER_REACH, 8, 2 * ROLLER_REACH, col("ink_1"));
-                fill(g, mouseCX - 4, mouseCY - ROLLER_REACH, 2, 2 * ROLLER_REACH, col("lead_2"));
-                fill(g, mouseCX - 1, mouseCY + ROLLER_REACH, 2, 4, col("lead_3"));
-                fill(g, mouseCX - 2, mouseCY + ROLLER_REACH + 4, 4, 10, col("wood_4"));
-            }
-            case PAPER -> {
-                fill(g, mouseCX - 20, mouseCY - 4, 40, 8, col("parchment_3"));
-                fill(g, mouseCX - 20, mouseCY + 3, 40, 1, col("parchment_0"));
-            }
+            case ROLLER -> drawRoller(g, mouseCX, mouseCY);
+            case PAPER -> drawLoosePaper(g, mouseCX, mouseCY);
             case NONE -> { }
         }
     }

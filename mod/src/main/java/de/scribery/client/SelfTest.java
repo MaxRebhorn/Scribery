@@ -259,7 +259,24 @@ final class SelfTest {
         then(20, () -> mc.stop());
     }
 
+    /** Presse mit den Haenden zweier erfundener Mitspieler. */
+    private static void coopPreview(Minecraft mc) {
+        then(0, () -> {
+            var press = new PressScreen(new Workbench(0));
+            mc.setScreen(press);
+            int[] f = UiLayout.get().rect("forme");
+            press.debugRemote("Alex", f[0] + f[2] / 3, f[1] + f[3] / 2, "roller");
+            press.debugRemote("Sam", f[0] + f[2] * 3 / 4, f[1] + f[3] + 30, "sort:E");
+        });
+        shot(mc, "coop-hands");
+        then(20, () -> mc.stop());
+    }
+
     private static void script(Minecraft mc) {
+        if (new java.io.File(mc.gameDirectory, "coop.flag").exists()) {   // nur die Haende der Mitspieler
+            coopPreview(mc);
+            return;
+        }
         if (new java.io.File(mc.gameDirectory, "ask.flag").exists()) {   // nur das Fragefenster
             askWindow(mc);
             return;

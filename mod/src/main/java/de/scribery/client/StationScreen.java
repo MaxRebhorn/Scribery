@@ -109,6 +109,23 @@ public abstract class StationScreen extends Screen {
         debugMouseY = y;
     }
 
+    /** Wo die anderen gerade das halten, was {@code hold} nennt (Leinwand-Pixel, wie gezeichnet). */
+    protected java.util.List<int[]> remoteHolding(String hold) {
+        var out = new java.util.ArrayList<int[]>();
+        for (var e : remotes.entrySet()) {
+            if (!e.getKey().equals(coopMe) && coopRoster.containsKey(e.getKey()) && e.getValue().hold().equals(hold)) {
+                out.add(new int[] { e.getValue().x(), e.getValue().y() });
+            }
+        }
+        return out;
+    }
+
+    /** Nur fuer den Selbsttest: ein erfundener Mitspieler. */
+    void debugRemote(String name, int x, int y, String hold) {
+        coopRoster.put(name, name);
+        remotes.put(name, new RemoteCursor(x, y, hold, null));
+    }
+
     /** Nur fuer Tests: wie viele Spieler sitzen am Tisch. */
     public int debugRosterSize() { return coopRoster.size(); }
 
