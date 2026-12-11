@@ -53,6 +53,10 @@ public class TileScreen extends StationScreen {
     private int[] writeTileIds = new int[0];
     private WriteResult writeResult;
     private int finishDelay;
+    /** Verbrauch, der dem Server noch nicht gemeldet ist. */
+    private int pendingInk, pendingTablets;
+    /** Ticks, in denen die Vorraete noch nicht vom Block uebernommen werden: die Meldung ist noch unterwegs. */
+    private int syncWait;
     private String beforeWrite;
     /** Die Animation laeuft, weil dieser Spieler geschrieben hat (er schliesst das Blatt ab); sonst spielt sie nur nach, was ein anderer tat. */
     private boolean writeOwner = true;
@@ -93,6 +97,7 @@ public class TileScreen extends StationScreen {
         if (!coopRestore(bench.deskProgress)) return;
         session.setInk(bench.deskInk);
         session.setTablets(bench.deskTablets);
+        syncWait = 0;
         // Geschlossen, waehrend die Feder schon ein richtiges Blatt schrieb: jetzt abschliessen.
         if (session.pageDone() && !session.isComplete()) {
             writeOwner = true;
@@ -163,6 +168,9 @@ public class TileScreen extends StationScreen {
 
     @Override
     protected void stationTick() {
+        // Tinte und Taefelchen gehoeren dem Tisch: Was jemand einlegt oder verbraucht, steht sofort auch hier
+        if (syncWait > 0) syncWait--;
+        else if (writeTick < 0 && finishDelay == 0) takeSuppliesFromDesk();
         if (penTicks > 0 && --penTicks == 0) penSlot = -1;
         if (writeTick >= 0) {
             writeTick++;
@@ -218,6 +226,13 @@ public class TileScreen extends StationScreen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
+    private void takeSuppliesFromDesk() {
+        if (bench.deskPos == null || minecraft == null || minecraft.level == null
+                || !(minecraft.level.getBlockEntity(bench.deskPos) instanceof de.scribery.DeskBlockEntity be)) return;
+        if (session.ink() != be.ink()) session.setInk(be.ink());
+        if (session.tablets() != be.tablets()) session.setTablets(be.tablets());
+    }
+
     /** Das fertige Blatt an den Server: er legt es in die Ablage des Tisches. */
     private void report() {
         java.util.List<String> english = new java.util.ArrayList<>();
@@ -247,11 +262,9 @@ public class TileScreen extends StationScreen {
         finishDelay = 0;
         if (beforeWrite != null) coopRestore(beforeWrite);
         beforeWrite = null;
-        if (minecraft != null && minecraft.level != null
-                && minecraft.level.getBlockEntity(bench.deskPos) instanceof de.scribery.DeskBlockEntity be) {
-            session.setInk(be.ink());
-            session.setTablets(be.tablets());
-        }
+        pendingInk = pendingTablets = 0;
+        syncWait = 0;
+        takeSuppliesFromDesk();
         commit(java.util.List.of(), java.util.List.of(), 0);
         flash(reason);
     }
@@ -260,7 +273,9 @@ public class TileScreen extends StationScreen {
     private void commit(java.util.List<String> english, java.util.List<String> lines, int page) {
         if (bench.deskPos == null) return;
         de.scribery.ModNetwork.sendToServer(
-                new de.scribery.ModNetwork.CommitDesk(bench.deskPos, session.ink(), session.tablets(), english, lines, page));
+                new de.scribery.ModNetwork.CommitDesk(bench.deskPos, pendingInk, pendingTablets, english, lines, page));
+        if (pendingInk > 0 || pendingTablets > 0) syncWait = 20;
+        pendingInk = pendingTablets = 0;
         de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.SaveDesk(bench.deskPos,
                 session.isComplete() ? "" : coopSnapshot()));
         bench.deskInk = session.ink();
@@ -298,6 +313,7 @@ public class TileScreen extends StationScreen {
             session.setInk(Math.max(ink, session.ink()));
             session.setTablets(Math.max(tablets, session.tablets()));
         }
+        takeSuppliesFromDesk();   // Tinte und Taefelchen im Stand des anderen sind nur Momentaufnahmen
         loadedPage = -1;
         syncPage();
         String[] h = p[1].split(String.valueOf(ITEM), -1);
@@ -608,7 +624,8 @@ public class TileScreen extends StationScreen {
             faces[i] = t == null ? session.typed(i) : t.face();
             ids[i] = t == null ? -1 : t.id();
         }
-        String before = coopSnapshot();   // fuer den Fall, dass der Server das Blatt nicht annimmt
+        String before = coopSnapshot();   // fuer den Fall, dass der Server das Schreiben nicht annimmt
+        int ink0 = session.ink(), tablets0 = session.tablets();
         WriteResult r = session.write();
         if (r.refusal() != null) {
             flash(refusalText(r.refusal()));
@@ -622,9 +639,13 @@ public class TileScreen extends StationScreen {
         writeOrder = order;
         writeTick = 0;
         writeOwner = true;
-        if (r.allCorrect() && bench.deskPos != null) {
+        if (bench.deskPos != null) {
+            // Sofort melden, nicht erst nach der Animation: Schliessen verliert so nichts
             beforeWrite = before;
-            report();   // sofort, nicht erst nach der Animation: Schliessen verliert so nichts
+            pendingInk += ink0 - session.ink();
+            pendingTablets += tablets0 - session.tablets();
+            if (r.allCorrect()) report();
+            else commit(java.util.List.of(), java.util.List.of(), 0);
         }
         coopEmit("W" + PART + csv(order) + PART + bits(r.attempted()) + PART + bits(r.wrong()) + PART + (r.allCorrect() ? 1 : 0)
                 + PART + csv(java.util.Arrays.stream(ids).boxed().toList()) + PART + String.join(String.valueOf(ITEM),

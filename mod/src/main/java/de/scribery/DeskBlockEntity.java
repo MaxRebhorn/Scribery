@@ -47,11 +47,15 @@ public class DeskBlockEntity extends TrayBlockEntity {
     public void addPaper(int n) { paper += n; changed(); }
     public void addTablets(int n) { tablets += n; changed(); }
 
-    /** Uebernimmt Tinte und Taefelchen nach der Arbeit, aber nie mehr, als da waren. */
-    public boolean commit(int newInk, int newTablets) {
-        if (newInk < 0 || newInk > ink || newTablets < 0 || newTablets > tablets) return false;
-        ink = newInk;
-        tablets = newTablets;
+    /**
+     * Zieht ab, was beim Schreiben verbraucht wurde. Der Client meldet nur den Verbrauch, nie seinen Bestand: So gehen
+     * Nachfuellungen (auch die eines Mitspielers) waehrend der Arbeit nicht verloren.
+     */
+    public boolean spend(int inkUsed, int tabletsUsed) {
+        if (inkUsed < 0 || inkUsed > ink || tabletsUsed < 0 || tabletsUsed > tablets) return false;
+        if (inkUsed == 0 && tabletsUsed == 0) return true;
+        ink -= inkUsed;
+        tablets -= tabletsUsed;
         changed();
         return true;
     }

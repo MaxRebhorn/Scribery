@@ -104,12 +104,12 @@ public final class ModNetwork {
     }
 
     /** Stand des Uebersetzungstisches: Tinte, Taefelchen und, wenn fertig, die Uebersetzung (ein Wort pro Eintrag). */
-    public record CommitDesk(BlockPos pos, int ink, int tablets, List<String> english, List<String> lines, int page) implements CustomPacketPayload {
-        public static final Type<CommitDesk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "commit_desk"));
+    public record CommitDesk(BlockPos pos, int inkUsed, int tabletsUsed, List<String> english, List<String> lines, int page) implements CustomPacketPayload {
+        public static final Type<CommitDesk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "spend_desk"));
         public static final StreamCodec<ByteBuf, CommitDesk> CODEC = StreamCodec.composite(
                 BlockPos.STREAM_CODEC, CommitDesk::pos,
-                ByteBufCodecs.VAR_INT, CommitDesk::ink,
-                ByteBufCodecs.VAR_INT, CommitDesk::tablets,
+                ByteBufCodecs.VAR_INT, CommitDesk::inkUsed,
+                ByteBufCodecs.VAR_INT, CommitDesk::tabletsUsed,
                 ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(64)), CommitDesk::english,
                 ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(64)), CommitDesk::lines,
                 ByteBufCodecs.VAR_INT, CommitDesk::page,
@@ -362,10 +362,10 @@ public final class ModNetwork {
                 return;
             }
         }
-        if (!be.commit(p.ink(), p.tablets())) {
-            com.mojang.logging.LogUtils.getLogger().warn("[scribery] Tisch {} lehnt Meldung von {} ab: Tinte {} Taefelchen {} (Tisch hat {} und {})",
-                    p.pos(), player.getGameProfile().getName(), p.ink(), p.tablets(), be.ink(), be.tablets());
-            if (finished) reject(player, p.pos(), "The desk's ink or tablets changed, write again");
+        if (!be.spend(p.inkUsed(), p.tabletsUsed())) {
+            com.mojang.logging.LogUtils.getLogger().warn("[scribery] Tisch {} lehnt Meldung von {} ab: verbraucht Tinte {} Taefelchen {} (Tisch hat {} und {})",
+                    p.pos(), player.getGameProfile().getName(), p.inkUsed(), p.tabletsUsed(), be.ink(), be.tablets());
+            reject(player, p.pos(), "Not enough ink or word tablets on the desk");
             return;
         }
         if (!finished) return;

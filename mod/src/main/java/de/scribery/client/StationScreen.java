@@ -221,7 +221,8 @@ public abstract class StationScreen extends Screen {
                 coopSentX = mouseCX;
                 coopSentY = mouseCY;
                 coopSentHold = hold;
-                de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CoopCursorIn(pos, mouseCX, mouseCY, hold));
+                de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.CoopCursorIn(pos,
+                        Math.max(-16, Math.min(ui.canvasW + 16, mouseCX)), Math.max(-16, Math.min(ui.canvasH + 16, mouseCY)), hold));
             }
         }
     }
@@ -258,6 +259,9 @@ public abstract class StationScreen extends Screen {
     }
 
     void coopCursor(String sender, int x, int y, String hold) {
+        // Ein Zeiger ausserhalb der Leinwand (z. B. nach Alt-Tab) wird an den Rand gelegt
+        x = Math.max(-16, Math.min(ui.canvasW + 16, x));
+        y = Math.max(-16, Math.min(ui.canvasH + 16, y));
         if (!sender.equals(coopMe)) remotes.put(sender, new RemoteCursor(x, y, hold, remotes.get(sender)));
     }
 
