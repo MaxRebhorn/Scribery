@@ -4,6 +4,10 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Random;
+import java.util.Set;
+import java.util.function.Predicate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,7 +16,13 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import de.scribery.core.FindLuck;
+import de.scribery.core.StoryOrder;
+
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 /**
  * Die Fundart-Pools: Welcher Fundblock (Sand, Schlamm, Asche, Eis, Scherbenhaufen) liefert welche Manuskripte.
@@ -37,6 +47,7 @@ public final class FindPools {
     private static List<String> allIds;
     private static Map<String, String> findOfId;
     private static Map<String, Integer> tiers;
+    private static List<List<String>> stories;
 
     private FindPools() {}
 
@@ -94,6 +105,36 @@ public final class FindPools {
     public static String pick(String find, RandomSource random) {
         List<String> ids = drawPool(find, random);
         return ids.isEmpty() ? null : ids.get(random.nextInt(ids.size()));
+    }
+
+    /**
+     * Das Manuskript fuer den Fund eines Spielers. Mit der Regel scriberyStoryOrder meist das naechste Stueck der laufenden
+     * Geschichte; sonst aus dem Pool der Fundart, bevorzugt eines, das noch fehlt (FindLuck). {@code player} darf null sein.
+     */
+    public static String pickFor(ServerPlayer player, Level level, String find, RandomSource random) {
+        if (player == null) return pick(find, random);
+        ArchiveData archive = ArchiveService.data(player);
+        // Was der Spieler schon im Inventar traegt, zaehlt wie eingetragen: sonst kaeme dasselbe Stueck gleich wieder.
+        Set<String> carried = new HashSet<>();
+        for (ItemStack s : player.getInventory().items) {
+            if (s.getItem() instanceof ManuscriptFragmentItem) carried.add(s.get(ModComponents.MANUSCRIPT.get()));
+        }
+        Predicate<String> owned = id -> archive.get(id).found() || carried.contains(id);
+        Random pick = new Random(random.nextLong());
+        if (level.getGameRules().getBoolean(ModRules.STORY_ORDER) && pick.nextDouble() < StoryOrder.STORY_CHANCE) {
+            String next = StoryOrder.pick(stories(), owned, pick);
+            if (next != null) return next;
+        }
+        return FindLuck.pick(drawPool(find, random), owned, FindLuck.MISSING_CHANCE, pick);
+    }
+
+    private static synchronized List<List<String>> stories() {
+        if (stories == null) {
+            var fragments = Manuscripts.load();
+            stories = StoryOrder.group(fragments.stream().map(Manuscripts.Fragment::id).toList(),
+                    fragments.stream().map(Manuscripts.Fragment::ref).toList());
+        }
+        return stories;
     }
 
     /** Fundart, in der dieses Manuskript liegt ("sand", "mud", ...), oder null bei unbekannter ID. */

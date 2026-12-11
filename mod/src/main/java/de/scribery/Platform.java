@@ -29,6 +29,9 @@ public interface Platform {
 
     <T> PlayerData<T> playerData(String name, Supplier<T> initial, Codec<T> codec);
 
+    /** Eine Spielregel (/gamerule) anmelden, die wahr oder falsch ist. */
+    net.minecraft.world.level.GameRules.Key<net.minecraft.world.level.GameRules.BooleanValue> booleanRule(String name, boolean initial);
+
     /** Vom Client zum Server schicken (nur auf dem Client aufrufen). */
     void sendToServer(CustomPacketPayload payload);
 

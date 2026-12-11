@@ -30,6 +30,13 @@ final class NeoPlatform implements Platform {
     static final List<Pair<ResourceLocation, AttachmentType<?>>> ATTACHMENTS = new ArrayList<>();
 
     @Override
+    public net.minecraft.world.level.GameRules.Key<net.minecraft.world.level.GameRules.BooleanValue> booleanRule(String name,
+            boolean initial) {
+        return net.minecraft.world.level.GameRules.register(name, net.minecraft.world.level.GameRules.Category.PLAYER,
+                net.minecraft.world.level.GameRules.BooleanValue.create(initial));
+    }
+
+    @Override
     public <T> PlayerData<T> playerData(String name, Supplier<T> initial, Codec<T> codec) {
         AttachmentType<T> type = AttachmentType.builder(initial).serialize(codec).copyOnDeath().build();
         ATTACHMENTS.add(Pair.of(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, name), type));

@@ -6,10 +6,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 /**
@@ -36,7 +38,8 @@ public class RandomManuscriptFunction extends LootItemConditionalFunction {
 
     @Override
     protected ItemStack run(ItemStack stack, LootContext context) {
-        String id = FindPools.pick(find, context.getRandom());
+        var finder = context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof ServerPlayer p ? p : null;
+        String id = FindPools.pickFor(finder, context.getLevel(), find, context.getRandom());
         if (id == null) return stack;
         return ManuscriptFragmentItem.of(id, FindPools.variantFor(find, context.getRandom()));
     }

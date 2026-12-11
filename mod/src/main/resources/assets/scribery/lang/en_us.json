@@ -84,6 +84,8 @@
   "tooltip.scribery.ostrakon_blank": "A blank shard. Nothing scribbled on it yet.",
   "tooltip.scribery.ostrakon_hint": "Translate it: put it on a lectern. Sneak + right-click: the answer",
   "tooltip.scribery.ostrakon_solution": "Translation:",
+  "gamerule.scriberyStoryOrder": "Scribery: find manuscripts in story order",
+  "gamerule.scriberyStoryOrder.description": "Finds mostly come from the first unfinished story of John, starting with \"In the beginning\"",
   "tooltip.scribery.find_pouch": "Right-click to open",
   "item.scribery.find_pouch_sand": "Sand Find Pouch",
   "item.scribery.find_pouch_mud": "Mud Find Pouch",

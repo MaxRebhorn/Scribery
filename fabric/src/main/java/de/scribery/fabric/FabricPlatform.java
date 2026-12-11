@@ -28,6 +28,13 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 /** Fabric-Umsetzung der Plattform-Schnittstelle. */
 final class FabricPlatform implements Platform {
     @Override
+    public net.minecraft.world.level.GameRules.Key<net.minecraft.world.level.GameRules.BooleanValue> booleanRule(String name,
+            boolean initial) {
+        return net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register(name, net.minecraft.world.level.GameRules.Category.PLAYER,
+                net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createBooleanRule(initial));
+    }
+
+    @Override
     public <T> PlayerData<T> playerData(String name, Supplier<T> initial, Codec<T> codec) {
         AttachmentType<T> type = AttachmentRegistry.create(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, name),
                 b -> b.persistent(codec).copyOnDeath().initializer(initial));

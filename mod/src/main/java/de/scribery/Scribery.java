@@ -14,6 +14,7 @@ public final class Scribery {
         ModBlocks.init();
         ModBlockEntities.init();
         ModAttachments.init();
+        ModRules.init();
         ModComponents.init();
         ModItems.init();
         ModLoot.init();
