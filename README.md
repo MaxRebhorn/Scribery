@@ -31,7 +31,7 @@ You learn the letters, the words and the endings by doing the same small steps a
 
 ## Translate together
 
-Several players can work at the same Translator's Desk or Printing Press. You see each other's cursor and name, and every word appears on all screens.
+Work on the same document at once, at the Translator's Desk or the Printing Press. You see each other's cursor and every change as it happens, so you can help each other with a hard word, or split the job: one sets the letters while the other inks and pulls the lever.
 
 <p align="center">
   <img src="docs/images/translate-together.png" alt="Two players translating a sheet together at the translator's desk" width="80%">
