@@ -33,7 +33,7 @@ You learn the letters, the words and the endings by doing the same small steps a
 
 ![Form Finder Potion: water bottle and papyrus scrap in the brewing stand](docs/images/form-finder-recipe.png)
 
-Brew a water bottle with a papyrus scrap. For three minutes, hovering a Greek word at the lectern, press or Translator's Desk
+*In the 1.1.0-beta.51 pre-release.* Brew a water bottle with a papyrus scrap. For three minutes, hovering a Greek word at the lectern, press or Translator's Desk
 shows its grammatical form, for example *Verb, Imperfect, Active, 3rd person singular*. It does not tell you what the word
 means: that part is still yours to work out. Working together, one drinker is enough for everyone at the same station.
 
