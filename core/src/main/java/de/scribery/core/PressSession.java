@@ -527,13 +527,19 @@ public final class PressSession {
             List<String> sheets = Snap.unlist(f[7]);
             for (String sh : sheets) if (sh == null || sh.length() != slotCount) return false;
             boolean hadPaper = paper != Paper.NONE;
+            // Die Setzform des anderen ersetzt die eigene: Was bisher gesetzt war, geht in den Kasten zurueck, was
+            // jetzt gesetzt ist, kommt heraus. So gilt bei jedem Spieler: Kasten + Setzform = Schrank.
+            for (int i = 0; i < slotCount; i++) if (!fixed[i] && slots[i] != 0) returnToCase(slots[i]);
             pageIndex = page;
             loadPage();
             paper = Paper.NONE;
             if (!isComplete()) {
                 for (int i = 0; i < slotCount; i++) {
                     char c = f[2].charAt(i);
-                    if (c != DOT && !fixed[i]) slots[i] = c;
+                    if (c != DOT && !fixed[i]) {
+                        slots[i] = c;
+                        stock.computeIfPresent(c, (k, n) -> Math.max(0, n - 1));
+                    }
                     inkLevel[i] = lv[i];
                 }
                 paper = p;

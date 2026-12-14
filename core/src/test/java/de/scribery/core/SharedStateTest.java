@@ -103,7 +103,7 @@ class SharedStateTest {
     }
 
     @Test
-    void pressSessionRoundTripsTheSheetButNotTheStock() {
+    void pressSessionRoundTripsTheSheet() {
         List<PressWord> words = List.of(PressWord.of("Ἐν", false), PressWord.of("ἀρχῇ", null));
         PressSession a = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(1));
         // "ARCHĒ" setzen
@@ -122,8 +122,33 @@ class SharedStateTest {
         assertEquals(a.formeString(), b.formeString());
         assertEquals(a.inkLevel(start), b.inkLevel(start));
         assertEquals(a.saveShared(), b.saveShared());
-        assertEquals(4, b.stock('A'), "der Vorrat bleibt Sache des Schranks");
+        assertEquals(3, b.stock('A'), "das A liegt jetzt in der Setzform, nicht mehr im Kasten");
         assertEquals(8, b.ink());
         assertFalse(b.loadShared("garbage"));
+    }
+
+    @Test
+    void pressStockFollowsTheOtherPlayersForme() {
+        List<PressWord> words = List.of(PressWord.of("Ἐν", false), PressWord.of("ἀρχῇ", null));
+        PressSession a = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(1));
+        PressSession b = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(2));
+        int slot = 3;   // erster offener Slot nach dem vorgedruckten "EN"
+        assertTrue(a.takeFromCase('A'));
+        assertTrue(a.place(slot, 'A'));
+
+        assertTrue(b.loadShared(a.saveShared()));
+        assertEquals(3, b.stock('A'));
+        assertTrue(b.loadShared(a.saveShared()));
+        assertEquals(3, b.stock('A'), "derselbe Stand zaehlt nicht doppelt");
+        assertEquals(a.stock('A'), b.stock('A'));
+
+        a.returnToCase(a.pickUp(slot));
+        assertTrue(b.loadShared(a.saveShared()));
+        assertEquals(4, b.stock('A'), "herausgenommen: zurueck im Kasten");
+        assertEquals(a.stock('A'), b.stock('A'));
+
+        int before = b.stock('A');
+        assertFalse(b.loadShared("garbage"));
+        assertEquals(before, b.stock('A'), "ein abgelehnter Stand aendert den Vorrat nicht");
     }
 }
