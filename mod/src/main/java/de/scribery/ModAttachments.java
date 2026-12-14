@@ -8,6 +8,17 @@ import de.scribery.Platform.PlayerData;
 
 /** Spielerdaten, die der Mod speichert. Die Speicherung selbst macht der Lader (siehe Platform.playerData). */
 public final class ModAttachments {
+    /** Je Manuskript-ID, wann der Spieler das Fragment zuletzt trug, oder FindMemory.FILED (siehe FoundLog). */
+    public static final PlayerData<java.util.Map<String, Long>> FOUND =
+            Platform.get().playerData("found", () -> java.util.Map.<String, Long>of(),
+                    Codec.unboundedMap(Codec.STRING, Codec.LONG));
+
+    /** Ob das alte Archiv dieses Spielers schon in einen Archiv-Block gewandert ist (siehe ArchiveService.migrate). */
+    public static final PlayerData<Boolean> ARCHIVE_MIGRATED =
+            Platform.get().playerData("archive_migrated", () -> false, Codec.BOOL);
+
+    // Bis beta.53 lag das Archiv beim Spieler. Nur noch fuer die einmalige Uebernahme in einen Archiv-Block gelesen.
+
     /** Die Sammlung im Manuscript Archive. Bleibt nach dem Tod erhalten. */
     public static final PlayerData<ArchiveData> ARCHIVE =
             Platform.get().playerData("archive", () -> ArchiveData.EMPTY, ArchiveData.CODEC);

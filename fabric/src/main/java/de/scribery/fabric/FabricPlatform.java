@@ -35,6 +35,12 @@ final class FabricPlatform implements Platform {
     }
 
     @Override
+    public net.minecraft.world.level.GameRules.Key<net.minecraft.world.level.GameRules.IntegerValue> intRule(String name, int initial) {
+        return net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register(name, net.minecraft.world.level.GameRules.Category.PLAYER,
+                net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createIntRule(initial, 0));
+    }
+
+    @Override
     public <T> PlayerData<T> playerData(String name, Supplier<T> initial, Codec<T> codec) {
         AttachmentType<T> type = AttachmentRegistry.create(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, name),
                 b -> b.persistent(codec).copyOnDeath().initializer(initial));

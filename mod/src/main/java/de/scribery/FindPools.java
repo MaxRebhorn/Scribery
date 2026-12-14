@@ -113,13 +113,12 @@ public final class FindPools {
      */
     public static String pickFor(ServerPlayer player, Level level, String find, RandomSource random) {
         if (player == null) return pick(find, random);
-        ArchiveData archive = ArchiveService.data(player);
         // Was der Spieler schon im Inventar traegt, zaehlt wie eingetragen: sonst kaeme dasselbe Stueck gleich wieder.
         Set<String> carried = new HashSet<>();
         for (ItemStack s : player.getInventory().items) {
             if (s.getItem() instanceof ManuscriptFragmentItem) carried.add(s.get(ModComponents.MANUSCRIPT.get()));
         }
-        Predicate<String> owned = id -> archive.get(id).found() || carried.contains(id);
+        Predicate<String> owned = id -> FoundLog.owns(player, id) || carried.contains(id);
         Random pick = new Random(random.nextLong());
         if (level.getGameRules().getBoolean(ModRules.STORY_ORDER) && pick.nextDouble() < StoryOrder.STORY_CHANCE) {
             String next = StoryOrder.pick(stories(), owned, pick);

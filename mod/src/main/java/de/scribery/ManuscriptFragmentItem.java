@@ -53,6 +53,14 @@ public class ManuscriptFragmentItem extends Item {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
+    /** Wer das Fragment bei sich traegt, hat es gefunden (FoundLog); die Uhr fuer den Verfall laeuft erst, wenn er es weglegt. */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity, int slot, boolean selected) {
+        if (level.isClientSide || !(entity instanceof net.minecraft.server.level.ServerPlayer player)) return;
+        String id = stack.get(ModComponents.MANUSCRIPT.get());
+        if (id != null) FoundLog.touch(player, id);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         // Bewusst keine Versangabe: Welche Stelle es ist, soll man selbst herausfinden.

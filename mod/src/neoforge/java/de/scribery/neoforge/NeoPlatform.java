@@ -37,6 +37,12 @@ final class NeoPlatform implements Platform {
     }
 
     @Override
+    public net.minecraft.world.level.GameRules.Key<net.minecraft.world.level.GameRules.IntegerValue> intRule(String name, int initial) {
+        return net.minecraft.world.level.GameRules.register(name, net.minecraft.world.level.GameRules.Category.PLAYER,
+                net.minecraft.world.level.GameRules.IntegerValue.create(initial));
+    }
+
+    @Override
     public <T> PlayerData<T> playerData(String name, Supplier<T> initial, Codec<T> codec) {
         AttachmentType<T> type = AttachmentType.builder(initial).serialize(codec).copyOnDeath().build();
         ATTACHMENTS.add(Pair.of(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, name), type));

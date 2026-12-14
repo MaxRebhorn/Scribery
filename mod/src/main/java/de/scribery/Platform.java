@@ -32,6 +32,9 @@ public interface Platform {
     /** Eine Spielregel (/gamerule) anmelden, die wahr oder falsch ist. */
     net.minecraft.world.level.GameRules.Key<net.minecraft.world.level.GameRules.BooleanValue> booleanRule(String name, boolean initial);
 
+    /** Eine Spielregel (/gamerule) anmelden, die eine Zahl ab 0 ist. */
+    net.minecraft.world.level.GameRules.Key<net.minecraft.world.level.GameRules.IntegerValue> intRule(String name, int initial);
+
     /** Vom Client zum Server schicken (nur auf dem Client aufrufen). */
     void sendToServer(CustomPacketPayload payload);
 
