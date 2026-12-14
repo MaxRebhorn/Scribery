@@ -128,6 +128,31 @@ class SharedStateTest {
     }
 
     @Test
+    void pressSessionRejectsForeignLettersAndBadInk() {
+        List<PressWord> words = List.of(PressWord.of("Ἐν", false), PressWord.of("ἀρχῇ", null));
+        PressSession a = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(1));
+        PressSession b = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(2));
+        String good = a.saveShared();
+        String[] f = good.split(String.valueOf(Snap.FIELD), -1);
+        String before = b.saveShared();
+
+        String[] foreign = f.clone();
+        foreign[2] = foreign[2].substring(0, 3) + "q" + foreign[2].substring(4);
+        assertFalse(b.loadShared(String.join(String.valueOf(Snap.FIELD), foreign)), "q ist keine Letter");
+
+        String[] badInk = f.clone();
+        badInk[3] = badInk[3].replaceFirst("^-?\\d+", "-7");
+        assertFalse(b.loadShared(String.join(String.valueOf(Snap.FIELD), badInk)), "negative Tinte");
+        assertEquals(before, b.saveShared());
+        assertEquals(4, b.stock('A'));
+
+        assertTrue(a.layPaper());
+        b.setPaperStock(0);
+        assertTrue(b.loadShared(a.saveShared()));
+        assertEquals(0, b.paperStock(), "der Vorrat faellt nie unter 0");
+    }
+
+    @Test
     void pressStockFollowsTheOtherPlayersForme() {
         List<PressWord> words = List.of(PressWord.of("Ἐν", false), PressWord.of("ἀρχῇ", null));
         PressSession a = new PressSession(words, 16, 1, 4, 4, 8, 24, new Random(1));
