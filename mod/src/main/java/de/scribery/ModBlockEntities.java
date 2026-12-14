@@ -30,6 +30,10 @@ public final class ModBlockEntities {
             TYPES.register("printing_press", () -> BlockEntityType.Builder
                     .of(PressBlockEntity::new, ModBlocks.PRINTING_PRESS.get()).build(null));
 
+    public static final Reg.Entry<BlockEntityType<ArchiveBlockEntity>> ARCHIVE =
+            TYPES.register("manuscript_archive", () -> BlockEntityType.Builder
+                    .of(ArchiveBlockEntity::new, ModBlocks.MANUSCRIPT_ARCHIVE.get()).build(null));
+
     /** Erzwingt das Laden der Klasse (die Registrierung geschieht beim Laden). */
     public static void init() {}
 

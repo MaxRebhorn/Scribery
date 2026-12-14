@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-import de.scribery.ArchiveService;
 import de.scribery.CatacombSpawnGuard;
 import de.scribery.FirstJoin;
 import de.scribery.ModCommands;
@@ -81,13 +80,7 @@ public final class ScriberyNeoForge {
     @SubscribeEvent
     static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        ArchiveService.onLogin(player);
         FirstJoin.onLogin(player);
-    }
-
-    @SubscribeEvent
-    static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) ArchiveService.onRespawn(player);
     }
 
     @SubscribeEvent

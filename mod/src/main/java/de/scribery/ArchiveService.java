@@ -1,5 +1,6 @@
 package de.scribery;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import de.scribery.core.ArchiveProgress;
@@ -9,8 +10,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Das Eintragen ins Manuscript Archive und das Senden der Sammlung zum Client. Laeuft nur auf dem Server; der Client
- * bekommt die Sammlung beim Anmelden und nach jeder Aenderung (SyncArchive) und zeigt sie nur an.
+ * Das Eintragen ins Manuscript Archive und das Senden der Sammlung zum Client. Die Sammlung gehoert dem Block
+ * (ArchiveBlockEntity); der Client bekommt sie beim Oeffnen und nach jeder Aenderung (SyncArchive) und zeigt sie nur an.
  */
 public final class ArchiveService {
     /** Ergebnis eines Eintragsversuchs. */
@@ -18,38 +19,34 @@ public final class ArchiveService {
 
     private ArchiveService() {}
 
-    public static ArchiveData data(Player player) {
-        return ModAttachments.ARCHIVE.get(player);
-    }
-
     /** Das Fragment im Archiv eintragen: der griechische Urtext erscheint dann im Text. Ein Duplikat bleibt beim Spieler. */
-    public static Result registerFragment(ServerPlayer player, ItemStack stack) {
+    public static Result registerFragment(ArchiveBlockEntity archive, ItemStack stack) {
         int index = ManuscriptFragmentItem.indexOf(stack);
         if (index < 0) return Result.NOT_ACCEPTED;
         String id = Manuscripts.load().get(index).id();
-        ArchiveProgress now = data(player).get(id);
+        ArchiveProgress now = archive.progress().get(id);
         if (now.found()) return Result.ALREADY_THERE;
-        store(player, id, now.withFound());
+        archive.setProgress(archive.progress().with(id, now.withFound()));
         return Result.ADDED;
     }
 
     /**
-     * Einen gedruckten oder uebersetzten Bogen eintragen. Ein uebersetzter Bogen traegt auch seine Umschrift und
-     * zaehlt deshalb als gedruckt.
+     * Einen gedruckten oder uebersetzten Bogen eintragen und aufbewahren. Ein uebersetzter Bogen traegt auch seine
+     * Umschrift und zaehlt deshalb als gedruckt.
      */
-    public static Result registerSheet(ServerPlayer player, SheetData sheet, boolean translated) {
+    public static Result registerSheet(ArchiveBlockEntity archive, SheetData sheet, boolean translated) {
         var all = Manuscripts.load();
-        if (sheet.fragment() < 0 || sheet.fragment() >= all.size() || sheet.page() >= ArchiveProgress.MAX_PAGES
-                || !Translation.matchesPage(sheet)) return Result.NOT_ACCEPTED;
+        if (sheet.fragment() < 0 || sheet.fragment() >= all.size() || sheet.page() < 0
+                || sheet.page() >= ArchiveProgress.MAX_PAGES || !Translation.matchesPage(sheet)) return Result.NOT_ACCEPTED;
         String id = all.get(sheet.fragment()).id();
-        restoreOldSheets(player);   // vor der Aenderung, sonst gaebe es diesen Bogen doppelt
-        ArchiveProgress now = data(player).get(id);
+        ArchiveProgress now = archive.progress().get(id);
         boolean already = translated ? now.isTranslated(sheet.page()) : now.isPrinted(sheet.page());
         if (already) return Result.ALREADY_THERE;
         ArchiveProgress next = now.withPrinted(sheet.page());
         if (translated) next = next.withTranslated(sheet.page());
-        storeSheet(player, sheet);
-        store(player, id, next);
+        String key = sheetKey(id, sheet.page(), translated);
+        if (!archive.isStored(key)) archive.store(key);
+        archive.setProgress(archive.progress().with(id, next));
         return Result.ADDED;
     }
 
@@ -58,129 +55,98 @@ public final class ArchiveService {
         return id + "#" + page + (translated ? "t" : "p");
     }
 
-    private static String sheetKey(SheetData s) {
-        return sheetKey(Manuscripts.load().get(s.fragment()).id(), s.page(), !s.english().isEmpty());
-    }
-
-    public static boolean isSheetStored(ServerPlayer player, SheetData sheet) {
-        return ModAttachments.STORED_SHEETS.get(player).stream().anyMatch(s -> sheetKey(s).equals(sheetKey(sheet)));
-    }
-
-    /** Den Bogen aufbewahren, wenn von dieser Art noch keiner da liegt. */
-    public static void storeSheet(ServerPlayer player, SheetData sheet) {
-        if (isSheetStored(player, sheet)) return;
-        var list = new java.util.ArrayList<>(ModAttachments.STORED_SHEETS.get(player));
-        list.add(sheet);
-        ModAttachments.STORED_SHEETS.set(player, List.copyOf(list));
-        sync(player);
-    }
-
-    /**
-     * Frueher wurden Boegen beim Ablegen verbraucht. Einmal je Spieler wird fuer jeden eingetragenen Bogen wieder einer
-     * ins Archiv gelegt (ein uebersetzter, wenn die Seite uebersetzt ist, sonst ein gedruckter).
-     */
-    private static void restoreOldSheets(ServerPlayer player) {
-        if (ModAttachments.SHEETS_RESTORED.get(player)) return;
-        var list = new java.util.ArrayList<>(ModAttachments.STORED_SHEETS.get(player));
+    /** Kennung eines Bogen-Items; null, wenn sein Manuskript unbekannt ist. */
+    public static String sheetKey(SheetData s) {
         var all = Manuscripts.load();
-        for (int i = 0; i < all.size(); i++) {
-            var f = all.get(i);
-            ArchiveProgress p = data(player).get(f.id());
-            if (p.printed() == 0L && p.translated() == 0L) continue;
-            int first = 0;   // Index des ersten Wortes dieser Seite
-            for (int page = 0; ; page++) {
-                var text = Translation.pageLines(i, page);
-                if (text.isEmpty()) break;
-                int words = de.scribery.core.PageText.words(text).size();
-                int from = first;
-                first += words;
-                boolean translated = p.isTranslated(page);
-                if (!translated && !p.isPrinted(page)) continue;
-                var english = new java.util.ArrayList<String>();
-                for (int w = from; translated && w < from + words; w++) {
-                    var ok = f.tileWords().get(w).ok();
-                    english.add(ok.isEmpty() ? "?" : ok.get(0));
-                }
-                list.add(new SheetData(i, page, text, List.copyOf(english)));
-            }
-        }
-        ModAttachments.STORED_SHEETS.set(player, List.copyOf(list));
-        ModAttachments.SHEETS_RESTORED.set(player, true);
+        if (s.fragment() < 0 || s.fragment() >= all.size()) return null;
+        return sheetKey(all.get(s.fragment()).id(), s.page(), !s.english().isEmpty());
+    }
+
+    /** Fragment ablegen: es gilt fuer den Spieler dann als gefunden (FoundLog), und das Item bleibt im Archiv. */
+    public static void storeFragment(ArchiveBlockEntity archive, ServerPlayer player, String id) {
+        archive.store(id);
+        FoundLog.file(player, id);
     }
 
     /** Fragment oder Bogen herausnehmen (Kennung mit "#" = Bogen); null, wenn nichts davon im Archiv liegt. */
-    public static ItemStack takeOut(ServerPlayer player, String key) {
-        if (key.indexOf('#') < 0) return takeOutFragment(player, key);
-        var list = new java.util.ArrayList<>(ModAttachments.STORED_SHEETS.get(player));
-        for (int i = 0; i < list.size(); i++) {
-            SheetData s = list.get(i);
-            if (!sheetKey(s).equals(key)) continue;
-            list.remove(i);
-            ModAttachments.STORED_SHEETS.set(player, List.copyOf(list));
-            sync(player);
-            return SheetItem.of(s.english().isEmpty() ? ModItems.PRINTED_SHEET.get() : ModItems.TRANSLATED_SHEET.get(), s);
-        }
-        return null;
-    }
-
-    /** Ein Fragment ablegen: das Item wird im Archiv aufbewahrt (bleibt herausnehmbar). */
-    public static void storeFragment(ServerPlayer player, String id) {
-        var list = new java.util.ArrayList<>(ModAttachments.STORED.get(player));
-        list.add(id);
-        ModAttachments.STORED.set(player, java.util.List.copyOf(list));
-        sync(player);
-    }
-
-    /** Liegt dieses Manuskript gerade als Item im Archiv? */
-    public static boolean isStored(ServerPlayer player, String id) {
-        return ModAttachments.STORED.get(player).contains(id);
+    public static ItemStack takeOut(ArchiveBlockEntity archive, String key) {
+        ItemStack out = key.indexOf('#') < 0 ? ManuscriptFragmentItem.of(key) : sheetItem(key);
+        if (out == null || !archive.take(key)) return null;
+        return out;
     }
 
     /**
-     * Genau dieses Fragment herausnehmen (Klick im Archiv-Screen); null, wenn es nicht eingelagert ist. Der Fortschritt im
-     * Archiv bleibt.
+     * Baut einen Bogen aus seiner Kennung neu: die Umschrift der Seite und, wenn uebersetzt, die erste richtige Bedeutung
+     * jedes Wortes. Null, wenn Manuskript oder Seite unbekannt sind.
      */
-    public static ItemStack takeOutFragment(ServerPlayer player, String id) {
-        var list = new java.util.ArrayList<>(ModAttachments.STORED.get(player));
-        if (!list.remove(id)) return null;
-        ModAttachments.STORED.set(player, java.util.List.copyOf(list));
-        sync(player);
-        return ManuscriptFragmentItem.of(id);
+    private static ItemStack sheetItem(String key) {
+        int hash = key.indexOf('#');
+        if (hash < 0 || key.length() < hash + 3) return null;
+        int index = Manuscripts.indexOf(key.substring(0, hash));
+        boolean translated = key.endsWith("t");
+        int page;
+        try {
+            page = Integer.parseInt(key.substring(hash + 1, key.length() - 1));
+        } catch (NumberFormatException e) {
+            return null;
+        }
+        if (index < 0 || page < 0) return null;
+        var text = Translation.pageLines(index, page);
+        if (text.isEmpty()) return null;
+        int first = 0;   // Index des ersten Wortes dieser Seite
+        for (int p = 0; p < page; p++) first += de.scribery.core.PageText.words(Translation.pageLines(index, p)).size();
+        var english = new ArrayList<String>();
+        var words = Manuscripts.load().get(index).tileWords();
+        int count = de.scribery.core.PageText.words(text).size();
+        for (int w = first; translated && w < first + count && w < words.size(); w++) {
+            var ok = words.get(w).ok();
+            english.add(ok.isEmpty() ? "?" : ok.get(0));
+        }
+        SheetData sheet = new SheetData(index, page, text, List.copyOf(english));
+        return SheetItem.of(translated ? ModItems.TRANSLATED_SHEET.get() : ModItems.PRINTED_SHEET.get(), sheet);
     }
 
-    public static int storedCount(ServerPlayer player) {
-        return ModAttachments.STORED.get(player).size();
+    /**
+     * Bis beta.53 lag das Archiv beim Spieler. Beim ersten Benutzen eines Archiv-Blocks wandert es einmalig hierher: der
+     * Fortschritt wird zusammengefuehrt, die eingelagerten Fragmente und Boegen kommen dazu, Gefundenes gilt im FoundLog als
+     * eingetragen.
+     */
+    public static void migrate(ArchiveBlockEntity archive, ServerPlayer player) {
+        if (ModAttachments.ARCHIVE_MIGRATED.get(player)) return;
+        ArchiveData old = ModAttachments.ARCHIVE.get(player);
+        archive.setProgress(archive.progress().merge(old));
+        old.entries().forEach((id, p) -> {
+            if (p.found()) FoundLog.file(player, id);
+        });
+        for (String id : ModAttachments.STORED.get(player)) archive.store(id);
+        List<String> sheets = new ArrayList<>();
+        if (ModAttachments.SHEETS_RESTORED.get(player)) {
+            for (SheetData s : ModAttachments.STORED_SHEETS.get(player)) {
+                String key = sheetKey(s);
+                if (key != null) sheets.add(key);
+            }
+        } else {
+            // Noch frueher wurden Boegen beim Ablegen verbraucht: fuer jeden eingetragenen Bogen einen zuruecklegen.
+            old.entries().forEach((id, p) -> {
+                for (int page = 0; page < ArchiveProgress.MAX_PAGES; page++) {
+                    if (p.isTranslated(page)) sheets.add(sheetKey(id, page, true));
+                    else if (p.isPrinted(page)) sheets.add(sheetKey(id, page, false));
+                }
+            });
+        }
+        for (String key : sheets) if (!archive.isStored(key)) archive.store(key);
+        ModAttachments.ARCHIVE.set(player, ArchiveData.EMPTY);
+        ModAttachments.STORED.set(player, List.of());
+        ModAttachments.STORED_SHEETS.set(player, List.of());
+        ModAttachments.ARCHIVE_MIGRATED.set(player, true);
     }
 
-    private static void store(ServerPlayer player, String id, ArchiveProgress progress) {
-        ModAttachments.ARCHIVE.set(player, data(player).with(id, progress));
-        sync(player);
-    }
-
-    /** Die ganze Sammlung zum Client schicken (bis zu 1.540 kurze Eintraege). */
-    public static void sync(ServerPlayer player) {
-        restoreOldSheets(player);
-        var stored = new java.util.ArrayList<>(ModAttachments.STORED.get(player));
-        for (SheetData s : ModAttachments.STORED_SHEETS.get(player)) stored.add(sheetKey(s));
-        Platform.get().sendToPlayer(player, new ModNetwork.SyncArchive(data(player).toEntries(), stored));
+    /** Die Sammlung dieses Archivs zum Client schicken (bis zu 1.540 kurze Eintraege). */
+    public static void sync(ServerPlayer player, ArchiveBlockEntity archive) {
+        Platform.get().sendToPlayer(player, new ModNetwork.SyncArchive(archive.progress().toEntries(), archive.stored()));
     }
 
     public static void message(Player player, String text) {
         player.displayClientMessage(Component.literal(text), true);
-    }
-
-    /** Vom Lader aufgerufen, wenn ein Spieler beitritt. */
-    public static void onLogin(ServerPlayer player) {
-        sync(player);
-    }
-
-    /** Vom Lader aufgerufen, wenn ein Spieler wiederbelebt wird. */
-    public static void onRespawn(ServerPlayer player) {
-        sync(player);
-    }
-
-    /** Nur fuer Tests und Debug: die Eintraege als Liste. */
-    static List<ArchiveData.Entry> entries(Player player) {
-        return data(player).toEntries();
     }
 }

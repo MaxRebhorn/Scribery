@@ -394,9 +394,11 @@ public final class ModNetwork {
     /** Der Server gibt nur heraus, was wirklich eingelagert ist, und nimmt es dabei aus der Liste (kein Verdoppeln). */
     private static void takeFragment(TakeFragment p, ServerPlayer player) {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
-        if (!(player.level().getBlockState(p.pos()).getBlock() instanceof ArchiveBlock)) return;
-        var out = ArchiveService.takeOut(player, p.id());
+        ArchiveBlockEntity archive = ArchiveBlock.archiveFor(player, p.pos());
+        if (archive == null) return;
+        var out = ArchiveService.takeOut(archive, p.id());
         if (out == null) return;
+        ArchiveService.sync(player, archive);
         if (!player.getInventory().add(out)) player.drop(out, false);
         player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 0.8f);
     }

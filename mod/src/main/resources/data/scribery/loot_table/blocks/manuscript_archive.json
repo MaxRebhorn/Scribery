@@ -12,7 +12,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "scribery:manuscript_archive"
+          "name": "scribery:manuscript_archive",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "minecraft:block_entity_data"
+              ]
+            }
+          ]
         }
       ]
     }

@@ -35,6 +35,7 @@ public final class ClientHooks {
 
     /** Archiv angeklickt: das Evangelium als Text in drei Spalten mit dem, was der Spieler eingetragen hat. */
     public static void openArchive(net.minecraft.core.BlockPos pos) {
+        ClientArchive.set(de.scribery.ArchiveData.EMPTY, java.util.List.of());   // nicht das zuletzt geoeffnete Archiv zeigen
         Minecraft.getInstance().setScreen(new ArchiveScreen(pos));
     }
 

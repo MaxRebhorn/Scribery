@@ -18,7 +18,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import de.scribery.ArchiveService;
 import de.scribery.FirstJoin;
 import de.scribery.ModCommands;
 import de.scribery.ModItems;
@@ -36,7 +35,6 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -109,11 +107,7 @@ public final class ScriberyFabric implements ModInitializer {
     }
 
     private static void registerEvents() {
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            ArchiveService.onLogin(handler.player);
-            FirstJoin.onLogin(handler.player);
-        });
-        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> ArchiveService.onRespawn(newPlayer));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> FirstJoin.onLogin(handler.player));
         ServerLifecycleEvents.SERVER_STARTING.register(VillageInjection::onServerAboutToStart);
         ServerLifecycleEvents.SERVER_STARTED.register(WorldgenTest::onStarted);
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> ModCommands.register(dispatcher));

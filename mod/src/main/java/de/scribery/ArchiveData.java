@@ -51,6 +51,14 @@ public record ArchiveData(Map<String, ArchiveProgress> entries) {
         return new ArchiveData(Map.copyOf(copy));
     }
 
+    /** Beide Sammlungen zusammen: was in einer von beiden eingetragen ist, ist es danach hier. */
+    public ArchiveData merge(ArchiveData other) {
+        Map<String, ArchiveProgress> m = new HashMap<>(entries);
+        other.entries.forEach((id, p) -> m.merge(id, p, (a, b) ->
+                new ArchiveProgress(a.found() || b.found(), a.printed() | b.printed(), a.translated() | b.translated())));
+        return new ArchiveData(Map.copyOf(m));
+    }
+
     public List<Entry> toEntries() {
         return entries.entrySet().stream()
                 .map(e -> new Entry(e.getKey(), e.getValue().found(), e.getValue().printed(), e.getValue().translated())).toList();
