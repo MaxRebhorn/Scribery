@@ -81,7 +81,11 @@ public final class ArchiveService {
 
     /** Einen gestitchten Text zurueck ins Archiv: jeder Teil liegt danach wieder einzeln darin. Liegt ein Teil schon dort, bleibt es bei einem. */
     public static void unstitch(ArchiveBlockEntity archive, ServerPlayer player, List<String> ids) {
-        for (String id : ids) if (!archive.isStored(id)) storeFragment(archive, player, id);
+        for (String id : ids) {
+            // Auch eintragen: Eine Zeile im Archiv-Screen ist nur anklickbar, wenn das Fragment als gefunden gilt
+            archive.setProgress(archive.progress().with(id, archive.progress().get(id).withFound()));
+            if (!archive.isStored(id)) storeFragment(archive, player, id);
+        }
     }
 
     /** Fragment oder Bogen herausnehmen (Kennung mit "#" = Bogen); null, wenn nichts davon im Archiv liegt. */
