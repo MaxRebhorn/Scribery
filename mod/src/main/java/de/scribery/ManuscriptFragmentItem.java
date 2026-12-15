@@ -58,7 +58,7 @@ public class ManuscriptFragmentItem extends Item {
     public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity, int slot, boolean selected) {
         if (level.isClientSide || !(entity instanceof net.minecraft.server.level.ServerPlayer player)) return;
         String id = stack.get(ModComponents.MANUSCRIPT.get());
-        if (id != null) FoundLog.touch(player, id);
+        if (id != null && id.indexOf('+') < 0) FoundLog.touch(player, id);
     }
 
     @Override
@@ -66,6 +66,10 @@ public class ManuscriptFragmentItem extends Item {
         // Bewusst keine Versangabe: Welche Stelle es ist, soll man selbst herausfinden.
         String id = stack.get(ModComponents.MANUSCRIPT.get());
         if (id == null) return;
+        if (id.indexOf('+') >= 0) {
+            tip.add(Component.literal("Stitched: " + id.replace("+", " + ")).withStyle(net.minecraft.ChatFormatting.GRAY));
+            return;
+        }
         int tier = FindPools.tier(id);
         if (tier < 1 || tier > 3) return;
         ChatFormatting color = switch (tier) { case 1 -> ChatFormatting.GREEN; case 2 -> ChatFormatting.YELLOW; default -> ChatFormatting.RED; };

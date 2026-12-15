@@ -11,6 +11,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import de.scribery.core.PressWord;
+import de.scribery.core.Stitch;
 import de.scribery.core.TileSession;
 
 /**
@@ -74,11 +75,13 @@ public final class Manuscripts {
 
     /** Gibt es ein Fragment (Manuskript oder Ostrakon) mit diesem Index? */
     public static boolean has(int index) {
+        if (Stitch.isStitch(index)) return !stitchIds(index).isEmpty();
         return index >= OSTRAKA_BASE ? index - OSTRAKA_BASE < ostraka().size() : index >= 0 && index < load().size();
     }
 
     /** Das Fragment zu einem Index: ab {@link #OSTRAKA_BASE} ein Ostrakon, sonst ein Manuskript (zyklisch, wie im Debug). */
     public static Fragment at(int index) {
+        if (Stitch.isStitch(index)) return stitched(index);
         if (index >= OSTRAKA_BASE) return ostraka().get(index - OSTRAKA_BASE);
         List<Fragment> all = load();
         return all.get(Math.floorMod(index, all.size()));
@@ -86,9 +89,52 @@ public final class Manuscripts {
 
     /** Index des Manuskripts mit dieser ID, oder -1. */
     public static int indexOf(String id) {
+        if (id.indexOf('+') >= 0) return stitchIndex(java.util.Arrays.asList(id.split("\\+", -1)));
         List<Fragment> all = load();
         for (int i = 0; i < all.size(); i++) if (all.get(i).id().equals(id)) return i;
         return -1;
+    }
+
+    /** Index des Stitches aus diesen IDs (in Listenfolge, direkt aufeinanderfolgend), oder -1. */
+    public static int stitchIndex(List<String> ids) {
+        if (ids.size() < 2 || ids.size() > Stitch.MAX_PARTS) return -1;
+        int start = indexOf(ids.get(0));
+        if (start < 0 || ids.get(0).indexOf('+') >= 0) return -1;
+        List<Fragment> all = load();
+        for (int i = 0; i < ids.size(); i++) {
+            if (start + i >= all.size() || !all.get(start + i).id().equals(ids.get(i))) return -1;
+        }
+        return Stitch.encode(start, ids.size(), all.size());
+    }
+
+    /** Die IDs der Teile eines Stitches; leer, wenn der Index keiner (mehr) ist. */
+    public static List<String> stitchIds(int index) {
+        if (!Stitch.isStitch(index)) return List.of();
+        int[] r = Stitch.decode(index);
+        List<Fragment> all = load();
+        if (r[0] + r[1] > all.size()) return List.of();
+        return all.subList(r[0], r[0] + r[1]).stream().map(Fragment::id).toList();
+    }
+
+    private static final java.util.Map<Integer, Fragment> STITCHED = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Die Teile als ein Text: Woerter, Glossen und Wortarten hintereinander. */
+    private static Fragment stitched(int index) {
+        return STITCHED.computeIfAbsent(index, i -> {
+            int[] r = Stitch.decode(i);
+            List<Fragment> parts = load().subList(r[0], r[0] + r[1]);
+            List<PressWord> words = new ArrayList<>();
+            List<TileSession.Word> tileWords = new ArrayList<>();
+            List<String> morph = new ArrayList<>();
+            for (Fragment f : parts) {
+                words.addAll(f.words());
+                tileWords.addAll(f.tileWords());
+                morph.addAll(f.morph());
+            }
+            return new Fragment(String.join("+", parts.stream().map(Fragment::id).toList()),
+                    parts.get(0).ref() + "\u2013" + parts.get(parts.size() - 1).ref(), parts.get(0).chapter(),
+                    words, tileWords, morph);
+        });
     }
 
     public static List<Fragment> load() {
@@ -99,6 +145,7 @@ public final class Manuscripts {
     /** Nur fuer den Selbsttest: ab jetzt die echten Manuskripte statt der Platzhalter verwenden. */
     public static void useReal() {
         cache = loadReal();
+        STITCHED.clear();
     }
 
     /** Immer die echten Manuskripte, auch im Selbsttest. */

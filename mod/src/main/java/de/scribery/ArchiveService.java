@@ -93,8 +93,7 @@ public final class ArchiveService {
         if (index < 0 || page < 0) return null;
         var text = Translation.pageLines(index, page);
         if (text.isEmpty()) return null;
-        int first = 0;   // Index des ersten Wortes dieser Seite
-        for (int p = 0; p < page; p++) first += de.scribery.core.PageText.words(Translation.pageLines(index, p)).size();
+        int first = Translation.firstWord(index, page);   // Index des ersten Wortes dieser Seite
         var english = new ArrayList<String>();
         var words = Manuscripts.load().get(index).tileWords();
         int count = de.scribery.core.PageText.words(text).size();

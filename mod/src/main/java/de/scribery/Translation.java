@@ -16,6 +16,13 @@ final class Translation {
                 layout.lineSlots, layout.rows, layout.maxWordsPerLine);
     }
 
+    /** Wo die Seite im Manuskript beginnt: alle Woerter der Seiten davor. */
+    static int firstWord(int fragment, int page) {
+        int first = 0;
+        for (int p = 0; p < page; p++) first += PageText.words(pageLines(fragment, p)).size();
+        return first;
+    }
+
     /** Stehen auf dem Bogen genau die Woerter seiner Seite? */
     static boolean matchesPage(SheetData sheet) {
         return PageText.sameWords(sheet.lines(), pageLines(sheet.fragment(), sheet.page()));
@@ -27,9 +34,7 @@ final class Translation {
         var fragment = Manuscripts.at(sheet.fragment());
         List<String> latin = PageText.words(sheet.lines());
         if (latin.size() != english.size()) return false;
-        // Wo die Seite im Manuskript beginnt: alle Woerter der Seiten davor
-        int first = 0;
-        for (int page = 0; page < sheet.page(); page++) first += PageText.words(pageLines(sheet.fragment(), page)).size();
+        int first = firstWord(sheet.fragment(), sheet.page());
         for (int i = 0; i < english.size(); i++) {
             if (!fragment.tileWords().get(first + i).accepts(english.get(i))) return false;
         }
