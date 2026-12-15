@@ -162,6 +162,20 @@ public final class ModNetwork {
     }
 
 
+    /** Vom Client zum Server: diese im Archiv liegenden, aufeinanderfolgenden Fragmente zu einem Text zusammenstitchen. */
+    public record StitchFragments(BlockPos pos, List<String> ids) implements CustomPacketPayload {
+        public static final Type<StitchFragments> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "stitch_fragments"));
+        public static final StreamCodec<ByteBuf, StitchFragments> CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, StitchFragments::pos,
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(de.scribery.core.Stitch.MAX_PARTS)), StitchFragments::ids,
+                StitchFragments::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     // ---- Gemeinsames Arbeiten (siehe CoopRooms) ----
 
     /** Client -> Server: Tisch {@code pos} betreten oder verlassen. */
@@ -301,6 +315,7 @@ public final class ModNetwork {
         r.toServer(AskWord.TYPE, AskWord.CODEC, AskService::ask);
         r.toClient(AskAnswer.TYPE, AskAnswer.CODEC, p -> de.scribery.client.ScribeAskScreen.answer(p.containerId(), p.text()));
         r.toServer(TakeFragment.TYPE, TakeFragment.CODEC, ModNetwork::takeFragment);
+        r.toServer(StitchFragments.TYPE, StitchFragments.CODEC, ModNetwork::stitchFragments);
         r.toServer(CommitCabinet.TYPE, CommitCabinet.CODEC, ModNetwork::commit);
         r.toServer(TakeItem.TYPE, TakeItem.CODEC, ModNetwork::take);
         r.toServer(Refill.TYPE, Refill.CODEC, ModNetwork::refill);
@@ -392,6 +407,20 @@ public final class ModNetwork {
     }
 
     /** Der Server gibt nur heraus, was wirklich eingelagert ist, und nimmt es dabei aus der Liste (kein Verdoppeln). */
+    private static void stitchFragments(StitchFragments p, ServerPlayer player) {
+        if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
+        ArchiveBlockEntity archive = ArchiveBlock.archiveFor(player, p.pos());
+        if (archive == null) return;
+        var out = ArchiveService.stitch(archive, p.ids());
+        if (out == null) {
+            ArchiveService.message(player, "Only neighbouring texts that lie in this archive can be stitched.");
+            return;
+        }
+        ArchiveService.sync(player, archive);
+        if (!player.getInventory().add(out)) player.drop(out, false);
+        player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1.2f);
+    }
+
     private static void takeFragment(TakeFragment p, ServerPlayer player) {
         if (player.distanceToSqr(p.pos().getCenter()) > REACH_SQR) return;
         ArchiveBlockEntity archive = ArchiveBlock.archiveFor(player, p.pos());

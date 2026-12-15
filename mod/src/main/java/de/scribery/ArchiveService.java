@@ -68,6 +68,22 @@ public final class ArchiveService {
         FoundLog.file(player, id);
     }
 
+    /**
+     * Mehrere im Archiv liegende, aufeinanderfolgende Fragmente zu einem Text zusammenstitchen. Die Teile verlassen das
+     * Archiv und stecken im Ergebnis; null (und nichts geaendert), wenn die IDs keinen Stitch ergeben oder ein Teil fehlt.
+     */
+    public static ItemStack stitch(ArchiveBlockEntity archive, List<String> ids) {
+        if (ids.size() > de.scribery.core.Stitch.MAX_PARTS || Manuscripts.stitchIndex(ids) < 0) return null;
+        for (String id : ids) if (!archive.isStored(id)) return null;
+        for (String id : ids) archive.take(id);
+        return ManuscriptFragmentItem.of(String.join("+", ids));
+    }
+
+    /** Einen gestitchten Text zurueck ins Archiv: jeder Teil liegt danach wieder einzeln darin. Liegt ein Teil schon dort, bleibt es bei einem. */
+    public static void unstitch(ArchiveBlockEntity archive, ServerPlayer player, List<String> ids) {
+        for (String id : ids) if (!archive.isStored(id)) storeFragment(archive, player, id);
+    }
+
     /** Fragment oder Bogen herausnehmen (Kennung mit "#" = Bogen); null, wenn nichts davon im Archiv liegt. */
     public static ItemStack takeOut(ArchiveBlockEntity archive, String key) {
         ItemStack out = key.indexOf('#') < 0 ? ManuscriptFragmentItem.of(key) : sheetItem(key);

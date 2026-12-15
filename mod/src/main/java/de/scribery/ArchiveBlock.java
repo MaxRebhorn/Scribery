@@ -59,6 +59,19 @@ public class ArchiveBlock extends FacingBlock implements EntityBlock {
         ArchiveBlockEntity archive = archiveFor(sp, pos);
         if (archive == null) return ItemInteractionResult.CONSUME;
 
+        String held0 = fragment ? held.get(ModComponents.MANUSCRIPT.get()) : null;
+        if (held0 != null && held0.indexOf('+') >= 0) {
+            // Gestitchter Text: faellt im Archiv in seine Teile auseinander
+            var parts = java.util.Arrays.asList(held0.split("\\+"));
+            if (Manuscripts.stitchIndex(parts) < 0) return ItemInteractionResult.CONSUME;
+            ArchiveService.unstitch(archive, sp, parts);
+            if (!player.getAbilities().instabuild) held.shrink(1);
+            level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
+            ArchiveService.message(player, "The stitched text falls apart into its parts. Take them out one by one.");
+            ArchiveService.sync(sp, archive);
+            return ItemInteractionResult.CONSUME;
+        }
+
         ArchiveService.Result result;
         SheetData sheet = fragment ? null : held.get(ModComponents.SHEET.get());
         if (fragment) {
