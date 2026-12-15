@@ -205,6 +205,7 @@ class TileSessionTest {
         assertFalse(s.isDone(1));
         assertEquals("beginings", s.smudged(1));
         assertNull(s.typed(1), "ein verwischtes Wort muss neu getippt werden");
+        assertEquals(2, s.typedOnPage(), "nur richtig getippte Woerter zaehlen, Plaettchen und Fehler nicht");
     }
 
     @Test
@@ -217,5 +218,8 @@ class TileSessionTest {
         var r = s.write();
         assertNull(r.refusal());
         assertTrue(s.pageDone());
+        assertEquals(5, s.typedOnPage());
+        assertTrue(s.finishPage());
+        assertEquals(0, s.typedOnPage(), "die naechste Seite faengt bei null an");
     }
 }

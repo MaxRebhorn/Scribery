@@ -155,7 +155,12 @@ public final class TileSession {
         return out;
     }
 
+    /** Richtig von Hand getippte Woerter auf der aktuellen Seite (nicht im gemeinsamen Stand; der Tisch zahlt dafuer XP). */
+    public int typedOnPage() { return typedWords; }
+    private int typedWords;
+
     private void loadPage() {
+        typedWords = 0;
         if (isComplete()) {
             tiles = List.of();
             slotTile = new int[0];
@@ -293,6 +298,7 @@ public final class TileSession {
                 done[i] = true;
                 written[i] = face;
                 if (t != null) t.used = true;
+                else typedWords++;
             } else {
                 wrong[i] = true;
                 smudged[i] = face;
