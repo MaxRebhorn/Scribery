@@ -335,6 +335,7 @@ final class ArchiveScreen extends Screen {
         drawMap(g);
         drawChapterButtons(g, mx, my);
         drawViewToggle(g, mx, my);
+        drawStitchButton(g, mx, my);
         drawTakeHover(g, mx, my);
     }
 
@@ -356,6 +357,41 @@ final class ArchiveScreen extends Screen {
         g.fill(b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1, col("wood_3"));
         g.drawString(font, toggleText(), b[0] + 5, b[1] + 3, col("parchment_3"), true);
         if (over) g.renderTooltip(font, Component.literal(foundOnly ? "Click to show all manuscripts" : "Click to show only the manuscripts you have something of"), mx, my);
+    }
+
+    // ---- Stitchen: Shift-Klick markiert gelagerte Fragmente, der Knopf stitcht sie
+
+    /** Markierte Fragmente, nach Listenposition geordnet (Position im Manuskript-Verzeichnis, ID). */
+    private final java.util.TreeMap<Integer, String> marked = new java.util.TreeMap<>();
+
+    private java.util.List<String> markedIds() {
+        return new java.util.ArrayList<>(marked.values());
+    }
+
+    private boolean canStitch() {
+        return de.scribery.Manuscripts.stitchIndex(markedIds()) >= 0;
+    }
+
+    private String stitchText() {
+        return marked.isEmpty() ? "Shift-click texts to stitch" : "Stitch: " + String.join(" + ", marked.values());
+    }
+
+    private int[] stitchBox() {
+        int[] t = toggleBox();
+        int w = font.width(stitchText()) + 10;
+        return new int[] { t[0] - 6 - w, t[1], t[0] - 6, t[3] };
+    }
+
+    private void drawStitchButton(GuiGraphics g, int mx, int my) {
+        if (archivePos == null) return;
+        int[] b = stitchBox();
+        boolean ok = canStitch(), over = mx >= b[0] && mx < b[2] && my >= b[1] && my < b[3];
+        g.fill(b[0], b[1], b[2], b[3], over && ok ? col("parchment_3") : col("wood_0"));
+        g.fill(b[0] + 1, b[1] + 1, b[2] - 1, b[3] - 1, col("wood_3"));
+        g.drawString(font, stitchText(), b[0] + 5, b[1] + 3, ok ? col("parchment_3") : col("wood_0"), true);
+        if (over) g.renderTooltip(font, Component.literal(ok ? "Click to stitch these into one text"
+                : marked.isEmpty() ? "Shift-click 2 to 4 neighbouring texts that lie in this archive"
+                : "Only 2 to 4 neighbouring texts can be stitched. Shift-click a text again to unmark it"), mx, my);
     }
 
     private void setFoundOnly(boolean on) {
@@ -639,10 +675,23 @@ final class ArchiveScreen extends Screen {
             setFoundOnly(!foundOnly);
             return true;
         }
+        int[] sb = stitchBox();
+        if (archivePos != null && mx >= sb[0] && mx < sb[2] && my >= sb[1] && my < sb[3]) {
+            if (canStitch()) {
+                de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.StitchFragments(archivePos, markedIds()));
+                marked.clear();
+            }
+            return true;
+        }
         for (int lane = 0; lane < 3 && archivePos != null; lane++) {
             int r = rowAt(lane, mx, my);
             if (r < 0) continue;
             String key = takeKey(lane, rows.get(r));
+            if (lane == 0 && hasShiftDown() && ClientArchive.stored(key) > 0) {
+                int at = rows.get(r).mi;   // Position in der Liste = Listenfolge
+                if (marked.remove(at) == null) marked.put(at, key);
+                return true;
+            }
             if (ClientArchive.stored(key) > 0) {
                 de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.TakeFragment(archivePos, key));
                 return true;
