@@ -249,7 +249,7 @@ public class TileScreen extends StationScreen {
             line.append(w);
         }
         if (line.length() > 0) lines.add(line.toString());
-        commit(english, bench.direct ? lines : java.util.List.of(), session.pageIndex());
+        commit(english, bench.direct ? lines : java.util.List.of(), session.pageIndex(), session.typedOnPage());
     }
 
     net.minecraft.core.BlockPos deskPos() {
@@ -271,9 +271,13 @@ public class TileScreen extends StationScreen {
 
     /** Meldet dem Server Tinte und Taefelchen, bei fertiger Uebersetzung auch den Text. Ohne Tisch (Debug) passiert nichts. */
     private void commit(java.util.List<String> english, java.util.List<String> lines, int page) {
+        commit(english, lines, page, 0);
+    }
+
+    private void commit(java.util.List<String> english, java.util.List<String> lines, int page, int typed) {
         if (bench.deskPos == null) return;
         de.scribery.ModNetwork.sendToServer(
-                new de.scribery.ModNetwork.CommitDesk(bench.deskPos, pendingInk, pendingTablets, english, lines, page));
+                new de.scribery.ModNetwork.CommitDesk(bench.deskPos, pendingInk, pendingTablets, english, lines, page, typed));
         if (pendingInk > 0 || pendingTablets > 0) syncWait = 20;
         pendingInk = pendingTablets = 0;
         de.scribery.ModNetwork.sendToServer(new de.scribery.ModNetwork.SaveDesk(bench.deskPos,

@@ -104,16 +104,21 @@ public final class ModNetwork {
     }
 
     /** Stand des Uebersetzungstisches: Tinte, Taefelchen und, wenn fertig, die Uebersetzung (ein Wort pro Eintrag). */
-    public record CommitDesk(BlockPos pos, int inkUsed, int tabletsUsed, List<String> english, List<String> lines, int page) implements CustomPacketPayload {
+    public record CommitDesk(BlockPos pos, int inkUsed, int tabletsUsed, List<String> english, List<String> lines, int page, int typed) implements CustomPacketPayload {
         public static final Type<CommitDesk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Scribery.MODID, "spend_desk"));
-        public static final StreamCodec<ByteBuf, CommitDesk> CODEC = StreamCodec.composite(
-                BlockPos.STREAM_CODEC, CommitDesk::pos,
-                ByteBufCodecs.VAR_INT, CommitDesk::inkUsed,
-                ByteBufCodecs.VAR_INT, CommitDesk::tabletsUsed,
-                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(64)), CommitDesk::english,
-                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(64)), CommitDesk::lines,
-                ByteBufCodecs.VAR_INT, CommitDesk::page,
-                CommitDesk::new);
+        // Sieben Felder: mehr als StreamCodec.composite kann, darum von Hand
+        private static final StreamCodec<ByteBuf, List<String>> STRINGS = ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(64));
+        public static final StreamCodec<ByteBuf, CommitDesk> CODEC = StreamCodec.of((buf, p) -> {
+            BlockPos.STREAM_CODEC.encode(buf, p.pos());
+            ByteBufCodecs.VAR_INT.encode(buf, p.inkUsed());
+            ByteBufCodecs.VAR_INT.encode(buf, p.tabletsUsed());
+            STRINGS.encode(buf, p.english());
+            STRINGS.encode(buf, p.lines());
+            ByteBufCodecs.VAR_INT.encode(buf, p.page());
+            ByteBufCodecs.VAR_INT.encode(buf, p.typed());
+        }, buf -> new CommitDesk(BlockPos.STREAM_CODEC.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf), STRINGS.decode(buf), STRINGS.decode(buf),
+                ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf)));
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -389,6 +394,9 @@ public final class ModNetwork {
         be.putInTray(SheetItem.of(ModItems.TRANSLATED_SHEET.get(),
                 new SheetData(sheet.fragment(), sheet.page(), sheet.lines(), p.english())));
         player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
+        int xp = ScribeXp.award(player, sheet.fragment(), sheet.page(),
+                direct ? de.scribery.core.XpRules.Stage.DIRECT : de.scribery.core.XpRules.Stage.DESK, p.typed());
+        if (xp > 0) player.displayClientMessage(net.minecraft.network.chat.Component.literal("+" + xp + " XP"), true);
     }
 
     /** Sagt dem Spieler, warum sein Blatt nicht entstanden ist; der Tisch-Bildschirm nimmt das Schreiben zurueck. */
@@ -500,6 +508,7 @@ public final class ModNetwork {
                         player.getGameProfile().getName(), s.fragment(), s.page());
                 continue;
             }
+            if (s.fragment() != -1) ScribeXp.award(player, s.fragment(), s.page(), de.scribery.core.XpRules.Stage.PRESS, 0);
             var stack = SheetItem.of(ModItems.PRINTED_SHEET.get(), printed);
             // Der Bogen bleibt auf der Presse liegen, bis ihn jemand nimmt
             var pressPos = PressBlockEntity.find(player.level(), p.pos());

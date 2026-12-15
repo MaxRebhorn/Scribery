@@ -13,6 +13,11 @@ public final class ModAttachments {
             Platform.get().playerData("found", () -> java.util.Map.<String, Long>of(),
                     Codec.unboundedMap(Codec.STRING, Codec.LONG));
 
+    /** Wofuer der Spieler schon XP bekam: je "Text-ID:Stufe" ein Ledger der Woerter (siehe RewardLedger und ScribeXp). */
+    public static final PlayerData<java.util.Map<String, String>> XP_WORDS =
+            Platform.get().playerData("xp_words", () -> java.util.Map.<String, String>of(),
+                    Codec.unboundedMap(Codec.STRING, Codec.STRING));
+
     /** Ob das alte Archiv dieses Spielers schon in einen Archiv-Block gewandert ist (siehe ArchiveService.migrate). */
     public static final PlayerData<Boolean> ARCHIVE_MIGRATED =
             Platform.get().playerData("archive_migrated", () -> false, Codec.BOOL);
