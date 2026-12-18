@@ -34,7 +34,9 @@ public class SheetItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         SheetData d = stack.get(ModComponents.SHEET.get());
         if (d == null) return;
-        tip.add(Component.literal(d.fragment() < 0 ? "Free print" : "Sheet " + (d.page() + 1)).withStyle(ChatFormatting.GRAY));
+        String label = d.fragment() < 0 ? "Free print"
+                : d.pages() > 1 ? "Sheets " + (d.page() + 1) + "–" + (d.lastPage() + 1) : "Sheet " + (d.page() + 1);
+        tip.add(Component.literal(label).withStyle(ChatFormatting.GRAY));
         for (String line : d.lines()) tip.add(Component.literal(line).withStyle(ChatFormatting.DARK_GRAY));
         if (!d.english().isEmpty()) tip.add(Component.literal(String.join(" ", d.english())).withStyle(ChatFormatting.GOLD));
     }

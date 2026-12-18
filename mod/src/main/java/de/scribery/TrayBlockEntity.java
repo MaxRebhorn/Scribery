@@ -28,9 +28,33 @@ public abstract class TrayBlockEntity extends SyncedBlockEntity {
 
     public List<ItemStack> tray() { return tray; }
 
+    /**
+     * Legt ein Blatt in die Ablage. Boegen desselben Fragments, die aneinander anschliessen, werden dabei zu einem
+     * zusammenhaengenden Blatt: Die Presse teilt lange Fragmente nur auf, weil die Setzform nicht mehr Zeilen fasst.
+     */
     public void putInTray(ItemStack stack) {
-        tray.add(stack);
+        ItemStack merged = stack;
+        boolean again = true;
+        while (again) {
+            again = false;
+            for (int i = 0; i < tray.size(); i++) {
+                ItemStack joined = join(tray.get(i), merged);
+                if (joined == null) continue;
+                tray.remove(i);
+                merged = joined;
+                again = true;   // das groessere Blatt passt vielleicht noch an ein weiteres
+                break;
+            }
+        }
+        tray.add(merged);
         trayChanged();
+    }
+
+    /** Zwei Blaetter derselben Art als eines, oder null, wenn sie nicht aneinander anschliessen. */
+    private static ItemStack join(ItemStack a, ItemStack b) {
+        if (a.getItem() != b.getItem() || !(a.getItem() instanceof SheetItem)) return null;
+        SheetData d = SheetData.merge(a.get(ModComponents.SHEET.get()), b.get(ModComponents.SHEET.get()));
+        return d == null ? null : SheetItem.of(a.getItem(), d);
     }
 
     /** Alles aus der Ablage ins Inventar; was nicht passt, faellt vor die Fuesse. */

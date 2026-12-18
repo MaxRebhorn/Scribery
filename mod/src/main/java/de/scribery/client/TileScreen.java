@@ -77,7 +77,7 @@ public class TileScreen extends StationScreen {
         if (created) {
             long seed = bench.fragment.id().hashCode();
             List<List<Integer>> sheets = bench.sheetPage >= 0
-                    ? List.of(bench.press.sheets().get(bench.sheetPage)) : bench.press.sheets();
+                    ? sheetRange() : bench.press.sheets();
             bench.tiles = new TileSession(bench.fragment.tileWords(), sheets,
                     wrongCounts(bench.fragment.tileWords(), sheets, seed),
                     bench.deskPos != null ? bench.deskInk : bench.startInk(), seed);
@@ -90,6 +90,13 @@ public class TileScreen extends StationScreen {
         penSlot = -1;
         finishDelay = 0;
         if (created && bench.deskPos != null && !bench.deskProgress.isEmpty()) resume();
+    }
+
+    /** Die Seiten des aufgelegten Bogens als Blaetter des Tisches. */
+    private List<List<Integer>> sheetRange() {
+        List<List<Integer>> all = bench.press.sheets();
+        int from = Math.min(bench.sheetPage, all.size());
+        return all.subList(from, Math.min(all.size(), from + bench.sheetPages));
     }
 
     /** Macht dort weiter, wo am Tisch aufgehoert wurde. Die Vorraete zaehlt der Tisch, nicht der alte Stand. */
@@ -249,7 +256,9 @@ public class TileScreen extends StationScreen {
             line.append(w);
         }
         if (line.length() > 0) lines.add(line.toString());
-        commit(english, bench.direct ? lines : java.util.List.of(), session.pageIndex());
+        // Seite im Fragment: beim gedruckten Bogen ab seiner ersten Seite gezaehlt
+        int page = bench.sheetPage >= 0 ? bench.sheetPage + session.pageIndex() : session.pageIndex();
+        commit(english, bench.direct ? lines : java.util.List.of(), page);
     }
 
     net.minecraft.core.BlockPos deskPos() {
@@ -288,7 +297,7 @@ public class TileScreen extends StationScreen {
 
     /** Gleicher Tisch, gleiches Manuskript, gleiche Seitenaufteilung: nur dann passt der Stand des anderen. */
     private String coopHeader() {
-        return fragmentIndex + "#" + bench.sheetPage + "#" + (bench.direct ? 1 : 0);
+        return fragmentIndex + "#" + bench.sheetPage + "+" + bench.sheetPages + "#" + (bench.direct ? 1 : 0);
     }
 
     @Override

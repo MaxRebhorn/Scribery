@@ -49,6 +49,15 @@ final class SheetViewScreen extends Screen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
+    /** Wie weit ein Blatt, das hoeher als der Bildschirm ist, nach oben geschoben ist (Pixel). */
+    private int scroll;
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        scroll -= (int) Math.round(scrollY * 12);   // begrenzt wird beim Zeichnen
+        return true;
+    }
+
     @Override
     public boolean mouseClicked(double x, double y, int button) {
         onClose();
@@ -99,8 +108,12 @@ final class SheetViewScreen extends Screen {
         int pw = Math.max(64, bw + 16);
         int ph = Math.max(40, cy + rowH + 14);
         int s = (pw * 2 <= width / 2 && ph * 2 <= height * 3 / 5) ? 2 : 1;
+        // Ein langes, zusammengefuegtes Blatt passt nicht auf den Bildschirm: dann laesst es sich mit dem Mausrad schieben.
+        int overflow = Math.max(0, s * ph - (height - 16));
+        scroll = Math.max(0, Math.min(overflow, scroll));
+        float top = overflow > 0 ? 8 - scroll : (height - s * ph) / 2f;
         g.pose().pushPose();
-        g.pose().translate((width - s * pw) / 2f, (height - s * ph) / 2f, 0);
+        g.pose().translate((width - s * pw) / 2f, top, 0);
         g.pose().scale(s, s, 1f);
         RaggedPaper.drawClean(g, ui, 0, 0, pw, ph);
         if (translated) {

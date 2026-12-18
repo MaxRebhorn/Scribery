@@ -343,6 +343,15 @@ public final class ModNetwork {
         }
         SheetData sheet = be.sheetData();
         boolean direct = sheet == null && be.manuscriptIndex() >= 0;
+        // Ein Bogen mit mehreren Seiten wird Seite fuer Seite uebersetzt, immer seine erste noch offene Seite.
+        SheetData onDesk = sheet;
+        if (finished && sheet != null && sheet.pages() > 1) {
+            if (p.page() != sheet.page()) {
+                reject(player, p.pos(), "This page is already translated");
+                return;
+            }
+            sheet = new SheetData(sheet.fragment(), sheet.page(), Translation.pageLines(sheet.fragment(), sheet.page()), List.of());
+        }
         if (finished) {
             // Erst alles pruefen, dann verbrauchen: eine abgelehnte Arbeit kostet nichts
             if (direct) {
@@ -370,7 +379,11 @@ public final class ModNetwork {
         }
         if (!finished) return;
         be.usePaper();
-        if (!direct) be.setSheet(net.minecraft.world.item.ItemStack.EMPTY);
+        if (!direct) {
+            // Was vom Bogen noch nicht uebersetzt ist, bleibt auf dem Tisch liegen
+            SheetData rest = Translation.rest(onDesk, sheet.page() + 1);
+            be.setSheet(rest == null ? net.minecraft.world.item.ItemStack.EMPTY : SheetItem.of(ModItems.PRINTED_SHEET.get(), rest));
+        }
         be.putInTray(SheetItem.of(ModItems.TRANSLATED_SHEET.get(),
                 new SheetData(sheet.fragment(), sheet.page(), sheet.lines(), p.english())));
         player.level().playSound(null, p.pos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);

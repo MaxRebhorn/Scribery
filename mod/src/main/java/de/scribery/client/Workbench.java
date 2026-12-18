@@ -34,8 +34,10 @@ final class Workbench {
     int sheetsSent;
     /** Uebersetzungstisch, an dem dieser Stand arbeitet; null im Debug. */
     net.minecraft.core.BlockPos deskPos;
-    /** Beim Uebersetzungstisch: nur dieser Bogen des Fragments wird uebersetzt, sonst -1. */
+    /** Beim Uebersetzungstisch: erste Seite des aufgelegten Bogens, sonst -1. */
     int sheetPage = -1;
+    /** Beim Uebersetzungstisch: so viele Seiten ab {@link #sheetPage} stehen auf dem Bogen. */
+    int sheetPages = 1;
     int deskInk, deskTablets;
     /** Am Tisch gespeicherte, angefangene Uebersetzung. */
     String deskProgress = "";
@@ -59,10 +61,11 @@ final class Workbench {
                 START_STOCK, START_INK, START_IRON, new Random());
     }
 
-    /** Fuer den Uebersetzungstisch: ein einzelner gedruckter Bogen mit den Vorraeten des Tisches. */
-    static Workbench forSheet(int fragment, int page, net.minecraft.core.BlockPos desk, int ink, int tablets, boolean manuscript) {
+    /** Fuer den Uebersetzungstisch: ein gedruckter Bogen (eine oder mehrere Seiten) mit den Vorraeten des Tisches. */
+    static Workbench forSheet(int fragment, int page, int pages, net.minecraft.core.BlockPos desk, int ink, int tablets, boolean manuscript) {
         Workbench w = new Workbench(fragment, Stations.NONE);
         w.sheetPage = page;
+        w.sheetPages = Math.max(1, pages);
         w.deskPos = desk;
         w.coopPos = desk;
         w.deskInk = ink;

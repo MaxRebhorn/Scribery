@@ -77,7 +77,7 @@ public final class ClientHooks {
         // Das Original (Manuskript) ist nur da, wenn ein Pult mit diesem Fragment am Tisch steht.
         StationNetwork net = StationNetwork.scan(mc.level, pos);
         boolean manuscript = net.hasManuscript(d.fragment());
-        Workbench bench = Workbench.forSheet(d.fragment(), d.page(), pos, be.ink(), be.tablets(), manuscript);
+        Workbench bench = Workbench.forSheet(d.fragment(), d.page(), d.pages(), pos, be.ink(), be.tablets(), manuscript);
         bench.variant = manuscript ? net.lecternVariant() : 0;   // Papyrus, Scherbe ... wie auf dem Pult
         bench.deskProgress = be.progress();
         mc.setScreen(new TileScreen(bench));

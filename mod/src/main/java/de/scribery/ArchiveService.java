@@ -39,15 +39,20 @@ public final class ArchiveService {
      */
     public static Result registerSheet(ServerPlayer player, SheetData sheet, boolean translated) {
         var all = Manuscripts.load();
-        if (sheet.fragment() < 0 || sheet.fragment() >= all.size() || sheet.page() >= ArchiveProgress.MAX_PAGES
-                || !Translation.matchesPage(sheet)) return Result.NOT_ACCEPTED;
+        if (sheet.fragment() < 0 || sheet.fragment() >= all.size() || sheet.page() < 0
+                || sheet.lastPage() >= ArchiveProgress.MAX_PAGES || !Translation.matchesPage(sheet)) return Result.NOT_ACCEPTED;
         String id = all.get(sheet.fragment()).id();
         restoreOldSheets(player);   // vor der Aenderung, sonst gaebe es diesen Bogen doppelt
         ArchiveProgress now = data(player).get(id);
-        boolean already = translated ? now.isTranslated(sheet.page()) : now.isPrinted(sheet.page());
+        // Ein zusammengefuegter Bogen traegt alle seine Seiten ein; schon vorhanden ist er erst, wenn alle da sind.
+        boolean already = true;
+        ArchiveProgress next = now;
+        for (int page = sheet.page(); page <= sheet.lastPage(); page++) {
+            if (!(translated ? now.isTranslated(page) : now.isPrinted(page))) already = false;
+            next = next.withPrinted(page);
+            if (translated) next = next.withTranslated(page);
+        }
         if (already) return Result.ALREADY_THERE;
-        ArchiveProgress next = now.withPrinted(sheet.page());
-        if (translated) next = next.withTranslated(sheet.page());
         storeSheet(player, sheet);
         store(player, id, next);
         return Result.ADDED;
@@ -62,15 +67,26 @@ public final class ArchiveService {
         return sheetKey(Manuscripts.load().get(s.fragment()).id(), s.page(), !s.english().isEmpty());
     }
 
+    /** Liegen alle Seiten des Bogens schon im Archiv? */
     public static boolean isSheetStored(ServerPlayer player, SheetData sheet) {
-        return ModAttachments.STORED_SHEETS.get(player).stream().anyMatch(s -> sheetKey(s).equals(sheetKey(sheet)));
+        var stored = ModAttachments.STORED_SHEETS.get(player);
+        return Translation.split(sheet).stream()
+                .allMatch(page -> stored.stream().anyMatch(s -> sheetKey(s).equals(sheetKey(page))));
     }
 
-    /** Den Bogen aufbewahren, wenn von dieser Art noch keiner da liegt. */
+    /**
+     * Den Bogen aufbewahren, Seite fuer Seite (das Archiv zeigt jede Seite fuer sich), soweit von dieser Art noch keine
+     * da liegt.
+     */
     public static void storeSheet(ServerPlayer player, SheetData sheet) {
-        if (isSheetStored(player, sheet)) return;
         var list = new java.util.ArrayList<>(ModAttachments.STORED_SHEETS.get(player));
-        list.add(sheet);
+        boolean changed = false;
+        for (SheetData page : Translation.split(sheet)) {
+            if (list.stream().anyMatch(s -> sheetKey(s).equals(sheetKey(page)))) continue;
+            list.add(page);
+            changed = true;
+        }
+        if (!changed) return;
         ModAttachments.STORED_SHEETS.set(player, List.copyOf(list));
         sync(player);
     }
